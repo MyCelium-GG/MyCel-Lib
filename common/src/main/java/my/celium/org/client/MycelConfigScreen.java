@@ -105,7 +105,7 @@ public final class MycelConfigScreen extends Screen {
                 .withStyle(style -> style.withColor(TextUtil.FAINT));
         int hintWidth = this.font.width(hint) + 4;
         scrollHint = new StringWidget(this.width / 2 - hintWidth / 2, this.height - 41, hintWidth, 10, hint, this.font);
-        scrollHint.visible = contentHeight() > visibleHeight();
+        my.celium.org.internal.ClientCompat.setVisible(scrollHint, contentHeight() > visibleHeight());
         addRenderableWidget(scrollHint);
 
         scroll = Math.max(0, Math.min(scroll, contentHeight() - visibleHeight()));
@@ -147,7 +147,7 @@ public final class MycelConfigScreen extends Screen {
             row.setY(y, visible);
         }
         if (scrollHint != null) {
-            scrollHint.visible = contentHeight() > visibleHeight();
+            my.celium.org.internal.ClientCompat.setVisible(scrollHint, contentHeight() > visibleHeight());
         }
     }
 
@@ -236,8 +236,8 @@ public final class MycelConfigScreen extends Screen {
         void setY(int y, boolean visible) {
             label.setY(y + 6);
             editor.setY(y + 2);
-            label.visible = visible;
-            editor.visible = visible;
+            my.celium.org.internal.ClientCompat.setVisible(label, visible);
+            my.celium.org.internal.ClientCompat.setVisible(editor, visible);
         }
 
         /** Marks the row and puts the reason in the editor's tooltip; {@code null} clears it. */

@@ -59,7 +59,7 @@ public final class MycelRootCommand {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        SuggestionProvider<CommandSourceStack> modIds = (context, builder) -> {
+        SuggestionProvider<CommandSourceStack> modIds = Arguments.suggest((asker, context, builder) -> {
             String remaining = builder.getRemainingLowerCase();
             for (ModMetadata mod : Mycel.getRegisteredMods()) {
                 if (mod.id().startsWith(remaining)) {
@@ -67,9 +67,9 @@ public final class MycelRootCommand {
                 }
             }
             return builder.buildFuture();
-        };
+        });
 
-        SuggestionProvider<CommandSourceStack> valuePaths = (context, builder) -> {
+        SuggestionProvider<CommandSourceStack> valuePaths = Arguments.suggest((asker, context, builder) -> {
             MycelConfig config = configFromContext(context, "modid");
             if (config != null) {
                 String remaining = builder.getRemainingLowerCase();
@@ -81,9 +81,9 @@ public final class MycelRootCommand {
                 }
             }
             return builder.buildFuture();
-        };
+        });
 
-        SuggestionProvider<CommandSourceStack> valueGuesses = (context, builder) -> {
+        SuggestionProvider<CommandSourceStack> valueGuesses = Arguments.suggest((asker, context, builder) -> {
             MycelConfig config = configFromContext(context, "modid");
             ConfigValue<?> value = config == null ? null : valueFromContext(context, config, "path");
             if (value instanceof ConfigValue.BooleanValue) {
@@ -98,10 +98,10 @@ public final class MycelRootCommand {
                 builder.suggest(ConfigStrings.defaultToString(value));
             }
             return builder.buildFuture();
-        };
+        });
 
         dispatcher.register(Commands.literal("mycel")
-                .requires(Commands.hasPermission(Commands.LEVEL_ALL))
+                .requires(CommandHelper.requires(0))
                 .executes(context -> {
                     sendHelp(context.getSource());
                     my.celium.org.internal.stats.MycelStats.count("command_help");
@@ -142,8 +142,8 @@ public final class MycelRootCommand {
                             return Math.max(1, mods.size());
                         }))
                 .then(Commands.literal("reload")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .then(Commands.argument("modid", StringArgumentType.word())
+                        .requires(CommandHelper.requires(2))
+                        .then(Commands.argument("modid", Arguments.word())
                                 .suggests(modIds)
                                 .executes(context -> {
                                     CommandSourceStack source = context.getSource();
@@ -166,23 +166,23 @@ public final class MycelRootCommand {
                                     return 1;
                                 })))
                 .then(Commands.literal("get")
-                        .then(Commands.argument("modid", StringArgumentType.word())
+                        .then(Commands.argument("modid", Arguments.word())
                                 .suggests(modIds)
                                 .executes(context -> listValues(context.getSource(),
                                         StringArgumentType.getString(context, "modid")))
-                                .then(Commands.argument("path", StringArgumentType.word())
+                                .then(Commands.argument("path", Arguments.word())
                                         .suggests(valuePaths)
                                         .executes(context -> showValue(context.getSource(),
                                                 StringArgumentType.getString(context, "modid"),
                                                 StringArgumentType.getString(context, "path"))))))
                 .then(Commands.literal("set")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .then(Commands.argument("modid", StringArgumentType.word())
+                        .requires(CommandHelper.requires(2))
+                        .then(Commands.argument("modid", Arguments.word())
                                 .suggests(modIds)
-                                .then(Commands.argument("path", StringArgumentType.word())
+                                .then(Commands.argument("path", Arguments.word())
                                         .suggests(valuePaths)
                                         .then(Commands.argument("value",
-                                                StringArgumentType.greedyString())
+                                                Arguments.greedyString())
                                                 .suggests(valueGuesses)
                                                 .executes(context -> setValue(context.getSource(),
                                                         StringArgumentType.getString(context, "modid"),
@@ -190,21 +190,22 @@ public final class MycelRootCommand {
                                                         StringArgumentType.getString(context,
                                                                 "value")))))))
                 .then(Commands.literal("reset")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .then(Commands.argument("modid", StringArgumentType.word())
+                        .requires(CommandHelper.requires(2))
+                        .then(Commands.argument("modid", Arguments.word())
                                 .suggests(modIds)
                                 .executes(context -> resetValues(context.getSource(),
                                         StringArgumentType.getString(context, "modid"), null))
-                                .then(Commands.argument("path", StringArgumentType.word())
+                                .then(Commands.argument("path", Arguments.word())
                                         .suggests(valuePaths)
                                         .executes(context -> resetValues(context.getSource(),
                                                 StringArgumentType.getString(context, "modid"),
                                                 StringArgumentType.getString(context, "path"))))))
                 .then(Commands.literal("dump")
-                        .requires(MycelRootCommand::canDump)
-                        .executes(context -> previewDump(context.getSource()))
+                        // Operators and singleplayer owners: checked when it runs, since 26.4 only takes
+                        // permission checks in requires().
+                        .executes(context -> canDump(context.getSource()) ? previewDump(context.getSource()) : noDump(context.getSource()))
                         .then(Commands.literal("confirm")
-                                .executes(context -> runDump(context.getSource())))));
+                                .executes(context -> canDump(context.getSource()) ? runDump(context.getSource()) : noDump(context.getSource())))));
     }
 
     // ------------------------------------------------------------------ help
@@ -357,12 +358,17 @@ public final class MycelRootCommand {
 
     /** Ops, the console, and the singleplayer host (who has no op level without cheats). */
     private static boolean canDump(CommandSourceStack source) {
-        if (Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source)) {
+        if (CommandHelper.permission(source, 2)) {
             return true;
         }
         ServerPlayer player = source.getPlayer();
         return player != null && source.getServer() != null
                 && source.getServer().isSingleplayerOwner(player.nameAndId());
+    }
+
+    private static int noDump(CommandSourceStack source) {
+        CommandHelper.failure(source, TextUtil.fail("Only operators, or the owner of a singleplayer world, can make a support dump."));
+        return 0;
     }
 
     private static int previewDump(CommandSourceStack source) {
@@ -503,7 +509,7 @@ public final class MycelRootCommand {
         return row[b.length()];
     }
 
-    private static MycelConfig configFromContext(CommandContext<CommandSourceStack> context, String name) {
+    private static MycelConfig configFromContext(CommandContext<?> context, String name) {
         try {
             String modId = context.getArgument(name, String.class);
             return Mycel.getConfig(modId);
@@ -512,7 +518,7 @@ public final class MycelRootCommand {
         }
     }
 
-    private static ConfigValue<?> valueFromContext(CommandContext<CommandSourceStack> context,
+    private static ConfigValue<?> valueFromContext(CommandContext<?> context,
             MycelConfig config, String name) {
         try {
             String path = context.getArgument(name, String.class);

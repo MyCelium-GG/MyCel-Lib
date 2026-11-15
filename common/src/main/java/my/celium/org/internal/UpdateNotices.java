@@ -111,6 +111,6 @@ public final class UpdateNotices {
         if (server != null && server.isSingleplayerOwner(player.nameAndId())) {
             return true;
         }
-        return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(player.createCommandSourceStack());
+        return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(player.createCommandSourceStack());
     }
 }

@@ -16,7 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
  *
  * <pre>{@code
  * dispatcher.register(Commands.literal("pets")
- *         .requires(source -> CommandHelper.permission(source, 0))
+ *         .requires(CommandHelper.requires(0))
  *         .executes(context -> {
  *             ServerPlayer player = CommandHelper.player(context.getSource());   // consoles get an error
  *             CommandHelper.success(context.getSource(), CHAT.ok("You have ", count(player), " pets."));
@@ -37,12 +37,29 @@ public final class CommandHelper {
      * @return whether {@code source} has it
      */
     public static boolean permission(CommandSourceStack source, int level) {
+        return requires(level).test(source);
+    }
+
+    /**
+     * For {@code .requires(...)}: operator permission level {@code level} or higher. Use this instead of
+     * a {@code source -> ...} lambda: from Minecraft 26.4 on, the command tree only accepts permission
+     * checks ("Unsupported predicate ... use PermissionProviderCheck instead").
+     *
+     * @param level the minimum level, {@code 0..4}; higher counts as {@code 4}
+     * @return the requirement
+     * @since 1.7.0
+     */
+    public static java.util.function.Predicate<CommandSourceStack> requires(int level) {
+        return Commands.hasPermission(check(level));
+    }
+
+    private static net.minecraft.server.permissions.PermissionCheck check(int level) {
         return switch (level) {
-            case 0 -> Commands.hasPermission(Commands.LEVEL_ALL).test(source);
-            case 1 -> Commands.hasPermission(Commands.LEVEL_MODERATORS).test(source);
-            case 2 -> Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
-            case 3 -> Commands.hasPermission(Commands.LEVEL_ADMINS).test(source);
-            default -> Commands.hasPermission(Commands.LEVEL_OWNERS).test(source);
+            case 0 -> net.minecraft.server.permissions.PermissionCheck.AlwaysPass.INSTANCE;
+            case 1 -> new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_MODERATOR);
+            case 2 -> new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
+            case 3 -> new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN);
+            default -> new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_OWNER);
         };
     }
 

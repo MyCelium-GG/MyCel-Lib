@@ -20,4 +20,13 @@ public final class ClientCompat {
     public static Screen screen() {
         return Minecraft.getInstance().screen;
     }
+
+    /** Shows or hides a widget ({@code visible} is a protected field from 26.4 on). */
+    public static void setVisible(net.minecraft.client.gui.components.AbstractWidget widget, boolean visible) {
+        widget.visible = visible;
+    }
+
+    public static boolean isVisible(net.minecraft.client.gui.components.AbstractWidget widget) {
+        return widget.visible;
+    }
 }

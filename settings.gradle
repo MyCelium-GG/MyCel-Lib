@@ -58,16 +58,22 @@ if (mc) {
     def props = new Properties()
     overrides.withInputStream { props.load(it) }
     gradle.beforeProject { project -> props.each { key, value -> project.ext.set(key, value) } }
+    if (props.loaders) {
+        gradle.ext.loaders = props.loaders.split(',')*.trim()
+    }
 }
+// A Minecraft line can build only some loaders (loaders=fabric in mc/<line>.properties), for
+// snapshots before NeoForge and Forge support them. Default: all three.
+def loaders = gradle.ext.has('loaders') ? gradle.ext.loaders : ['fabric', 'forge', 'neoforge']
 
 // Forge 26.x builds with ForgeGradle 7 on the same Gradle 9 toolchain,
 // so all loaders share one unified build: ./gradlew build.
 include('common')
-include('fabric')
-include('forge')
-include('neoforge')
+if ('fabric' in loaders) include('fabric')
+if ('forge' in loaders) include('forge')
+if ('neoforge' in loaders) include('neoforge')
 include('universal')
 include('example-common')
-include('example-fabric')
-include('example-forge')
-include('example-neoforge')
+if ('fabric' in loaders) include('example-fabric')
+if ('forge' in loaders) include('example-forge')
+if ('neoforge' in loaders) include('example-neoforge')

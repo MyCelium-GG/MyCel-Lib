@@ -40,20 +40,20 @@ description = rootProject.description
 // every loader's implementation stays discoverable; PlatformHolder and the
 // registry bridge lookup then select by detected runtime.
 
-def fabricJar = project(':fabric').tasks.named('jar', Jar)
-def forgeJar = project(':forge').tasks.named('jar', Jar)
-def neoForgeJar = project(':neoforge').tasks.named('jar', Jar)
+// Only the loaders this Minecraft line builds (see loaders= in mc/<line>.properties).
+def loaderJars = ['fabric', 'forge', 'neoforge'].findAll { rootProject.findProject(":$it") != null }
+        .collect { project(":$it").tasks.named('jar', Jar) }
 
 def mergedServicesDir = layout.buildDirectory.dir('merged-services')
 
 tasks.register('mergeServices') {
-    dependsOn(fabricJar, forgeJar, neoForgeJar)
-    inputs.files(fabricJar.map { it.archiveFile }, forgeJar.map { it.archiveFile }, neoForgeJar.map { it.archiveFile })
+    dependsOn(loaderJars)
+    inputs.files(loaderJars.collect { jar -> jar.map { it.archiveFile } })
     outputs.dir(mergedServicesDir)
 
     doLast {
         Map<String, Set<String>> merged = new LinkedHashMap<>()
-        [fabricJar, forgeJar, neoForgeJar].each { provider ->
+        loaderJars.each { provider ->
             def jarFile = provider.get().archiveFile.get().asFile
             def zip = new java.util.zip.ZipFile(jarFile)
             try {
@@ -79,23 +79,17 @@ tasks.register('mergeServices') {
 }
 
 tasks.register('mergedJar', Jar) {
-    dependsOn(fabricJar, forgeJar, neoForgeJar, tasks.named('mergeServices'))
+    dependsOn(loaderJars + [tasks.named('mergeServices')])
     archiveBaseName = 'mycel'
     archiveAppendix = minecraft_line
     destinationDirectory = layout.buildDirectory.dir('merged')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-    from(project.zipTree(fabricJar.flatMap { it.archiveFile })) {
-        exclude 'META-INF/services/*'
-        exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
-    }
-    from(project.zipTree(forgeJar.flatMap { it.archiveFile })) {
-        exclude 'META-INF/services/*'
-        exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
-    }
-    from(project.zipTree(neoForgeJar.flatMap { it.archiveFile })) {
-        exclude 'META-INF/services/*'
-        exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+    loaderJars.each { jar ->
+        from(project.zipTree(jar.flatMap { it.archiveFile })) {
+            exclude 'META-INF/services/*'
+            exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+        }
     }
     from(mergedServicesDir)
 

@@ -39,46 +39,98 @@ public final class Arguments {
     private Arguments() {
     }
 
-    /** One word: letters, digits and {@code _ - . +}. */
+    /**
+     * One word: letters, digits and {@code _ - . +}.
+     *
+     * @return the argument type
+     */
     public static ArgumentType<String> word() {
         return ArgumentsCompat.word();
     }
 
-    /** One word, or a quoted string with spaces. */
+    /**
+     * One word, or a quoted string with spaces.
+     *
+     * @return the argument type
+     */
     public static ArgumentType<String> string() {
         return ArgumentsCompat.string();
     }
 
-    /** Everything to the end of the command. */
+    /**
+     * Everything to the end of the command.
+     *
+     * @return the argument type
+     */
     public static ArgumentType<String> greedyString() {
         return ArgumentsCompat.greedyString();
     }
 
+    /**
+     * Any whole number.
+     *
+     * @return the argument type
+     */
     public static ArgumentType<Integer> integer() {
         return ArgumentsCompat.integer(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
+    /**
+     * A whole number of at least {@code min}.
+     *
+     * @param min the smallest allowed value
+     * @return the argument type
+     */
     public static ArgumentType<Integer> integer(int min) {
         return ArgumentsCompat.integer(min, Integer.MAX_VALUE);
     }
 
+    /**
+     * A whole number from {@code min} to {@code max}.
+     *
+     * @param min the smallest allowed value
+     * @param max the largest allowed value
+     * @return the argument type
+     */
     public static ArgumentType<Integer> integer(int min, int max) {
         return ArgumentsCompat.integer(min, max);
     }
 
+    /**
+     * Any decimal number.
+     *
+     * @return the argument type
+     */
     public static ArgumentType<Double> doubleArg() {
         return ArgumentsCompat.doubleArg(-Double.MAX_VALUE, Double.MAX_VALUE);
     }
 
+    /**
+     * A decimal number of at least {@code min}.
+     *
+     * @param min the smallest allowed value
+     * @return the argument type
+     */
     public static ArgumentType<Double> doubleArg(double min) {
         return ArgumentsCompat.doubleArg(min, Double.MAX_VALUE);
     }
 
+    /**
+     * A decimal number from {@code min} to {@code max}.
+     *
+     * @param min the smallest allowed value
+     * @param max the largest allowed value
+     * @return the argument type
+     */
     public static ArgumentType<Double> doubleArg(double min, double max) {
         return ArgumentsCompat.doubleArg(min, max);
     }
 
-    /** {@code true} or {@code false}. */
+    /**
+     * {@code true} or {@code false}.
+     *
+     * @return the argument type
+     */
     public static ArgumentType<Boolean> bool() {
         return ArgumentsCompat.bool();
     }
@@ -86,6 +138,9 @@ public final class Arguments {
     /**
      * Tab suggestions that work on every line. Read typed arguments from {@code context} as usual
      * ({@code StringArgumentType.getString(context, "name")}); who is typing is in {@code asker}.
+     *
+     * @param suggester computes the suggestions
+     * @return the suggestion provider
      */
     public static SuggestionProvider<CommandSourceStack> suggest(Suggester suggester) {
         return ArgumentsCompat.suggest(suggester);
@@ -94,6 +149,15 @@ public final class Arguments {
     /** Computes tab suggestions. */
     @FunctionalInterface
     public interface Suggester {
+        /**
+         * Adds suggestions to {@code builder}.
+         *
+         * @param asker who is typing
+         * @param context the command typed so far
+         * @param builder collects the suggestions
+         * @return the finished suggestions
+         * @throws CommandSyntaxException if reading an argument fails
+         */
         CompletableFuture<Suggestions> suggest(Asker asker, CommandContext<?> context, SuggestionsBuilder builder)
                 throws CommandSyntaxException;
     }
@@ -105,7 +169,11 @@ public final class Arguments {
      * @param entity the entity typing the command, or {@code null} for the console
      */
     public record Asker(MinecraftServer server, Entity entity) {
-        /** The player typing the command, or {@code null}. */
+        /**
+         * The player typing the command.
+         *
+         * @return the player, or {@code null} for the console and other entities
+         */
         public ServerPlayer player() {
             return entity instanceof ServerPlayer player ? player : null;
         }

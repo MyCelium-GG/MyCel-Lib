@@ -1,0 +1,15 @@
+// Not built. Lists what only the mods use, so Dependabot can watch it here;
+// scripts/sync_versions.py copies the versions to the mods.
+plugins {
+    id 'net.minecraftforge.jarjar' version '0.2.3' apply false
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net' }
+    maven { url = 'https://maven.minecraftforge.net' }
+}
+
+dependencies {
+    compileOnly 'net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7'
+}

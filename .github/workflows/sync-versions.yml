@@ -1,0 +1,43 @@
+name: sync versions
+
+# Copies build versions (Gradle wrapper, plugins, Actions) from this repo to
+# every mod, the wiki and the home site, once main has built with them. Needs
+# the SYNC_TOKEN secret: a fine-grained token for all repositories with
+# read/write access to Contents and Workflows.
+on:
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: sync-versions
+
+jobs:
+  sync:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+    steps:
+      - name: SYNC_TOKEN is set
+        run: |
+          [ -n "$GH_TOKEN" ] && exit 0
+          echo "::error::The SYNC_TOKEN secret is missing, so nothing was synced."
+          exit 1
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Sync every repo
+        run: |
+          gh auth setup-git
+          git config --global user.name MyCelium-GG
+          git config --global user.email 337387763+MyCelium-GG@users.noreply.github.com
+          scripts/sync_versions.py --push

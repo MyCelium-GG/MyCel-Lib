@@ -1,5 +1,7 @@
-# Weekly pull requests for outdated GitHub Actions and Gradle plugins, one
-# per kind so a week's updates arrive together.
+# The only Dependabot config: weekly pull requests for outdated GitHub Actions
+# and Gradle plugins, one per kind so a week's updates arrive together. After a
+# merge, sync-versions.yml copies the versions to every mod, the wiki and the
+# home site. mod-deps lists what only the mods use.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -10,7 +12,9 @@ updates:
       actions:
         patterns: ["*"]
   - package-ecosystem: gradle
-    directory: /
+    directories:
+      - /
+      - /.github/mod-deps
     schedule:
       interval: weekly
     groups:

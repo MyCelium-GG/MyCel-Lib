@@ -33,7 +33,7 @@ import my.celium.org.internal.ArgumentsCompat;
  * <p>Suggestions go through {@link #suggest}: 26.4 refuses plain {@code SuggestionProvider} lambdas
  * ("Invalid suggestion type") and no longer hands them a {@code CommandSourceStack}.
  *
- * @since 1.7.0
+ * @since 1.8.0
  */
 public final class Arguments {
     private Arguments() {

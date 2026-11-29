@@ -47,7 +47,7 @@ public final class CommandHelper {
      *
      * @param level the minimum level, {@code 0..4}; higher counts as {@code 4}
      * @return the requirement
-     * @since 1.7.0
+     * @since 1.8.0
      */
     public static java.util.function.Predicate<CommandSourceStack> requires(int level) {
         return Commands.hasPermission(check(level));

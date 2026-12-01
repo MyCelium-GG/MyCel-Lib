@@ -13,6 +13,7 @@ import dev.faststats.data.Metric;
 import dev.faststats.internal.Logger;
 import dev.faststats.internal.PlatformLoggerFactory;
 import my.celium.org.Mycel;
+import my.celium.org.internal.Guard;
 import my.celium.org.internal.PlatformHolder;
 import my.celium.org.logging.MycelLog;
 import my.celium.org.stats.ModStats;
@@ -23,6 +24,9 @@ final class StatsRuntime {
     /** Dark Mode 1.0.x reports its own errors to its own project with its own FastStats copy. */
     private static final String DARK_MODE = "my.celium.org.darkmode.";
     private static final String SHADED = "my.celium.org.internal.faststats.";
+
+    /** Causes can form a circle. */
+    private static final int MAX_CAUSES = 32;
 
     private static PlatformLoggerFactory loggers;
     private static SimpleConfig config;
@@ -78,11 +82,23 @@ final class StatsRuntime {
 
     static synchronized void stop() {
         for (MycelStatsContext modContext : MOD_CONTEXTS) {
-            modContext.shutdown();
+            Guard.run("Stopping stats", modContext::shutdown);
         }
         MOD_CONTEXTS.clear();
         if (context != null) {
-            context.shutdown();
+            Guard.run("Stopping stats", context::shutdown);
+            context = null;
+        }
+    }
+
+    /** Stops at once, sending nothing more. */
+    static synchronized void abort() {
+        MOD_CONTEXTS.forEach(MycelStatsContext::abort);
+        MOD_CONTEXTS.clear();
+        MOD_TRACKERS.clear();
+        tracker = null;
+        if (context != null) {
+            context.abort();
             context = null;
         }
     }
@@ -94,7 +110,8 @@ final class StatsRuntime {
 
     private static ErrorTracker tracker(java.util.function.Predicate<Throwable> wanted) {
         return ErrorTracker.contextAware()
-                .addExclusionRule((thread, error) -> !wanted.test(error))
+                // Asked for every error, so turning reports off works right away.
+                .addExclusionRule((thread, error) -> !MycelStats.errorsOn() || !wanted.test(error))
                 .anonymize("(?i)(?:/home/|/Users/|[a-z]:\\\\Users\\\\)[^/\\\\\\s]+", "[user home]")
                 .anonymize("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", "[uuid]")
                 .anonymize("\\b\\d{1,3}(?:\\.\\d{1,3}){3}(?::\\d+)?\\b", "[ip]");
@@ -102,6 +119,9 @@ final class StatsRuntime {
 
     /** Hands {@code error} to the project of the mod it went through, else to Mycel's. */
     static void report(Throwable error) {
+        if (!MycelStats.errorsOn()) {
+            return;
+        }
         for (Map.Entry<ModStats, ErrorTracker> entry : MOD_TRACKERS.entrySet()) {
             if (hasFrame(error, entry.getKey().errorPackage())) {
                 entry.getValue().trackError(error);
@@ -117,14 +137,15 @@ final class StatsRuntime {
     /** Hands {@code error} to one mod's project when it went through that mod. */
     static void reportFor(ModStats stats, Throwable error) {
         ErrorTracker modTracker = MOD_TRACKERS.get(stats);
-        if (modTracker != null && hasFrame(error, stats.errorPackage())) {
+        if (modTracker != null && MycelStats.errorsOn() && hasFrame(error, stats.errorPackage())) {
             modTracker.trackError(error);
         }
     }
 
     /** Errors through MyCelium code that no mod with its own project claims. */
     static boolean involvesMycel(Throwable error) {
-        for (Throwable t = error; t != null; t = t.getCause() == t ? null : t.getCause()) {
+        int depth = 0;
+        for (Throwable t = error; t != null && depth < MAX_CAUSES; t = t.getCause(), depth++) {
             for (StackTraceElement frame : t.getStackTrace()) {
                 String name = frame.getClassName();
                 if (name.startsWith(OWN_PACKAGE) && !name.startsWith(DARK_MODE) && !name.startsWith(SHADED)
@@ -146,7 +167,8 @@ final class StatsRuntime {
     }
 
     static boolean hasFrame(Throwable error, String prefix) {
-        for (Throwable t = error; t != null; t = t.getCause() == t ? null : t.getCause()) {
+        int depth = 0;
+        for (Throwable t = error; t != null && depth < MAX_CAUSES; t = t.getCause(), depth++) {
             for (StackTraceElement frame : t.getStackTrace()) {
                 if (frame.getClassName().startsWith(prefix)) {
                     return true;

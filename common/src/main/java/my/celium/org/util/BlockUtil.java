@@ -14,7 +14,50 @@ import net.minecraft.world.level.block.state.BlockState;
  * one scan every QoL mod rewrites ({@link #findNearbyBlock}).
  */
 public final class BlockUtil {
+    private static final int MAX_RADIUS = 16;
+
     private BlockUtil() {
+    }
+
+    /** Every offset within {@link #MAX_RADIUS}, nearest first; worked out once, on first use. */
+    static final class Offsets {
+        static final int[] NEAREST_FIRST = sorted();
+
+        private Offsets() {
+        }
+
+        /** Counting sort by squared distance: about 36,000 offsets, distances up to 768. */
+        private static int[] sorted() {
+            int side = 2 * MAX_RADIUS + 1;
+            int[] out = new int[side * side * side];
+            int[] starts = new int[3 * MAX_RADIUS * MAX_RADIUS + 2];
+            for (int packed = 0; packed < out.length; packed++) {
+                starts[distance(packed) + 1]++;
+            }
+            for (int d = 1; d < starts.length; d++) {
+                starts[d] += starts[d - 1];
+            }
+            for (int packed = 0; packed < out.length; packed++) {
+                out[starts[distance(packed)]++] = packed;
+            }
+            return out;
+        }
+
+        private static int distance(int packed) {
+            return x(packed) * x(packed) + y(packed) * y(packed) + z(packed) * z(packed);
+        }
+
+        static int x(int packed) {
+            return packed % (2 * MAX_RADIUS + 1) - MAX_RADIUS;
+        }
+
+        static int y(int packed) {
+            return packed / (2 * MAX_RADIUS + 1) % (2 * MAX_RADIUS + 1) - MAX_RADIUS;
+        }
+
+        static int z(int packed) {
+            return packed / ((2 * MAX_RADIUS + 1) * (2 * MAX_RADIUS + 1)) - MAX_RADIUS;
+        }
     }
 
     /**
@@ -22,7 +65,7 @@ public final class BlockUtil {
      *
      * @param level the level to read
      * @param pos   the position
-     * @return the state there (air in unloaded or empty spots)
+     * @return the state there; on a server, an unloaded chunk is loaded first (see {@link WorldUtil#isChunkLoaded})
      */
     public static BlockState getState(Level level, BlockPos pos) {
         return level.getBlockState(pos);
@@ -127,20 +170,21 @@ public final class BlockUtil {
      */
     public static Optional<BlockPos> findNearbyBlock(Level level, BlockPos center, int radius,
             Predicate<BlockState> predicate) {
-        int r = Math.min(16, Math.max(1, radius));
-        for (int dist = 0; dist <= r; dist++) {
-            for (int dx = -dist; dx <= dist; dx++) {
-                for (int dy = -dist; dy <= dist; dy++) {
-                    for (int dz = -dist; dz <= dist; dz++) {
-                        if (Math.max(Math.abs(dx), Math.max(Math.abs(dy), Math.abs(dz))) != dist) {
-                            continue;
-                        }
-                        BlockPos pos = center.offset(dx, dy, dz);
-                        if (level.isLoaded(pos) && predicate.test(level.getBlockState(pos))) {
-                            return Optional.of(pos.immutable());
-                        }
-                    }
-                }
+        int r = Math.min(MAX_RADIUS, Math.max(1, radius));
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int packed : Offsets.NEAREST_FIRST) {
+            int dx = Offsets.x(packed);
+            int dy = Offsets.y(packed);
+            int dz = Offsets.z(packed);
+            if (dx * dx + dy * dy + dz * dz > 3 * r * r) {
+                break;
+            }
+            if (Math.abs(dx) > r || Math.abs(dy) > r || Math.abs(dz) > r) {
+                continue;
+            }
+            pos.setWithOffset(center, dx, dy, dz);
+            if (level.isLoaded(pos) && predicate.test(level.getBlockState(pos))) {
+                return Optional.of(pos.immutable());
             }
         }
         return Optional.empty();

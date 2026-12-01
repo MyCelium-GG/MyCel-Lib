@@ -30,8 +30,8 @@ public final class ClientProxy {
             Class<?> hooks = Class.forName("my.celium.org.client.ClientHooks");
             Method factory = hooks.getMethod("createConfigScreen", Object.class, String.class);
             return factory.invoke(null, parent, modId);
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            MycelLog.debug("Could not open config screen for '{}': {}", modId, e.toString());
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            MycelLog.warn("Could not open config screen for '{}'", modId, e);
             return null;
         }
     }

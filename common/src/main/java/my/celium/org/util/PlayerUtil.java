@@ -41,7 +41,7 @@ public final class PlayerUtil {
 
     /**
      * Gives {@code stack} to the player; whatever does not fit is dropped at
-     * their feet. The passed stack is consumed.
+     * their feet. The passed stack itself is not changed.
      *
      * @param player the player
      * @param stack  the items

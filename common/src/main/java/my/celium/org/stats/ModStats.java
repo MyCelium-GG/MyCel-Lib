@@ -4,10 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 
+import my.celium.org.internal.stats.Counters;
 import my.celium.org.internal.stats.MycelStats;
 import my.celium.org.metadata.ModMetadata;
 
@@ -39,9 +38,9 @@ public final class ModStats {
     private final String token;
     private final List<Entry> metrics;
     private final String errorPackage;
-    private final Map<String, AtomicInteger> counters = new ConcurrentHashMap<>();
+    private final Counters counters = new Counters();
     /** Named counter maps from {@link Builder#counters(String)}: id -> key -> count. */
-    private final Map<String, Map<String, AtomicInteger>> named;
+    private final Map<String, Counters> named;
     private volatile boolean running;
 
     private ModStats(Builder builder) {
@@ -49,9 +48,9 @@ public final class ModStats {
         this.token = builder.token;
         this.metrics = List.copyOf(builder.metrics);
         this.errorPackage = builder.errorPackage;
-        Map<String, Map<String, AtomicInteger>> maps = new java.util.LinkedHashMap<>();
+        Map<String, Counters> maps = new java.util.LinkedHashMap<>();
         for (String id : builder.counterIds) {
-            maps.put(id, new ConcurrentHashMap<>());
+            maps.put(id, new Counters());
         }
         this.named = java.util.Collections.unmodifiableMap(maps);
     }
@@ -71,11 +70,11 @@ public final class ModStats {
      * Counts one use of something, like {@code command_find}. Sent as the {@code usage} metric
      * (a map of counts) and reset after each send. Does nothing while stats are off.
      *
-     * @param what lowercase letters, digits and underscores
+     * @param what lowercase letters, digits and underscores (at most 64 characters, 200 different ones)
      */
     public void count(String what) {
         if (running && what != null) {
-            counters.computeIfAbsent(what, ignored -> new AtomicInteger()).incrementAndGet();
+            counters.add(what);
         }
     }
 
@@ -89,10 +88,9 @@ public final class ModStats {
      * @param key what was counted, kept short (at most 64 characters)
      */
     public void count(String id, String key) {
-        Map<String, AtomicInteger> map = named.get(id);
-        if (running && map != null && key != null && !key.isEmpty() && key.length() <= 64
-                && (map.size() < 200 || map.containsKey(key))) {
-            map.computeIfAbsent(key, ignored -> new AtomicInteger()).incrementAndGet();
+        Counters map = named.get(id);
+        if (running && map != null) {
+            map.add(key);
         }
     }
 
@@ -167,7 +165,7 @@ public final class ModStats {
      * @hidden
      */
     public Map<String, Integer> counters() {
-        return snapshot(counters);
+        return counters.snapshot();
     }
 
     /**
@@ -188,19 +186,8 @@ public final class ModStats {
      * @hidden
      */
     public Map<String, Integer> counters(String id) {
-        Map<String, AtomicInteger> map = named.get(id);
-        return map == null ? null : snapshot(map);
-    }
-
-    private static Map<String, Integer> snapshot(Map<String, AtomicInteger> source) {
-        Map<String, Integer> out = new java.util.TreeMap<>();
-        source.forEach((key, value) -> {
-            int count = value.get();
-            if (count > 0) {
-                out.put(key, count);
-            }
-        });
-        return out.isEmpty() ? null : out;
+        Counters map = named.get(id);
+        return map == null ? null : map.snapshot();
     }
 
     /**
@@ -209,8 +196,8 @@ public final class ModStats {
      * @hidden
      */
     public void resetCounters() {
-        counters.clear();
-        named.values().forEach(Map::clear);
+        counters.sent();
+        named.values().forEach(Counters::sent);
     }
 
     /**
@@ -220,6 +207,17 @@ public final class ModStats {
      */
     public void markRunning() {
         running = true;
+    }
+
+    /**
+     * Marks these stats as off and drops what was counted.
+     *
+     * @hidden
+     */
+    public void markStopped() {
+        running = false;
+        counters.clear();
+        named.values().forEach(Counters::clear);
     }
 
     /**

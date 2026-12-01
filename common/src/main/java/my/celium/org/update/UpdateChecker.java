@@ -1,6 +1,6 @@
 package my.celium.org.update;
 
-import java.io.InputStream;
+import java.math.BigInteger;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -9,11 +9,16 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import my.celium.org.internal.Links;
 import my.celium.org.internal.MycelExecutors;
 import my.celium.org.logging.MycelLog;
 import my.celium.org.metadata.ModMetadata;
@@ -27,8 +32,9 @@ import my.celium.org.metadata.ModMetadata;
  *       shared background pool);</li>
  *   <li>strict timeouts (8s connect, 12s total) and a 256&nbsp;KiB response cap;</li>
  *   <li>HTTPS only - any other scheme is refused;</li>
- *   <li>results cached per mod (re-checked at most once per 6 hours);</li>
- *   <li>at most one chatty line per mod with an update; everything else is debug;</li>
+ *   <li>results cached per mod (re-checked at most once per 6 hours, after a
+ *       failure at most every 30 minutes);</li>
+ *   <li>at most one chatty line per mod and new version; everything else is debug;</li>
  *   <li>any failure (DNS, TLS, HTTP error, malformed JSON) degrades to silence.</li>
  * </ul>
  *
@@ -45,14 +51,22 @@ public final class UpdateChecker {
     private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(12);
     private static final int MAX_BYTES = 256 * 1024;
     private static final long CACHE_MILLIS = 6L * 60 * 60 * 1000;
-    private static final HttpClient CLIENT = HttpClient.newBuilder()
-            .connectTimeout(CONNECT_TIMEOUT)
-            .followRedirects(HttpClient.Redirect.NORMAL)
-            // Look the pool up per task: MycelExecutors replaces it after a server stop.
-            .executor(task -> MycelExecutors.async().execute(task))
-            .build();
+    private static final long RETRY_MILLIS = 30L * 60 * 1000;
+    private static final Pattern VERSION = Pattern.compile("[0-9A-Za-z][0-9A-Za-z.+_-]{0,63}");
+
+    /** Created by the first check, so a machine where no HTTP client can be made still starts the game. */
+    private static final class Http {
+        static final HttpClient CLIENT = HttpClient.newBuilder()
+                .connectTimeout(CONNECT_TIMEOUT)
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .executor(MycelExecutors.async())
+                .build();
+    }
 
     private static final Map<String, UpdateResult> CACHE = new ConcurrentHashMap<>();
+    private static final Map<String, Long> FAILED = new ConcurrentHashMap<>();
+    private static final Map<String, String> ANNOUNCED = new ConcurrentHashMap<>();
+    private static final Set<String> RUNNING = ConcurrentHashMap.newKeySet();
     private static volatile boolean globallyEnabled = true;
 
     private UpdateChecker() {
@@ -76,23 +90,35 @@ public final class UpdateChecker {
      */
     public static void check(ModMetadata mod) {
         Objects.requireNonNull(mod, "mod");
-        if (!globallyEnabled || mod.updateUrl() == null) {
+        if (!globallyEnabled || mod.updateUrl() == null || !due(mod.id()) || !RUNNING.add(mod.id())) {
             return;
         }
-        UpdateResult cached = CACHE.get(mod.id());
-        if (cached != null && System.currentTimeMillis() - cached.checkedAtMillis() < CACHE_MILLIS) {
-            announceIfNeeded(cached);
-            return;
+        try {
+            MycelExecutors.async().execute(() -> {
+                try {
+                    UpdateResult result = query(mod);
+                    CACHE.put(mod.id(), result);
+                    FAILED.remove(mod.id());
+                    announceIfNeeded(result);
+                } catch (Exception | LinkageError e) {
+                    FAILED.put(mod.id(), System.currentTimeMillis());
+                    MycelLog.debug("Update check for '{}' failed quietly: {}", mod.id(), e.toString());
+                } finally {
+                    RUNNING.remove(mod.id());
+                }
+            });
+        } catch (RuntimeException e) {
+            RUNNING.remove(mod.id());
+            MycelLog.debug("Update check for '{}' could not start: {}", mod.id(), e.toString());
         }
-        MycelExecutors.async().execute(() -> {
-            try {
-                UpdateResult result = query(mod);
-                CACHE.put(mod.id(), result);
-                announceIfNeeded(result);
-            } catch (Exception e) {
-                MycelLog.debug("Update check for '{}' failed quietly: {}", mod.id(), e.toString());
-            }
-        });
+    }
+
+    private static boolean due(String modId) {
+        long now = System.currentTimeMillis();
+        UpdateResult cached = CACHE.get(modId);
+        Long failed = FAILED.get(modId);
+        return (cached == null || now - cached.checkedAtMillis() >= CACHE_MILLIS)
+                && (failed == null || now - failed >= RETRY_MILLIS);
     }
 
     /**
@@ -106,7 +132,7 @@ public final class UpdateChecker {
     }
 
     private static void announceIfNeeded(UpdateResult result) {
-        if (result.updateAvailable()) {
+        if (result.updateAvailable() && !result.latestVersion().equals(ANNOUNCED.put(result.modId(), result.latestVersion()))) {
             MycelLog.infoMod(result.modId(), "Update available: {} -> {}. See {}",
                     result.currentVersion(), result.latestVersion(),
                     result.url() == null ? "the project page" : result.url());
@@ -124,47 +150,48 @@ public final class UpdateChecker {
                 .header("User-Agent", "Mycel/" + my.celium.org.Mycel.getVersion() + " (update-check)")
                 .GET()
                 .build();
-        HttpResponse<InputStream> response =
-                CLIENT.send(request, HttpResponse.BodyHandlers.ofInputStream());
-        byte[] body;
-        // Read at most one byte past the cap so an oversized body is refused
-        // without ever buffering it.
-        try (InputStream in = response.body()) {
-            if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                throw new IllegalStateException("HTTP " + response.statusCode());
-            }
-            body = in.readNBytes(MAX_BYTES + 1);
+        // The request's own timeout ends with the headers; the future's covers a body that never ends.
+        CompletableFuture<HttpResponse<byte[]>> pending = Http.CLIENT.sendAsync(request,
+                HttpResponse.BodyHandlers.limiting(HttpResponse.BodyHandlers.ofByteArray(), MAX_BYTES));
+        HttpResponse<byte[]> response;
+        try {
+            response = pending.get(REQUEST_TIMEOUT.toMillis(), TimeUnit.MILLISECONDS);
+        } finally {
+            pending.cancel(true);
         }
-        if (body.length == 0 || body.length > MAX_BYTES) {
-            throw new IllegalStateException("Bad response size: " + body.length);
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new IllegalStateException("HTTP " + response.statusCode());
         }
-        JsonObject json = JsonParser
-                .parseString(new String(body, StandardCharsets.UTF_8))
-                .getAsJsonObject();
+        return parse(mod, new String(response.body(), StandardCharsets.UTF_8), System.currentTimeMillis());
+    }
+
+    /** Reads an update document. The text comes from the network: only plain versions and web links get through. */
+    static UpdateResult parse(ModMetadata mod, String document, long now) {
+        JsonObject json = JsonParser.parseString(document).getAsJsonObject();
         if (!json.has("version") || !json.get("version").isJsonPrimitive()) {
             throw new IllegalStateException("Update document has no 'version' string");
         }
         String latest = json.get("version").getAsString().trim();
+        if (!VERSION.matcher(latest).matches()) {
+            throw new IllegalStateException("Implausible version string");
+        }
         String url = json.has("url") && json.get("url").isJsonPrimitive()
                 ? json.get("url").getAsString().trim()
                 : null;
-        if (latest.isEmpty() || latest.length() > 64) {
-            throw new IllegalStateException("Implausible version string");
-        }
-        boolean newer = compareVersions(latest, mod.version()) > 0;
-        return new UpdateResult(mod.id(), mod.version(), latest,
-                url == null || url.isEmpty() ? null : url, newer, System.currentTimeMillis());
+        return new UpdateResult(mod.id(), mod.version(), latest, Links.web(url) == null ? null : url,
+                compareVersions(latest, mod.version()) > 0, now);
     }
 
     /**
-     * Compares dot/dash-separated versions. Numeric segments compare
-     * numerically, others lexicographically; a version with more segments wins
-     * only when all shared segments are equal and the remainder is numeric.
-     * Returns negative/zero/positive like {@link Comparable#compareTo}.
+     * Compares versions: a leading {@code v} and {@code +build} metadata are
+     * ignored, segments are separated by dots and dashes, numbers compare as
+     * numbers (also inside names: {@code beta10} is newer than {@code beta9}),
+     * and a missing segment counts as {@code 0}, so a release beats its own
+     * pre-releases. Returns negative/zero/positive like {@link Comparable#compareTo}.
      */
     static int compareVersions(String a, String b) {
-        String[] left = a.split("[.\\-+]");
-        String[] right = b.split("[.\\-+]");
+        String[] left = segments(a);
+        String[] right = segments(b);
         int length = Math.max(left.length, right.length);
         for (int i = 0; i < length; i++) {
             String l = i < left.length ? left[i] : "0";
@@ -177,26 +204,53 @@ public final class UpdateChecker {
         return 0;
     }
 
-    private static int compareSegment(String l, String r) {
-        Integer ln = tryParse(l);
-        Integer rn = tryParse(r);
-        if (ln != null && rn != null) {
-            return Integer.compare(ln, rn);
+    private static String[] segments(String version) {
+        String core = version.trim();
+        int build = core.indexOf('+');
+        if (build > 0) {
+            core = core.substring(0, build);
         }
-        if (ln != null) {
-            return 1; // numeric beats qualifier ("1.2" > "1.2-beta")
+        if (core.length() > 1 && (core.charAt(0) == 'v' || core.charAt(0) == 'V') && digit(core.charAt(1))) {
+            core = core.substring(1);
         }
-        if (rn != null) {
-            return -1;
-        }
-        return l.compareToIgnoreCase(r);
+        return core.split("[.\\-]");
     }
 
-    private static Integer tryParse(String segment) {
-        try {
-            return Integer.parseInt(segment);
-        } catch (NumberFormatException e) {
-            return null;
+    private static int compareSegment(String l, String r) {
+        boolean leftNumber = !l.isEmpty() && l.chars().allMatch(c -> digit((char) c));
+        boolean rightNumber = !r.isEmpty() && r.chars().allMatch(c -> digit((char) c));
+        if (leftNumber != rightNumber) {
+            return leftNumber ? 1 : -1; // numeric beats qualifier ("1.2" > "1.2-beta")
         }
+        int i = 0;
+        int j = 0;
+        while (i < l.length() && j < r.length()) {
+            int compared;
+            if (digit(l.charAt(i)) && digit(r.charAt(j))) {
+                int endLeft = endOfNumber(l, i);
+                int endRight = endOfNumber(r, j);
+                compared = new BigInteger(l.substring(i, endLeft)).compareTo(new BigInteger(r.substring(j, endRight)));
+                i = endLeft;
+                j = endRight;
+            } else {
+                compared = Character.compare(Character.toLowerCase(l.charAt(i++)), Character.toLowerCase(r.charAt(j++)));
+            }
+            if (compared != 0) {
+                return compared;
+            }
+        }
+        return Integer.compare(l.length() - i, r.length() - j);
+    }
+
+    private static int endOfNumber(String text, int from) {
+        int end = from;
+        while (end < text.length() && digit(text.charAt(end))) {
+            end++;
+        }
+        return end;
+    }
+
+    private static boolean digit(char c) {
+        return c >= '0' && c <= '9';
     }
 }

@@ -3,11 +3,14 @@ package my.celium.org.translation;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -49,6 +52,9 @@ public final class ModLang {
     public static final String DEFAULT = "en_us";
 
     private static final Map<String, ModLang> MODS = new ConcurrentHashMap<>();
+
+    private static final Pattern CODE = Pattern.compile("[a-z0-9_]{2,16}");
+    private static final int MAX_CACHED = 256;
 
     private final String modId;
     private final Class<?> anchor;
@@ -234,8 +240,28 @@ public final class ModLang {
         return null;
     }
 
+    /**
+     * The language code comes from the player's client, so it can be anything: only plain codes reach
+     * the resource path, and codes without a file are not remembered without limit.
+     */
     private Map<String, String> file(String code) {
-        return files.computeIfAbsent(code, this::load);
+        Map<String, String> known = files.get(code);
+        if (known != null) {
+            return known;
+        }
+        if (!CODE.matcher(code).matches()) {
+            return Map.of();
+        }
+        Map<String, String> loaded = load(code);
+        if (!loaded.isEmpty() || files.size() < MAX_CACHED) {
+            files.putIfAbsent(code, loaded);
+        }
+        return loaded;
+    }
+
+    /** How many language codes are remembered, for tests. */
+    int remembered() {
+        return files.size();
     }
 
     private Map<String, String> load(String code) {
@@ -324,8 +350,10 @@ public final class ModLang {
         while (i < n) {
             char c = template.charAt(i);
             if (c != '%' || i + 1 >= n) {
-                text.accept(String.valueOf(c));
-                i++;
+                int end = template.indexOf('%', i + 1);
+                end = end < 0 ? n : end;
+                text.accept(template.substring(i, end));
+                i = end;
                 continue;
             }
             char d = template.charAt(i + 1);
@@ -345,7 +373,8 @@ public final class ModLang {
             }
             if (j > i + 1 && j + 1 < n && template.charAt(j) == '$'
                     && (template.charAt(j + 1) == 's' || template.charAt(j + 1) == 'd')) {
-                int index = Integer.parseInt(template.substring(i + 1, j)) - 1;
+                // Absurdly long numbers are placeholders without a value, not a crash.
+                int index = j - i > 6 ? -1 : Integer.parseInt(template.substring(i + 1, j)) - 1;
                 emit(args, index, text, arg, template.substring(i, j + 2));
                 i = j + 2;
                 continue;
@@ -382,14 +411,36 @@ public final class ModLang {
 
     /** The game's language on a client, read without referencing client classes on servers. */
     private static final class ClientLanguage {
-        static String selected() {
+        /** Looked up once; {@code null} when there is no client. */
+        private static final Method INSTANCE;
+        private static final Field OPTIONS;
+        private static final Field CODE;
+
+        static {
+            Method instance = null;
+            Field options = null;
+            Field code = null;
             try {
                 Class<?> mc = Class.forName("net.minecraft.client.Minecraft");
-                Object instance = mc.getMethod("getInstance").invoke(null);
-                Object options = mc.getField("options").get(instance);
-                Object code = options.getClass().getField("languageCode").get(options);
-                return code == null ? DEFAULT : code.toString().toLowerCase(Locale.ROOT);
+                options = mc.getField("options");
+                code = options.getType().getField("languageCode");
+                instance = mc.getMethod("getInstance");
             } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+                MycelLog.debug("No client language here: {}", e.toString());
+            }
+            INSTANCE = instance;
+            OPTIONS = options;
+            CODE = code;
+        }
+
+        static String selected() {
+            if (INSTANCE == null) {
+                return DEFAULT;
+            }
+            try {
+                Object code = CODE.get(OPTIONS.get(INSTANCE.invoke(null)));
+                return code == null ? DEFAULT : code.toString().toLowerCase(Locale.ROOT);
+            } catch (ReflectiveOperationException | RuntimeException e) {
                 return DEFAULT;
             }
         }

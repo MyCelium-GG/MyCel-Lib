@@ -54,6 +54,12 @@ final class MycelStatsContext extends SimpleContext {
         executor.scheduleAtFixedRate(task, delay, period, unit);
     }
 
+    /** Stops without the last send {@link #shutdown()} does: the player just turned stats off. */
+    void abort() {
+        submissionActive = false;
+        executor.shutdownNow();
+    }
+
     @Override
     public void shutdown() {
         try {

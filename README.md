@@ -130,9 +130,9 @@ MycelNetwork.register(META, PING);
 MycelNetwork.sendToPlayer(player, PING, new PingPacket("hi"));
 ```
 
-On Fabric, if you register packets after Mycel's entrypoint ran, call
-`FabricNetworking.flush()` once from your entrypoint. On Forge/NeoForge the payload
-event always fires after every mod constructor, so nothing extra is needed.
+Register packets during mod init; nothing extra is needed on any loader. (Up to Mycel
+1.7.0, Fabric mods had to call `FabricNetworking.flush()` from their entrypoint; they
+still can.)
 
 ### Config screen
 

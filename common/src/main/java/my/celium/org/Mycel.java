@@ -14,9 +14,10 @@ import my.celium.org.config.ConfigBuilder;
 import my.celium.org.config.ConfigValue;
 import my.celium.org.config.MycelConfig;
 import my.celium.org.diag.MycelDump;
-import my.celium.org.internal.ClientProxy;
 import my.celium.org.event.MycelEvents;
 import my.celium.org.event.ServerLifecycleEvent;
+import my.celium.org.internal.ClientProxy;
+import my.celium.org.internal.Guard;
 import my.celium.org.internal.PlatformHolder;
 import my.celium.org.internal.UpdateNotices;
 import my.celium.org.logging.MycelLog;
@@ -121,7 +122,9 @@ public final class Mycel {
         for (ModMetadata mod : MODS.values()) {
             UpdateChecker.check(mod);
         }
-        my.celium.org.internal.stats.MycelStats.init(shareStats, shareErrors, statsAsked, flag, dumpUploads);
+        // Nice to have: whatever goes wrong in there must not keep the game from starting.
+        Guard.run("Mycel's stats setup", () -> my.celium.org.internal.stats.MycelStats.init(shareStats, shareErrors,
+                statsAsked, flag, dumpUploads));
         MycelLog.info("Mycel {} initialized on {} (loader {}, MC {})", VERSION,
                 platform.platform().displayName(), platform.loaderVersion(), platform.minecraftVersion());
     }
@@ -208,7 +211,7 @@ public final class Mycel {
      * @return whether it is enabled
      */
     public static boolean isEnabled(String modId) {
-        return ENABLED.getOrDefault(modId, Boolean.TRUE);
+        return modId == null || ENABLED.getOrDefault(modId, Boolean.TRUE);
     }
 
     /**

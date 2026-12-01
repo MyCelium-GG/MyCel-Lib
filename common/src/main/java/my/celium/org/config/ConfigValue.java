@@ -1,5 +1,6 @@
 package my.celium.org.config;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -11,12 +12,15 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 
+import my.celium.org.internal.Guard;
+import my.celium.org.logging.MycelLog;
+
 /**
  * A single typed configuration value.
  *
  * <p>Values are created through {@link ConfigBuilder} and owned by a
  * {@link MycelConfig}. Reads are cheap and thread-safe. Writes validate,
- * notify listeners and persist (debounced by the owning config).
+ * notify listeners and persist (once per {@link MycelConfig#edit}).
  *
  * <p>Programmatic {@link #set(Object)} calls with invalid data throw
  * {@link IllegalArgumentException}; data loaded from disk is clamped or
@@ -127,7 +131,7 @@ public abstract class ConfigValue<T> {
             return;
         }
         current = checked;
-        onChanged(old, checked);
+        onChanged(checked);
     }
 
     /** Resets to the default value (persists + notifies when changed). */
@@ -144,17 +148,30 @@ public abstract class ConfigValue<T> {
         listeners.add(Objects.requireNonNull(listener, "listener"));
     }
 
-    /** Applies a raw value loaded from disk; invalid data falls back to the default. */
-    void loadRaw(JsonElement element) {
+    /** Applies a raw value loaded from disk; invalid data falls back to the default with a warning. */
+    final void loadRaw(JsonElement element) {
         if (element == null || element.isJsonNull()) {
             current = defaultValue;
             return;
         }
         try {
-            current = check(deserialize(element));
+            current = lenient(element);
         } catch (RuntimeException e) {
             current = defaultValue;
+            warnLoad("is not valid ({}); using the default", e.getMessage() == null ? e.toString() : e.getMessage());
         }
+    }
+
+    /** Reads disk data; subclasses bring values that are only out of range back into it. */
+    T lenient(JsonElement element) {
+        return check(deserialize(element));
+    }
+
+    /** Warns about this value's entry in the config file. */
+    final void warnLoad(String problem, Object... args) {
+        MycelConfig config = owner;
+        MycelLog.warnMod(config == null ? "mycel" : config.modId(),
+                "Setting '" + displayPath() + "' in the config file " + problem, args);
     }
 
     JsonElement saveRaw() {
@@ -199,18 +216,22 @@ public abstract class ConfigValue<T> {
      */
     protected abstract T deserialize(JsonElement element);
 
-    private void onChanged(T oldValue, T newValue) {
+    private void onChanged(T newValue) {
         MycelConfig owner = owner();
         if (owner != null) {
             owner.markDirty();
         }
+        fire(newValue);
+    }
+
+    /** Tells the listeners the current value, after a reload changed it. */
+    void fireChanged() {
+        fire(current);
+    }
+
+    private void fire(T value) {
         for (Consumer<T> listener : listeners) {
-            try {
-                listener.accept(newValue);
-            } catch (RuntimeException e) {
-                my.celium.org.logging.MycelLog.warn("Config listener for '{}.{}' threw; ignoring",
-                        displayPath(), e.toString());
-            }
+            Guard.run("The config listener for '" + displayPath() + "'", () -> listener.accept(value));
         }
     }
 
@@ -223,6 +244,15 @@ public abstract class ConfigValue<T> {
 
     private MycelConfig owner() {
         return owner;
+    }
+
+    /** A number as written, at any size: parsing it as an int first would wrap 99999999999 around. */
+    private static BigDecimal number(JsonElement element) {
+        try {
+            return new BigDecimal(element.getAsString().trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("not a number: " + element, e);
+        }
     }
 
     private String displayPath() {
@@ -338,14 +368,13 @@ public abstract class ConfigValue<T> {
         }
 
         @Override
-        void loadRaw(JsonElement element) {
-            // Disk data is clamped, never rejected.
-            try {
-                int parsed = deserializeLenient(element);
-                super.current = Math.min(max, Math.max(min, parsed));
-            } catch (RuntimeException e) {
-                super.current = getDefault();
+        Integer lenient(JsonElement element) {
+            BigDecimal parsed = number(element);
+            if (parsed.compareTo(BigDecimal.valueOf(min)) < 0 || parsed.compareTo(BigDecimal.valueOf(max)) > 0) {
+                warnLoad("is out of range [{}, {}]; using the nearest allowed value", min, max);
+                return parsed.compareTo(BigDecimal.valueOf(min)) < 0 ? min : max;
             }
+            return parsed.intValue();
         }
 
         @Override
@@ -355,15 +384,7 @@ public abstract class ConfigValue<T> {
 
         @Override
         protected Integer deserialize(JsonElement element) {
-            return check(deserializeLenient(element));
-        }
-
-        private int deserializeLenient(JsonElement element) {
-            try {
-                return element.getAsInt();
-            } catch (RuntimeException e) {
-                return Integer.parseInt(element.getAsString().trim());
-            }
+            return lenient(element);
         }
     }
 
@@ -428,13 +449,13 @@ public abstract class ConfigValue<T> {
         }
 
         @Override
-        void loadRaw(JsonElement element) {
-            try {
-                long parsed = deserializeLenient(element);
-                super.current = Math.min(max, Math.max(min, parsed));
-            } catch (RuntimeException e) {
-                super.current = getDefault();
+        Long lenient(JsonElement element) {
+            BigDecimal parsed = number(element);
+            if (parsed.compareTo(BigDecimal.valueOf(min)) < 0 || parsed.compareTo(BigDecimal.valueOf(max)) > 0) {
+                warnLoad("is out of range [{}, {}]; using the nearest allowed value", min, max);
+                return parsed.compareTo(BigDecimal.valueOf(min)) < 0 ? min : max;
             }
+            return parsed.longValue();
         }
 
         @Override
@@ -444,15 +465,7 @@ public abstract class ConfigValue<T> {
 
         @Override
         protected Long deserialize(JsonElement element) {
-            return check(deserializeLenient(element));
-        }
-
-        private long deserializeLenient(JsonElement element) {
-            try {
-                return element.getAsLong();
-            } catch (RuntimeException e) {
-                return Long.parseLong(element.getAsString().trim());
-            }
+            return lenient(element);
         }
     }
 
@@ -518,17 +531,15 @@ public abstract class ConfigValue<T> {
         }
 
         @Override
-        void loadRaw(JsonElement element) {
-            try {
-                double parsed = deserializeLenient(element);
-                if (Double.isNaN(parsed)) {
-                    super.current = getDefault();
-                } else {
-                    super.current = Math.min(max, Math.max(min, parsed));
-                }
-            } catch (RuntimeException e) {
-                super.current = getDefault();
+        Double lenient(JsonElement element) {
+            double parsed = deserializeLenient(element);
+            if (Double.isNaN(parsed)) {
+                throw new IllegalArgumentException("not a number");
             }
+            if (parsed < min || parsed > max) {
+                warnLoad("is out of range [{}, {}]; using the nearest allowed value", min, max);
+            }
+            return Math.min(max, Math.max(min, parsed));
         }
 
         @Override
@@ -599,13 +610,15 @@ public abstract class ConfigValue<T> {
         }
 
         @Override
-        void loadRaw(JsonElement element) {
-            try {
-                String text = element.getAsString();
-                super.current = text.length() > maxLength ? text.substring(0, maxLength) : text;
-            } catch (RuntimeException e) {
-                super.current = getDefault();
+        String lenient(JsonElement element) {
+            String text = element.getAsString();
+            if (text.length() <= maxLength) {
+                return text;
             }
+            warnLoad("is longer than {} characters; cutting it", maxLength);
+            // Never cut a character outside the basic plane in half.
+            int end = maxLength > 0 && Character.isHighSurrogate(text.charAt(maxLength - 1)) ? maxLength - 1 : maxLength;
+            return text.substring(0, end);
         }
 
         @Override
@@ -680,7 +693,7 @@ public abstract class ConfigValue<T> {
         protected E deserialize(JsonElement element) {
             String name = element.getAsString().trim();
             for (E constant : type.getEnumConstants()) {
-                if (constant.name().equalsIgnoreCase(name)) {
+                if (constant.name().equalsIgnoreCase(name) || constant.toString().equalsIgnoreCase(name)) {
                     return constant;
                 }
             }
@@ -733,12 +746,19 @@ public abstract class ConfigValue<T> {
 
         @Override
         protected List<String> deserialize(JsonElement element) {
+            if (element.isJsonPrimitive()) {
+                return List.of(element.getAsString());
+            }
             if (!element.isJsonArray()) {
-                throw new IllegalArgumentException("Expected a JSON array");
+                throw new IllegalArgumentException("expected a list");
             }
             List<String> list = new ArrayList<>();
             for (JsonElement entry : element.getAsJsonArray()) {
-                list.add(entry.getAsString());
+                if (entry.isJsonPrimitive()) {
+                    list.add(entry.getAsString());
+                } else {
+                    warnLoad("has an entry that is not text; skipping it");
+                }
             }
             return List.copyOf(list);
         }

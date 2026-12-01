@@ -38,6 +38,9 @@ public final class NeoForgeNetworking {
             var connection = net.minecraft.client.Minecraft.getInstance().getConnection();
             return connection != null && connection.hasChannel(id);
         });
+        NetworkHooks.setOnRegister(late -> MycelLog.error(
+                "Packet {} was registered after the network setup and will not work; register it in the mod constructor",
+                late.id()));
         for (PacketDefinition<?> definition : MycelNetwork.definitions()) {
             if (definition.direction() == PacketDirection.TO_SERVER) {
                 registerServerbound(registrar, definition);
@@ -61,10 +64,9 @@ public final class NeoForgeNetworking {
                         : sender.level() instanceof net.minecraft.server.level.ServerLevel level
                                 ? level.getServer()
                                 : null;
-                definition.handler().handle(payload,
-                        new PacketContext(PacketDirection.TO_SERVER, server, serverPlayer));
+                NetworkHooks.handle(definition, payload, new PacketContext(PacketDirection.TO_SERVER, server, serverPlayer));
             } catch (RuntimeException e) {
-                MycelLog.warn("Serverbound packet {} handler threw: {}", definition.id(), e.toString());
+                MycelLog.warn("Serverbound packet {} failed", definition.id(), e);
             }
         }));
     }
@@ -76,9 +78,9 @@ public final class NeoForgeNetworking {
         }
         registrar.playToClient(definition.type(), definition.codec(), (payload, context) -> context.enqueueWork(() -> {
             try {
-                definition.handler().handle(payload, new PacketContext(PacketDirection.TO_CLIENT, null, null));
+                NetworkHooks.handle(definition, payload, new PacketContext(PacketDirection.TO_CLIENT, null, null));
             } catch (RuntimeException e) {
-                MycelLog.warn("Clientbound packet {} handler threw: {}", definition.id(), e.toString());
+                MycelLog.warn("Clientbound packet {} failed", definition.id(), e);
             }
         }));
     }

@@ -6,8 +6,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import my.celium.org.Mycel;
 import my.celium.org.config.ConfigValue;
@@ -40,7 +38,7 @@ public final class StatsData {
             "voicechat", "essential", "worldedit", "luckperms", "ftbchunks", "ftbquests", "betterf3",
             "darkmode", "faststats");
 
-    private static final Map<String, AtomicInteger> COUNTERS = new ConcurrentHashMap<>();
+    private static final Counters COUNTERS = new Counters();
 
     private StatsData() {
     }
@@ -51,23 +49,22 @@ public final class StatsData {
      * @param what a lowercase name like {@code dump_upload}
      */
     public static void count(String what) {
-        COUNTERS.computeIfAbsent(what, ignored -> new AtomicInteger()).incrementAndGet();
+        COUNTERS.add(what);
     }
 
     /** The counts since the last send, or {@code null} when nothing happened. */
     static Map<String, Integer> counters() {
-        Map<String, Integer> out = new LinkedHashMap<>();
-        COUNTERS.forEach((key, value) -> {
-            if (value.get() > 0) {
-                out.put(key, value.get());
-            }
-        });
-        return out.isEmpty() ? null : out;
+        return COUNTERS.snapshot();
     }
 
     /** Called after FastStats accepted a send: counting starts over. */
     static void resetCounters() {
-        COUNTERS.values().forEach(counter -> counter.set(0));
+        COUNTERS.sent();
+    }
+
+    /** Drops the counts, sent or not. */
+    static void clear() {
+        COUNTERS.clear();
     }
 
     /** Ids of every mod registered with Mycel (MyCelium's and third-party). */

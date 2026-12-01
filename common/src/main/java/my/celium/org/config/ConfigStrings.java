@@ -223,7 +223,8 @@ public final class ConfigStrings {
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static Object parseEnum(ConfigValue.EnumValue typed, String input) {
         for (Object constant : typed.type().getEnumConstants()) {
-            if (((Enum<?>) constant).name().equalsIgnoreCase(input.trim())) {
+            if (((Enum<?>) constant).name().equalsIgnoreCase(input.trim())
+                    || constant.toString().equalsIgnoreCase(input.trim())) {
                 return constant;
             }
         }

@@ -91,6 +91,9 @@ public final class ForgeNetworking {
             channel = serverFlow.build();
         }
         built = true;
+        NetworkHooks.setOnRegister(late -> MycelLog.error(
+                "Packet {} was registered after the network setup and will not work; register it in the mod constructor",
+                late.id()));
         NetworkHooks.setPresence((player, id) -> {
             Channel<CustomPacketPayload> current = channel;
             return current != null && current.isRemotePresent(player.connection.getConnection());
@@ -121,10 +124,9 @@ public final class ForgeNetworking {
                     MinecraftServer server = sender != null && sender.level() instanceof ServerLevel level
                             ? level.getServer()
                             : null;
-                    definition.handler().handle(payload,
-                            new PacketContext(PacketDirection.TO_SERVER, server, serverPlayer));
+                    NetworkHooks.handle(definition, payload, new PacketContext(PacketDirection.TO_SERVER, server, serverPlayer));
                 } catch (RuntimeException e) {
-                    MycelLog.warn("Serverbound packet {} handler threw: {}", definition.id(), e.toString());
+                    MycelLog.warn("Serverbound packet {} failed", definition.id(), e);
                 }
             });
             // Unhandled payloads are dispatched again on the game thread, from a buffer already read.
@@ -141,9 +143,9 @@ public final class ForgeNetworking {
         flow.add(definition.type(), adapt(definition.codec()), (payload, context) -> {
             context.enqueueWork(() -> {
                 try {
-                    definition.handler().handle(payload, new PacketContext(PacketDirection.TO_CLIENT, null, null));
+                    NetworkHooks.handle(definition, payload, new PacketContext(PacketDirection.TO_CLIENT, null, null));
                 } catch (RuntimeException e) {
-                    MycelLog.warn("Clientbound packet {} handler threw: {}", definition.id(), e.toString());
+                    MycelLog.warn("Clientbound packet {} failed", definition.id(), e);
                 }
             });
             context.setPacketHandled(true);

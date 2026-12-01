@@ -533,14 +533,16 @@ public final class TextUtil {
     }
 
     /**
-     * A clickable label that opens a web page.
+     * A clickable label that opens a web page. Anything but an {@code http(s)} address gives the
+     * plain label: Minecraft disconnects players who are sent such a link.
      *
      * @param label the label, e.g. {@code "Open"}
      * @param url   the https address
      * @return the link
      */
     public static MutableComponent link(String label, String url) {
-        return clickable(label, new net.minecraft.network.chat.ClickEvent.OpenUrl(java.net.URI.create(url)), url);
+        net.minecraft.network.chat.ClickEvent open = my.celium.org.internal.Links.open(url);
+        return open == null ? literal(label).withStyle(style -> style.withColor(LINK)) : clickable(label, open, url);
     }
 
     /**

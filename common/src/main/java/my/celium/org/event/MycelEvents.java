@@ -1,10 +1,11 @@
 package my.celium.org.event;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
-import my.celium.org.logging.MycelLog;
+import my.celium.org.internal.Guard;
 
 /**
  * Tiny loader-independent event hub.
@@ -15,7 +16,8 @@ import my.celium.org.logging.MycelLog;
  * differences, not to reinvent Minecraft's event systems.
  *
  * <p>All events fire on the server thread. A throwing listener is logged and
- * skipped so one bad handler cannot break the others.
+ * skipped so one bad handler cannot break the others, also when it fails with
+ * an error because its mod was built for another Minecraft version.
  *
  * <p>Subscribe once, from mod init:
  * <pre>{@code
@@ -42,7 +44,7 @@ public final class MycelEvents {
      * @param listener called with the event on the server thread
      */
     public static void onPlayerJoin(Consumer<PlayerJoinEvent> listener) {
-        JOIN.add(listener);
+        JOIN.add(Objects.requireNonNull(listener, "listener"));
     }
 
     /**
@@ -51,7 +53,7 @@ public final class MycelEvents {
      * @param listener called with the event on the server thread
      */
     public static void onPlayerLeave(Consumer<PlayerLeaveEvent> listener) {
-        LEAVE.add(listener);
+        LEAVE.add(Objects.requireNonNull(listener, "listener"));
     }
 
     /**
@@ -60,7 +62,7 @@ public final class MycelEvents {
      * @param listener called with the event on the server thread
      */
     public static void onServerLifecycle(Consumer<ServerLifecycleEvent> listener) {
-        LIFECYCLE.add(listener);
+        LIFECYCLE.add(Objects.requireNonNull(listener, "listener"));
     }
 
     /**
@@ -69,7 +71,7 @@ public final class MycelEvents {
      * @param listener called with the event on the server thread
      */
     public static void onEntityReplaced(Consumer<EntityReplacedEvent> listener) {
-        REPLACED.add(listener);
+        REPLACED.add(Objects.requireNonNull(listener, "listener"));
     }
 
     // Called by the loader modules. Not public API (but must be visible across modules).
@@ -116,11 +118,7 @@ public final class MycelEvents {
 
     private static <T> void fire(List<Consumer<T>> listeners, T event, String name) {
         for (Consumer<T> listener : listeners) {
-            try {
-                listener.accept(event);
-            } catch (RuntimeException e) {
-                MycelLog.warn("Event listener for {} threw; skipping: {}", name, e.toString());
-            }
+            Guard.run("A " + name + " listener (" + listener.getClass().getName() + ")", () -> listener.accept(event));
         }
     }
 }

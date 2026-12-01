@@ -1,8 +1,6 @@
 package my.celium.org.registry;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.ServiceLoader;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -159,10 +157,7 @@ public final class MycelRegistry<T> {
 
         private static RegistryBridge bridge() {
             if (bridge == null) {
-                List<RegistryBridge> found = new ArrayList<>();
-                for (RegistryBridge candidate : ServiceLoader.load(RegistryBridge.class)) {
-                    found.add(candidate);
-                }
+                List<RegistryBridge> found = my.celium.org.internal.Services.load(RegistryBridge.class);
                 if (found.isEmpty()) {
                     throw new IllegalStateException("No RegistryBridge on the classpath");
                 }

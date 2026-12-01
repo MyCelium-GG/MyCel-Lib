@@ -9,6 +9,7 @@ import java.util.function.Consumer;
 
 import com.google.gson.JsonObject;
 
+import my.celium.org.internal.JsonConfigStore;
 import my.celium.org.logging.MycelLog;
 import my.celium.org.metadata.ModMetadata;
 
@@ -233,13 +234,21 @@ public final class ConfigBuilder {
             throw new IllegalStateException("ConfigBuilder has already been built");
         }
         built = true;
+        for (ConfigValue<?> value : values) {
+            boolean root = value.category().isEmpty();
+            if (root && (value.key().equals(JsonConfigStore.VERSION_KEY)
+                    || values.stream().anyMatch(other -> other.category().equals(value.key())))) {
+                MycelLog.errorMod(metadata.id(), "Config key '{}' clashes with a category or Mycel's own key of that "
+                        + "name; it cannot be saved. Rename it.", value.key());
+            }
+        }
         MycelConfig config = new MycelConfig(metadata, List.copyOf(values), schemaVersion,
                 new LinkedHashMap<>(migrations));
         my.celium.org.Mycel.registerConfig(config);
         try {
             config.load();
         } catch (RuntimeException e) {
-            MycelLog.warnMod(metadata.id(), "Failed to load config, using defaults: {}", e.toString());
+            MycelLog.warnMod(metadata.id(), "Failed to load config, using defaults", e);
         }
         return config;
     }

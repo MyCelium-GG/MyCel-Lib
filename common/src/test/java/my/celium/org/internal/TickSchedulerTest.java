@@ -65,4 +65,39 @@ class TickSchedulerTest {
         TickScheduler.tick();
         assertTrue(events.isEmpty());
     }
+
+    @Test
+    void cancellingWithinTheSameTickCounts() {
+        List<String> events = new ArrayList<>();
+        ScheduledTask[] second = new ScheduledTask[1];
+        TickScheduler.runEvery(1, () -> second[0].cancel());
+        second[0] = TickScheduler.runEvery(1, () -> events.add("ran"));
+        TickScheduler.tick();
+        assertTrue(events.isEmpty());
+    }
+
+    @Test
+    void hugeDelaysNeverFire() {
+        List<String> events = new ArrayList<>();
+        TickScheduler.tick();
+        TickScheduler.runLater(Long.MAX_VALUE, () -> events.add("later"));
+        TickScheduler.runEvery(Long.MAX_VALUE, () -> events.add("every"));
+        TickScheduler.tick();
+        TickScheduler.tick();
+        assertTrue(events.isEmpty());
+    }
+
+    @Test
+    void tasksOfOneTickRunInOrderAndSurviveErrors() {
+        List<Integer> events = new ArrayList<>();
+        for (int i = 0; i < 20; i++) {
+            int n = i;
+            TickScheduler.runLater(1, () -> events.add(n));
+        }
+        TickScheduler.runLater(0, () -> {
+            throw new NoSuchMethodError("gone");
+        });
+        TickScheduler.tick();
+        assertEquals(java.util.stream.IntStream.range(0, 20).boxed().toList(), events);
+    }
 }

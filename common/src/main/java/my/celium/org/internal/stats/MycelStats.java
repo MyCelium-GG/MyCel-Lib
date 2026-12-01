@@ -49,6 +49,11 @@ public final class MycelStats {
         asked = askedFlag;
         updateChecker = updates;
         dumpUploads = uploads;
+        share.onChange(on -> {
+            if (!on) {
+                stop();
+            }
+        });
         if (!PlatformHolder.get().isClient()) {
             if (share.get()) {
                 MycelLog.info("Mycel shares anonymous usage stats with the MyCelium team. Turn it off with "
@@ -116,6 +121,27 @@ public final class MycelStats {
         for (my.celium.org.stats.ModStats stats : MODS) {
             startMod(stats);
         }
+    }
+
+    /** Stats were turned off while the game runs: nothing more is sent. Turning them on needs a restart. */
+    private static synchronized void stop() {
+        if (!running) {
+            return;
+        }
+        running = false;
+        for (my.celium.org.stats.ModStats stats : MODS) {
+            stats.markStopped();
+        }
+        StatsData.clear();
+        try {
+            StatsRuntime.abort();
+        } catch (LinkageError | RuntimeException e) {
+            MycelLog.warn("Could not stop the stats cleanly", e);
+        }
+    }
+
+    static boolean errorsOn() {
+        return running && shareErrors != null && shareErrors.get();
     }
 
     /**

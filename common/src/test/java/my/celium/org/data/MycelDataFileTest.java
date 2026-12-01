@@ -111,4 +111,43 @@ class MycelDataFileTest {
         assertThrows(IllegalArgumentException.class, () -> MycelDataFile.inConfigDir(META, "../evil.json"));
         assertThrows(IllegalArgumentException.class, () -> MycelDataFile.inConfigDir(META, ""));
     }
+
+    static final class Circle {
+        java.util.List<Circle> inside = new java.util.ArrayList<>(java.util.List.of());
+
+        Circle() {
+            inside.add(this);
+        }
+    }
+
+    static final class Fussy {
+        Fussy() {
+            throw new IllegalArgumentException("no");
+        }
+    }
+
+    @Test
+    void unserializableDataIsReportedNotThrownAndKeepsTheOldFile(@TempDir Path dir) throws Exception {
+        MycelDataFile file = MycelDataFile.at(META, dir.resolve("data.json"));
+        assertTrue(file.write(new Root()));
+        String before = Files.readString(file.path());
+        assertFalse(file.write(new Circle()));
+        assertFalse(file.write(Map.of("x", Double.NaN)));
+        assertEquals(before, Files.readString(file.path()));
+    }
+
+    @Test
+    void dataOverTheCapIsNotSaved(@TempDir Path dir) throws Exception {
+        MycelDataFile file = MycelDataFile.at(META, dir.resolve("data.json")).withMaxBytes(100);
+        assertTrue(file.write(Map.of("a", "small")));
+        assertFalse(file.write(Map.of("a", "x".repeat(200))));
+        assertTrue(Files.readString(file.path()).contains("small"));
+    }
+
+    @Test
+    void constructorsThatThrowGiveTheFallback(@TempDir Path dir) throws Exception {
+        Path path = Files.writeString(dir.resolve("data.json"), "{}");
+        assertEquals(null, MycelDataFile.at(META, path).read(Fussy.class, () -> null));
+        assertTrue(Files.exists(dir.resolve("data.json.broken")));
+    }
 }

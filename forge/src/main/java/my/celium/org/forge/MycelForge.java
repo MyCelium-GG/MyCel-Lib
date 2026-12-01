@@ -70,9 +70,9 @@ public final class MycelForge {
     private void onServerStopped(ServerStoppedEvent event) {
         MycelEvents.fireServerLifecycle(
                 new ServerLifecycleEvent(event.getServer(), ServerLifecycleEvent.Phase.STOPPED));
-        ServerHolder.clear();
+        ServerHolder.clear(event.getServer());
         TickScheduler.clear();
-        MycelExecutors.shutdown();
+        MycelExecutors.drain();
     }
 
     private void onServerTick(TickEvent.ServerTickEvent.Post event) {

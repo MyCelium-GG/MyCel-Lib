@@ -70,11 +70,19 @@ public final class CommandHelper {
     /**
      * Sends a success message (appears in chat, not the action bar).
      *
+     * <p>A player always gets it, also when the {@code sendCommandFeedback} game rule is off: they
+     * asked for this answer, and vanilla would otherwise drop it silently, so a command like
+     * {@code /mycel info} looked dead. Consoles and command blocks keep vanilla's rules.
+     *
      * @param source  who ran the command
      * @param message the message
      */
     public static void success(CommandSourceStack source, Component message) {
-        source.sendSuccess(() -> message, false);
+        if (source.isPlayer()) {
+            source.sendSystemMessage(message);
+        } else {
+            source.sendSuccess(() -> message, false);
+        }
     }
 
     /**
@@ -85,7 +93,7 @@ public final class CommandHelper {
      * @param message the message
      */
     public static void info(CommandSourceStack source, Component message) {
-        source.sendSuccess(() -> message, false);
+        success(source, message);
     }
 
     /**

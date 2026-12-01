@@ -31,9 +31,9 @@ public final class MycelFabric implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             MycelEvents.fireServerLifecycle(
                     new ServerLifecycleEvent(server, ServerLifecycleEvent.Phase.STOPPED));
-            ServerHolder.clear();
+            ServerHolder.clear(server);
             TickScheduler.clear();
-            MycelExecutors.shutdown();
+            MycelExecutors.drain();
         });
         ServerPlayConnectionEvents.JOIN.register(
                 (handler, sender, server) -> MycelEvents.firePlayerJoin(new PlayerJoinEvent(handler.getPlayer())));

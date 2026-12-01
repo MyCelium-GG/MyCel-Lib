@@ -55,10 +55,10 @@ public final class MycelDiagnostics {
         UpdateResult update = UpdateChecker.lastResult(Mycel.MOD_ID);
         if (update != null && update.updateAvailable()) {
             MutableComponent versions = my.celium.org.internal.UpdateNotices.versions(Mycel.getVersion(), update.latestVersion());
-            if (update.url() != null) {
-                String url = update.url();
+            net.minecraft.network.chat.ClickEvent open = my.celium.org.internal.Links.open(update.url());
+            if (open != null) {
                 versions.withStyle(style -> style
-                        .withClickEvent(new net.minecraft.network.chat.ClickEvent.OpenUrl(java.net.URI.create(url)))
+                        .withClickEvent(open)
                         .withHoverEvent(new net.minecraft.network.chat.HoverEvent.ShowText(TextUtil.muted("Open the download page"))));
             }
             row.append(TextUtil.literal(" ")).append(versions);

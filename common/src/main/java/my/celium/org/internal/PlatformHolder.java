@@ -1,6 +1,5 @@
 package my.celium.org.internal;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.ServiceLoader;
 
@@ -83,10 +82,7 @@ public final class PlatformHolder {
     }
 
     private static PlatformService load() {
-        List<PlatformService> found = new ArrayList<>();
-        for (PlatformService candidate : ServiceLoader.load(PlatformService.class)) {
-            found.add(candidate);
-        }
+        List<PlatformService> found = Services.load(PlatformService.class);
         if (found.isEmpty()) {
             MycelLog.warn("No PlatformService found; using UNKNOWN fallback (unit-test mode?)");
             return FallbackPlatformService.INSTANCE;

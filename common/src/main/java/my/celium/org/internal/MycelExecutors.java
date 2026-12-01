@@ -2,9 +2,10 @@ package my.celium.org.internal;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+
+import my.celium.org.logging.MycelLog;
 
 /**
  * Internal shared executor for safe background work (update checks and other
@@ -14,45 +15,84 @@ import java.util.concurrent.atomic.AtomicInteger;
  * use Mycel; threads are daemons and die after 60s idle. Background work must
  * never touch world state - schedule the game-thread part with
  * {@code MycelScheduler} instead.
+ *
+ * <p>The pool lives as long as the game. A stopping server waits a moment for the mods' tasks
+ * (they may be saving), but never interrupts them: an interrupt would cut a write short, and the
+ * same pool serves the client and the next world.
  */
 public final class MycelExecutors {
     private static final AtomicInteger COUNTER = new AtomicInteger();
-    private static final ThreadFactory FACTORY = runnable -> {
-        Thread thread = new Thread(runnable, "mycel-async-" + COUNTER.incrementAndGet());
-        thread.setDaemon(true);
-        return thread;
-    };
+    private static final long DRAIN_MILLIS = 5_000;
+    private static final Object ACTIVE_LOCK = new Object();
+    private static int active;
 
-    private static volatile ExecutorService pool;
+    private static final class Pool {
+        static final ExecutorService INSTANCE = Executors.newCachedThreadPool(runnable -> {
+            Thread thread = new Thread(runnable, "mycel-async-" + COUNTER.incrementAndGet());
+            thread.setDaemon(true);
+            return thread;
+        });
+    }
 
     private MycelExecutors() {
     }
 
+    /** The pool itself, for work a stopping server need not wait for (HTTP). */
     public static ExecutorService async() {
-        ExecutorService current = pool;
-        if (current == null || current.isShutdown()) {
-            synchronized (MycelExecutors.class) {
-                if (pool == null || pool.isShutdown()) {
-                    pool = Executors.newCachedThreadPool(FACTORY);
-                }
-                current = pool;
-            }
-        }
-        return current;
+        return Pool.INSTANCE;
     }
 
-    /** Stops background work; called on server stop. The pool is recreated lazily. */
-    public static synchronized void shutdown() {
-        if (pool != null) {
-            pool.shutdown();
-            try {
-                pool.awaitTermination(5, TimeUnit.SECONDS);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            } finally {
-                pool.shutdownNow();
-                pool = null;
+    /** Runs a mod's task; failures are logged, and a stopping server waits for it. */
+    public static void run(Runnable task) {
+        synchronized (ACTIVE_LOCK) {
+            active++;
+        }
+        boolean queued = false;
+        try {
+            async().execute(() -> {
+                try {
+                    Guard.run("A background task", task);
+                } finally {
+                    finished();
+                }
+            });
+            queued = true;
+        } finally {
+            if (!queued) {
+                finished();
             }
+        }
+    }
+
+    private static void finished() {
+        synchronized (ACTIVE_LOCK) {
+            active--;
+            ACTIVE_LOCK.notifyAll();
+        }
+    }
+
+    /** Called on server stop: gives running tasks a few seconds to finish. */
+    public static void drain() {
+        drain(DRAIN_MILLIS);
+    }
+
+    static boolean drain(long millis) {
+        long until = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(millis);
+        synchronized (ACTIVE_LOCK) {
+            while (active > 0) {
+                long left = TimeUnit.NANOSECONDS.toMillis(until - System.nanoTime());
+                if (left <= 0) {
+                    MycelLog.warn("{} background task(s) still running while the server stops", active);
+                    return false;
+                }
+                try {
+                    ACTIVE_LOCK.wait(left);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return false;
+                }
+            }
+            return true;
         }
     }
 }

@@ -13,7 +13,14 @@ import net.minecraft.world.phys.AABB;
 
 /** Small cohesive entity helpers. */
 public final class EntityUtil {
+    private static final double MAX_RADIUS = 1024;
+
     private EntityUtil() {
+    }
+
+    /** An infinite box would walk every chunk section there can be, and hang the server. */
+    static double clamp(double radius) {
+        return radius > 0 ? Math.min(MAX_RADIUS, radius) : 0;
     }
 
     /**
@@ -22,13 +29,13 @@ public final class EntityUtil {
      * @param <T>    the entity type
      * @param level  the level to search
      * @param center the block in the middle
-     * @param radius how far out, in blocks (negative counts as {@code 0})
+     * @param radius how far out, in blocks (clamped to {@code 0..1024})
      * @param type   the entity class, e.g. {@code Wolf.class}
      * @return the entities found; a new list
      */
     public static <T extends Entity> List<T> getNearbyEntities(Level level, BlockPos center, double radius,
             Class<T> type) {
-        double r = Math.max(0, radius);
+        double r = clamp(radius);
         AABB box = new AABB(center).inflate(r);
         return level.getEntitiesOfClass(type, box);
     }
@@ -39,13 +46,13 @@ public final class EntityUtil {
      * @param <T>    the entity type
      * @param level  the level to search
      * @param center the entity in the middle
-     * @param radius how far out, in blocks (negative counts as {@code 0})
+     * @param radius how far out, in blocks (clamped to {@code 0..1024})
      * @param type   the entity class, e.g. {@code Wolf.class}
      * @return the entities found; a new list
      */
     public static <T extends Entity> List<T> getNearbyEntities(Level level, Entity center, double radius,
             Class<T> type) {
-        double r = Math.max(0, radius);
+        double r = clamp(radius);
         AABB box = center.getBoundingBox().inflate(r);
         return level.getEntitiesOfClass(type, box, entity -> entity != center);
     }

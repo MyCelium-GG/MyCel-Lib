@@ -38,7 +38,12 @@ public final class UpdateNotices {
     }
 
     public static void onJoin(ServerPlayer player) {
-        if (!enabled || !mayManage(player) || !NOTIFIED.add(player.getUUID())) {
+        if (!enabled || !mayManage(player)) {
+            return;
+        }
+        // A server that has been up for days looks again; UpdateChecker skips fresh results.
+        Mycel.getRegisteredMods().forEach(UpdateChecker::check);
+        if (!NOTIFIED.add(player.getUUID())) {
             return;
         }
         List<UpdateResult> updates = available();
@@ -72,10 +77,10 @@ public final class UpdateNotices {
         for (UpdateResult update : updates) {
             ModMetadata mod = find(update.modId());
             MutableComponent name = TextUtil.body(mod == null ? update.modId() : mod.name());
-            if (update.url() != null) {
-                String url = update.url();
+            net.minecraft.network.chat.ClickEvent open = Links.open(update.url());
+            if (open != null) {
                 name.withStyle(style -> style
-                        .withClickEvent(new net.minecraft.network.chat.ClickEvent.OpenUrl(java.net.URI.create(url)))
+                        .withClickEvent(open)
                         .withHoverEvent(new net.minecraft.network.chat.HoverEvent.ShowText(
                                 TextUtil.muted("Open the download page"))));
             }

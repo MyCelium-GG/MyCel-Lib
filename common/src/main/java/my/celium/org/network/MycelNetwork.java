@@ -55,11 +55,12 @@ import net.minecraft.world.level.ChunkPos;
  * On Forge every Mycel packet shares Mycel's own channel, so there
  * {@code canSend} reports whether the client has Mycel at all.
  *
- * <p>On Fabric, packets registered after Mycel's entrypoint ran need one extra
- * {@code FabricNetworking.flush()} call from the mod's main entrypoint and
- * {@code FabricNetworking.flushClient()} from its client entrypoint - see the
- * example mod. Both are idempotent. On Forge/NeoForge the payload event always
- * fires after every mod constructor, so nothing extra is needed.
+ * <p>Register packets during mod init. On Fabric, packets registered after
+ * Mycel's own entrypoint are wired as they come; calling
+ * {@code FabricNetworking.flush()} and {@code flushClient()} is still fine but no
+ * longer needed. On Forge and NeoForge the payload event fires after every mod
+ * constructor; a packet registered later than that cannot work and is logged as
+ * an error.
  */
 public final class MycelNetwork {
     private static final Map<String, PacketDefinition<?>> DEFINITIONS = new LinkedHashMap<>();
@@ -75,21 +76,25 @@ public final class MycelNetwork {
      * @param mod        the owning mod
      * @param definition the packet: id, codec, direction and handler
      */
-    public static synchronized <T extends CustomPacketPayload> void register(ModMetadata mod,
+    public static <T extends CustomPacketPayload> void register(ModMetadata mod,
             PacketDefinition<T> definition) {
         Objects.requireNonNull(mod, "mod");
         Objects.requireNonNull(definition, "definition");
         String key = definition.id().toString();
-        if (DEFINITIONS.containsKey(key)) {
-            MycelLog.warnMod(mod.id(), "Packet channel {} already registered; ignoring duplicate", key);
-            return;
+        synchronized (MycelNetwork.class) {
+            if (DEFINITIONS.containsKey(key)) {
+                MycelLog.warnMod(mod.id(), "Packet channel {} already registered; ignoring duplicate", key);
+                return;
+            }
+            DEFINITIONS.put(key, definition);
         }
         if (!definition.id().getNamespace().equals(mod.id())) {
             MycelLog.warnMod(mod.id(), "Packet channel {} is not namespaced to this mod; use {}.<name>",
                     key, mod.id());
         }
-        DEFINITIONS.put(key, definition);
         MycelLog.debug("Registered {} packet {}", definition.direction(), key);
+        // Outside the lock: the loader asks for definitions() again.
+        NetworkHooks.registered(definition);
     }
 
     /**
@@ -129,6 +134,7 @@ public final class MycelNetwork {
             PacketDefinition<T> definition, T payload) {
         Objects.requireNonNull(player, "player");
         checkDirection(definition, PacketDirection.TO_CLIENT);
+        Objects.requireNonNull(payload, "payload");
         if (canSend(player, definition)) {
             NetworkHooks.sendToClient(player, payload);
         }
@@ -146,6 +152,7 @@ public final class MycelNetwork {
             PacketDefinition<T> definition, T payload) {
         Objects.requireNonNull(server, "server");
         checkDirection(definition, PacketDirection.TO_CLIENT);
+        Objects.requireNonNull(payload, "payload");
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (canSend(player, definition)) {
                 NetworkHooks.sendToClient(player, payload);
@@ -168,6 +175,7 @@ public final class MycelNetwork {
         Objects.requireNonNull(level, "level");
         Objects.requireNonNull(pos, "pos");
         checkDirection(definition, PacketDirection.TO_CLIENT);
+        Objects.requireNonNull(payload, "payload");
         int centerX = pos.getMiddleBlockX();
         int centerZ = pos.getMiddleBlockZ();
         int rangeBlocks = Math.max(256, level.getServer().getPlayerList().getViewDistance() * 16 + 64);
@@ -207,6 +215,7 @@ public final class MycelNetwork {
      */
     public static <T extends CustomPacketPayload> void sendToServer(PacketDefinition<T> definition, T payload) {
         checkDirection(definition, PacketDirection.TO_SERVER);
+        Objects.requireNonNull(payload, "payload");
         var connection = Minecraft.getInstance().getConnection();
         if (connection == null) {
             MycelLog.warn("sendToServer dropped: not connected to a server");

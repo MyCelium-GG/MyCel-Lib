@@ -32,4 +32,22 @@ class ModStatsTest {
         assertNull(stats.counters());
         assertEquals(1, stats.metrics().size());
     }
+
+    @Test
+    void countersAreBoundedAndKeepCountsMadeDuringASend() {
+        my.celium.org.internal.stats.Counters counters = new my.celium.org.internal.stats.Counters();
+        for (int i = 0; i < 1000; i++) {
+            counters.add("key" + i);
+        }
+        assertEquals(200, counters.snapshot().size());
+        counters.clear();
+        counters.add("a");
+        counters.add("a");
+        counters.snapshot();
+        counters.add("a");
+        counters.sent();
+        assertEquals(java.util.Map.of("a", 1), counters.snapshot());
+        counters.sent();
+        assertEquals(null, counters.snapshot());
+    }
 }

@@ -38,6 +38,8 @@ public final class EntityReplacer {
      * @param fresh the replacement (must not be added to any level yet)
      * @param options what to carry over
      * @return the spawned replacement
+     * @throws IllegalStateException off the server thread, or when the replacement could not be
+     *     spawned (the old entity is then kept)
      */
     public static <T extends Entity> T replace(ServerLevel level, Entity oldEntity, T fresh,
             ReplaceOptions options) {
@@ -45,6 +47,9 @@ public final class EntityReplacer {
         Objects.requireNonNull(oldEntity, "oldEntity");
         Objects.requireNonNull(fresh, "fresh");
         Objects.requireNonNull(options, "options");
+        if (oldEntity == fresh) {
+            throw new IllegalArgumentException("An entity cannot replace itself");
+        }
         if (level.isClientSide()) {
             throw new IllegalArgumentException("EntityReplacer must run on the server level");
         }
@@ -87,11 +92,7 @@ public final class EntityReplacer {
             freshLiving.setHealth(Math.min(freshLiving.getMaxHealth(), oldLiving.getHealth()));
         }
         if (options.preservePersistence() && fresh instanceof Mob freshMob) {
-            if (oldEntity instanceof Mob) {
-                EntityUtil.persist(freshMob);
-            } else {
-                freshMob.setPersistenceRequired();
-            }
+            EntityUtil.persist(freshMob);
         }
 
         Entity leashHolder = null;
@@ -110,7 +111,15 @@ public final class EntityReplacer {
             }
         }
 
-        level.addFreshEntity(fresh);
+        if (!level.addFreshEntity(fresh)) {
+            // Another mod refused the spawn: without this the old entity would be gone and nothing in its place.
+            for (Entity passenger : passengers) {
+                if (!passenger.isRemoved()) {
+                    passenger.startRiding(oldEntity);
+                }
+            }
+            throw new IllegalStateException("The replacement for " + oldType + " could not be spawned; kept the old entity");
+        }
 
         for (Entity passenger : passengers) {
             if (!passenger.isRemoved()) {

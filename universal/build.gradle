@@ -139,6 +139,61 @@ tasks.named('assemble') {
     dependsOn('universalJar')
 }
 
+// What is published is this merged jar, which no unit test sees. These are the ways it has gone
+// wrong, or would break a loader without any compile error.
+tasks.register('verifyUniversalJar') {
+    def universal = tasks.named('universalJar')
+    dependsOn(universal)
+    def jarFile = universal.flatMap { it.archiveFile }
+    inputs.file(jarFile)
+    doLast {
+        def problems = []
+        def zip = new java.util.zip.ZipFile(jarFile.get().asFile)
+        try {
+            def names = zip.entries().collect { it.name }
+            ['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', 'META-INF/faststats.properties',
+             'my/celium/org/Mycel.class', 'my/celium/org/internal/faststats/SimpleContext.class'].each {
+                if (!names.contains(it)) {
+                    problems << "missing ${it}"
+                }
+            }
+            problems.addAll(names.findAll { it.endsWith('module-info.class') }.collect { "module descriptor ${it} (Forge refuses the jar)" })
+            problems.addAll(names.findAll { it.startsWith('dev/faststats/') }.collect { "not relocated: ${it}" })
+            problems.addAll(names.findAll { it.startsWith('mycelexample/') }.collect { "example code: ${it}" })
+            problems.addAll(names.countBy { it }.findAll { it.value > 1 && !it.key.endsWith('/') }.keySet().collect { "duplicate ${it}" })
+            ['platform.PlatformService', 'registry.RegistryBridge'].each { service ->
+                def entry = zip.getEntry("META-INF/services/my.celium.org.${service}")
+                def providers = entry == null ? [] : zip.getInputStream(entry).readLines('UTF-8').findAll { !it.blank }
+                if (providers.size() != 3) {
+                    problems << "${service} lists ${providers}, expected one per loader"
+                }
+                providers.each {
+                    if (!names.contains(it.replace('.', '/') + '.class')) {
+                        problems << "${service} names ${it}, which is not in the jar"
+                    }
+                }
+            }
+            ['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml'].findAll { names.contains(it) }.each {
+                def text = zip.getInputStream(zip.getEntry(it)).getText('UTF-8')
+                if (text.contains('${')) {
+                    problems << "unfilled placeholder in ${it}"
+                }
+                if (!text.contains(project.version.toString())) {
+                    problems << "${it} does not name version ${project.version}"
+                }
+            }
+        } finally {
+            zip.close()
+        }
+        if (!problems.empty) {
+            throw new GradleException("The universal jar is broken:\n - " + problems.join('\n - '))
+        }
+    }
+}
+tasks.named('check') {
+    dependsOn('verifyUniversalJar')
+}
+
 publishing {
     publications {
         register('mavenJava', MavenPublication) {

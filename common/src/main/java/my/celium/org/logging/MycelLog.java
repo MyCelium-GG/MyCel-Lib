@@ -38,7 +38,7 @@ public final class MycelLog {
      * @param args    the values for the {@code {}} slots
      */
     public static void infoMod(String modId, String message, Object... args) {
-        LOG.info("[Mycel/{}] {}", modId, format(message, args));
+        LOG.info("[Mycel/{}] {}", modId, format(message, args), trailing(message, args));
     }
 
     /**
@@ -59,7 +59,7 @@ public final class MycelLog {
      * @param args    the values for the {@code {}} slots
      */
     public static void warnMod(String modId, String message, Object... args) {
-        LOG.warn("[Mycel/{}] {}", modId, format(message, args));
+        LOG.warn("[Mycel/{}] {}", modId, format(message, args), trailing(message, args));
     }
 
     /**
@@ -81,7 +81,7 @@ public final class MycelLog {
      * @param args    the values for the {@code {}} slots
      */
     public static void errorMod(String modId, String message, Object... args) {
-        LOG.error("[Mycel/{}] {}", modId, format(message, args));
+        LOG.error("[Mycel/{}] {}", modId, format(message, args), trailing(message, args));
         reportLast(args);
     }
 
@@ -112,6 +112,19 @@ public final class MycelLog {
      */
     public static void debug(String message, Object... args) {
         LOG.debug("[Mycel] " + message, args);
+    }
+
+    /** The exception after the last {@code {}} slot, logged with its stack trace; {@code null} when there is none. */
+    static Throwable trailing(String message, Object... args) {
+        if (message == null || args == null || args.length == 0
+                || !(args[args.length - 1] instanceof Throwable error)) {
+            return null;
+        }
+        int slots = 0;
+        for (int at = message.indexOf("{}"); at >= 0; at = message.indexOf("{}", at + 2)) {
+            slots++;
+        }
+        return slots < args.length ? error : null;
     }
 
     /** Minimal {@code {}} formatter for mod-scoped messages. */

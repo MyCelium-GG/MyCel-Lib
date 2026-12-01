@@ -2,13 +2,9 @@ package my.celium.org.data;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
-import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-import java.nio.file.StandardOpenOption;
 import java.util.Objects;
 import java.util.function.Supplier;
 
@@ -20,6 +16,7 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 
 import my.celium.org.Mycel;
+import my.celium.org.internal.AtomicFiles;
 import my.celium.org.logging.MycelLog;
 import my.celium.org.metadata.ModMetadata;
 import net.minecraft.server.MinecraftServer;
@@ -29,12 +26,16 @@ import net.minecraft.world.level.storage.LevelResource;
  * One JSON file a mod keeps its own data in (pets, highlights, saved lists),
  * with the safety Mycel's config files have:
  * <ul>
- *   <li>writes are atomic (temp file + move), so a crash mid-save never
- *       leaves half-written JSON behind;</li>
+ *   <li>writes are atomic (temp file, flushed to disk, then moved), so a crash
+ *       or power cut mid-save never leaves half-written JSON behind, and two
+ *       threads saving at once take turns;</li>
  *   <li>a file that cannot be parsed is moved aside to
  *       {@code <name>.broken} (never deleted or overwritten) and reading
  *       continues with the fallback, so the next save cannot destroy it;</li>
- *   <li>files over the size cap (16&nbsp;MiB by default) are refused the same way.</li>
+ *   <li>a file that cannot be opened right now (locked, no permission) is moved
+ *       aside before a save replaces it, or the save fails;</li>
+ *   <li>files over the size cap (16&nbsp;MiB by default) are refused the same
+ *       way, and data over the cap is not saved.</li>
  * </ul>
  *
  * <pre>{@code
@@ -206,7 +207,8 @@ public final class MycelDataFile {
             if (value != null) {
                 return value;
             }
-        } catch (JsonParseException | IllegalStateException | ClassCastException e) {
+        } catch (RuntimeException | StackOverflowError e) {
+            // Type adapters and constructors of the mod's own classes can throw anything.
             quarantine(e.getMessage() == null ? e.toString() : e.getMessage());
             return fallback.get();
         }
@@ -221,8 +223,15 @@ public final class MycelDataFile {
      */
     public boolean write(Object value) {
         Objects.requireNonNull(value, "value");
-        JsonElement tree = value instanceof JsonElement element ? element : gson.toJsonTree(value);
-        return writeText(gson.toJson(tree));
+        String text;
+        try {
+            JsonElement tree = value instanceof JsonElement element ? element : gson.toJsonTree(value);
+            text = gson.toJson(tree);
+        } catch (RuntimeException | StackOverflowError e) {
+            MycelLog.errorMod(modId, "Could not save " + path + ": the data cannot be written as JSON", (Throwable) e);
+            return false;
+        }
+        return writeText(text);
     }
 
     /**
@@ -238,12 +247,8 @@ public final class MycelDataFile {
         if (!Files.exists(path)) {
             return null;
         }
-        Path target = path.resolveSibling(path.getFileName() + ".broken");
-        if (Files.exists(target)) {
-            target = path.resolveSibling(path.getFileName() + ".broken-" + System.currentTimeMillis());
-        }
         try {
-            Files.move(path, target);
+            Path target = AtomicFiles.moveAside(path, ".broken");
             MycelLog.warnMod(modId, "{} could not be read ({}); kept it as {} and started fresh",
                     path.getFileName(), reason, target.getFileName());
             return target;
@@ -269,32 +274,30 @@ public final class MycelDataFile {
         }
     }
 
-    // Null means "use the fallback": missing, or broken and already moved aside.
+    // Null means "use the fallback": missing, unreadable, or broken and already moved aside.
     private JsonElement readTree() {
-        if (!Files.isRegularFile(path)) {
-            return null;
-        }
-        String text;
-        try {
-            long size = Files.size(path);
-            if (size > maxBytes) {
-                quarantine("larger than " + maxBytes + " bytes");
+        AtomicFiles.Content content = AtomicFiles.read(path, maxBytes);
+        switch (content.state()) {
+            case MISSING -> {
                 return null;
             }
-            text = Files.readString(path, StandardCharsets.UTF_8);
-        } catch (CharacterCodingException e) {
-            quarantine("not valid UTF-8");
-            return null;
-        } catch (IOException e) {
-            // Unreadable right now (permissions, locked): leave it alone, it may be fine.
-            MycelLog.warnMod(modId, "Could not read {}: {}", path, e.toString());
-            return null;
+            case BROKEN -> {
+                quarantine(content.problem());
+                return null;
+            }
+            case UNREADABLE -> {
+                // It may be fine (permissions, locked): the next write moves it aside instead of replacing it.
+                MycelLog.warnMod(modId, "Could not read {}: {}", path, content.problem());
+                return null;
+            }
+            default -> {
+            }
         }
-        if (text.isBlank()) {
+        if (content.text().isBlank()) {
             return null;
         }
         try {
-            return JsonParser.parseString(text);
+            return JsonParser.parseString(content.text());
         } catch (JsonParseException e) {
             quarantine("not valid JSON");
             return null;
@@ -302,27 +305,17 @@ public final class MycelDataFile {
     }
 
     private boolean writeText(String text) {
-        Path tmp = path.resolveSibling(path.getFileName() + ".tmp");
+        // A file over the cap would be refused on the next start, losing everything in it.
+        if (text.length() > maxBytes || text.getBytes(StandardCharsets.UTF_8).length > maxBytes) {
+            MycelLog.errorMod(modId, "Did not save {}: the data is larger than {} bytes. The last saved version is kept.",
+                    path, maxBytes);
+            return false;
+        }
         try {
-            Path parent = path.getParent();
-            if (parent != null) {
-                Files.createDirectories(parent);
-            }
-            Files.writeString(tmp, text, StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
-            try {
-                Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-            } catch (AtomicMoveNotSupportedException e) {
-                Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING);
-            }
+            AtomicFiles.write(path, text);
             return true;
         } catch (IOException | RuntimeException e) {
             MycelLog.warnMod(modId, "Could not save {}: {}", path, e.toString());
-            try {
-                Files.deleteIfExists(tmp);
-            } catch (IOException ignored) {
-                // The temp file is harmless; the next write replaces it.
-            }
             return false;
         }
     }

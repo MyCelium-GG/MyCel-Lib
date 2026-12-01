@@ -23,6 +23,13 @@ public final class ServerHolder {
         server = null;
     }
 
+    /** Clears the holder unless another server took over meanwhile. */
+    public static void clear(MinecraftServer stopped) {
+        if (server == stopped) {
+            server = null;
+        }
+    }
+
     /** Returns the running server, or {@code null} when no server is active. */
     public static MinecraftServer get() {
         return server;

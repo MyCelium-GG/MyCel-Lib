@@ -6,6 +6,8 @@ import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
+import my.celium.org.network.PacketContext;
+import my.celium.org.network.PacketDefinition;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
@@ -25,8 +27,25 @@ public final class NetworkHooks {
     private static volatile BiConsumer<ServerPlayer, CustomPacketPayload> toClient =
             (player, payload) -> player.connection.send(new ClientboundCustomPayloadPacket(payload));
     private static volatile Consumer<CustomPacketPayload> toServer;
+    private static volatile Consumer<PacketDefinition<?>> onRegister = definition -> {
+    };
 
     private NetworkHooks() {
+    }
+
+    /** What the loader does with packets registered after it wired the others. */
+    public static void setOnRegister(Consumer<PacketDefinition<?>> hook) {
+        onRegister = Objects.requireNonNull(hook, "hook");
+    }
+
+    public static void registered(PacketDefinition<?> definition) {
+        Guard.run("Registering packet " + definition.id(), () -> onRegister.accept(definition));
+    }
+
+    /** Runs a packet's handler; a failing one is logged and the connection stays up. */
+    public static <T extends CustomPacketPayload> void handle(PacketDefinition<T> definition, T payload,
+            PacketContext context) {
+        Guard.run("The handler of packet " + definition.id(), () -> definition.handler().handle(payload, context));
     }
 
     public static void setPresence(BiPredicate<ServerPlayer, Identifier> check) {

@@ -17,6 +17,7 @@ import my.celium.org.config.MycelConfig;
 import my.celium.org.diag.MycelDiagnostics;
 import my.celium.org.diag.MycelDump;
 import my.celium.org.internal.PlatformHolder;
+import my.celium.org.internal.Secrets;
 import my.celium.org.logging.MycelLog;
 import my.celium.org.metadata.ModMetadata;
 import my.celium.org.util.TextUtil;
@@ -59,8 +60,11 @@ public final class MycelRootCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         SuggestionProvider<CommandSourceStack> modIds = (context, builder) -> {
+            String remaining = builder.getRemainingLowerCase();
             for (ModMetadata mod : Mycel.getRegisteredMods()) {
-                builder.suggest(mod.id());
+                if (mod.id().startsWith(remaining)) {
+                    builder.suggest(mod.id());
+                }
             }
             return builder.buildFuture();
         };
@@ -87,9 +91,9 @@ public final class MycelRootCommand {
                 builder.suggest("false");
             } else if (value instanceof ConfigValue.EnumValue<?> enumValue) {
                 for (Object constant : enumValue.type().getEnumConstants()) {
-                    builder.suggest(String.valueOf(constant));
+                    builder.suggest(((Enum<?>) constant).name());
                 }
-            } else if (value != null) {
+            } else if (value != null && mayRead(context.getSource(), value)) {
                 builder.suggest(ConfigStrings.valueToString(value));
                 builder.suggest(ConfigStrings.defaultToString(value));
             }
@@ -149,8 +153,14 @@ public final class MycelRootCommand {
                                         CommandHelper.failure(source, noConfig(modId));
                                         return 0;
                                     }
-                                    config.reload();
+                                    String problem = config.tryReload();
                                     my.celium.org.internal.stats.MycelStats.count("command_reload");
+                                    if (problem != null) {
+                                        CommandHelper.failure(source, TextUtil.fail("Could not read "
+                                                + config.file().getFileName() + ", so nothing changed."));
+                                        CommandHelper.failure(source, TextUtil.detail(problem));
+                                        return 0;
+                                    }
                                     CommandHelper.success(source, TextUtil.ok("Reloaded the settings of ",
                                             TextUtil.hex(displayName(modId), TextUtil.ACCENT), "."));
                                     return 1;
@@ -247,7 +257,8 @@ public final class MycelRootCommand {
         CommandHelper.success(source, TextUtil.header(displayName(modId),
                 config.values().size() + (config.values().size() == 1 ? " setting" : " settings")));
         for (ConfigValue<?> value : config.values()) {
-            CommandHelper.success(source, MycelDiagnostics.configLine(value));
+            CommandHelper.success(source, mayRead(source, value) ? MycelDiagnostics.configLine(value)
+                    : TextUtil.item(TextUtil.keyValue(ConfigStrings.pathOf(value), "hidden")));
             if (!value.description().isBlank()) {
                 CommandHelper.success(source, TextUtil.detail(value.description()));
             }
@@ -267,14 +278,19 @@ public final class MycelRootCommand {
             return 0;
         }
         CommandHelper.success(source, TextUtil.header(ConfigStrings.pathOf(value), displayName(modId)));
-        CommandHelper.success(source, TextUtil.item(TextUtil.keyValue("Value  ",
-                TextUtil.hex(ConfigStrings.valueToString(value), TextUtil.ACCENT))));
+        CommandHelper.success(source, TextUtil.item(TextUtil.keyValue("Value  ", TextUtil.hex(
+                mayRead(source, value) ? ConfigStrings.valueToString(value) : "hidden", TextUtil.ACCENT))));
         CommandHelper.success(source, TextUtil.item(TextUtil.keyValue("Default", ConfigStrings.defaultToString(value))));
         CommandHelper.success(source, TextUtil.item(TextUtil.keyValue("Allowed", ConfigStrings.describe(value))));
         if (!value.description().isBlank()) {
             CommandHelper.success(source, TextUtil.detail(value.description()));
         }
         return 1;
+    }
+
+    /** Everyone can look at settings, but passwords and tokens are for those who can change them. */
+    private static boolean mayRead(CommandSourceStack source, ConfigValue<?> value) {
+        return !Secrets.isSecret(value) || CommandHelper.permission(source, 2);
     }
 
     // ------------------------------------------------------------------ set
@@ -373,11 +389,20 @@ public final class MycelRootCommand {
             CommandHelper.failure(source, TextUtil.caution("You just uploaded one. Try again in " + wait + " s."));
             return 0;
         }
-        String json = MycelDump.toJson(MycelDump.collect(source.getServer()));
+        String json;
+        try {
+            json = MycelDump.toJson(MycelDump.collect(source.getServer()));
+        } catch (RuntimeException | LinkageError e) {
+            // Vanilla would only say "unexpected error" and log nothing.
+            MycelLog.error("Could not put the dump together", e);
+            CommandHelper.failure(source, TextUtil.fail("Could not put the dump together. The log says why."));
+            return 0;
+        }
         Path saved;
         try {
             saved = MycelDump.save(json);
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
+            MycelLog.warn("Could not save the dump to mycel-dumps/", e);
             saved = null;
         }
         String local = saved == null ? null : "mycel-dumps/" + saved.getFileName();
@@ -394,7 +419,7 @@ public final class MycelRootCommand {
         MycelDump.upload(json).whenComplete((key, error) -> server.execute(() -> {
             if (error != null) {
                 Throwable cause = error.getCause() != null ? error.getCause() : error;
-                MycelLog.warn("Dump upload failed: {}", cause.toString());
+                MycelLog.warn("Dump upload failed", cause);
                 CommandHelper.failure(source, TextUtil.fail("The upload failed (" + shortReason(cause) + ")."
                         + (local == null ? "" : " It is saved to " + local + " instead.")));
                 return;

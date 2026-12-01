@@ -84,12 +84,8 @@ public final class InventoryUtil {
             if (stack.isEmpty() || !filter.test(stack)) {
                 continue;
             }
-            int take = Math.min(remaining, stack.getCount());
-            stack.shrink(take);
-            remaining -= take;
-            if (stack.isEmpty()) {
-                container.setItem(slot, ItemStack.EMPTY);
-            }
+            // Through the container, which may hand out copies or react to a removal.
+            remaining -= container.removeItem(slot, Math.min(remaining, stack.getCount())).getCount();
         }
         if (remaining < amount) {
             container.setChanged();
@@ -110,8 +106,9 @@ public final class InventoryUtil {
     }
 
     /**
-     * Inserts {@code stack}, merging with existing stacks first. Returns the
-     * leftover (possibly empty). The passed stack is consumed.
+     * Inserts {@code stack}, merging with existing stacks first, only into slots
+     * that accept it (never into a player's armor slots). Returns the leftover
+     * (possibly empty). The passed stack is consumed.
      *
      * @param container the inventory
      * @param stack     what to insert; shrunk by what fits
@@ -125,27 +122,37 @@ public final class InventoryUtil {
         // Merge first.
         for (int slot = 0; slot < size && !stack.isEmpty(); slot++) {
             ItemStack existing = container.getItem(slot);
-            if (existing.isEmpty() || !ItemStack.isSameItemSameComponents(existing, stack)) {
+            if (existing.isEmpty() || !ItemStack.isSameItemSameComponents(existing, stack)
+                    || !accepts(container, slot, stack, true)) {
                 continue;
             }
-            int space = Math.min(existing.getMaxStackSize(), container.getMaxStackSize()) - existing.getCount();
+            int space = container.getMaxStackSize(existing) - existing.getCount();
             if (space <= 0) {
                 continue;
             }
             int move = Math.min(space, stack.getCount());
             existing.grow(move);
+            container.setItem(slot, existing);
             stack.shrink(move);
         }
         // Then empty slots.
         for (int slot = 0; slot < size && !stack.isEmpty(); slot++) {
-            if (container.getItem(slot).isEmpty()) {
-                int limit = Math.min(stack.getMaxStackSize(), container.getMaxStackSize());
-                container.setItem(slot, stack.copyWithCount(Math.min(limit, stack.getCount())));
-                stack.shrink(Math.min(limit, stack.getCount()));
+            if (container.getItem(slot).isEmpty() && accepts(container, slot, stack, false)) {
+                int move = Math.min(container.getMaxStackSize(stack), stack.getCount());
+                container.setItem(slot, stack.copyWithCount(move));
+                stack.shrink(move);
             }
         }
         container.setChanged();
         return stack;
+    }
+
+    /** A player's inventory also lists the armor and saddle slots; items never go there by themselves. */
+    private static boolean accepts(Container container, int slot, ItemStack stack, boolean merging) {
+        if (container instanceof Inventory) {
+            return slot < Inventory.INVENTORY_SIZE || merging && slot == Inventory.SLOT_OFFHAND;
+        }
+        return container.canPlaceItem(slot, stack);
     }
 
     /**

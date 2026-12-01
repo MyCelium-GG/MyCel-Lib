@@ -1,10 +1,11 @@
 package my.celium.org.internal;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
+import java.util.PriorityQueue;
 
-import my.celium.org.logging.MycelLog;
 import my.celium.org.schedule.ScheduledTask;
 
 /**
@@ -14,7 +15,8 @@ import my.celium.org.schedule.ScheduledTask;
  * <p>Not public API; use {@code MycelScheduler}.
  */
 public final class TickScheduler {
-    private record Once(long tick, Runnable task) {
+    /** {@code order} keeps tasks due in the same tick in the order they were added. */
+    private record Once(long tick, long order, Runnable task) {
     }
 
     private static final class Repeating implements ScheduledTask {
@@ -38,26 +40,40 @@ public final class TickScheduler {
         public boolean isCancelled() {
             return cancelled;
         }
+
+        /** An earlier task of the same tick may have cancelled this one. */
+        void runUnlessCancelled() {
+            if (!cancelled) {
+                task.run();
+            }
+        }
     }
 
-    private static final List<Once> ONCE = new ArrayList<>();
+    private static final PriorityQueue<Once> ONCE =
+            new PriorityQueue<>(Comparator.comparingLong(Once::tick).thenComparingLong(Once::order));
     private static final List<Repeating> REPEATING = new ArrayList<>();
     private static long tick;
+    private static long order;
 
     private TickScheduler() {
     }
 
     public static synchronized void runLater(long delayTicks, Runnable task) {
-        ONCE.add(new Once(tick + Math.max(0, delayTicks), task));
+        ONCE.add(new Once(after(Math.max(0, delayTicks)), order++, task));
     }
 
     public static synchronized ScheduledTask runEvery(long intervalTicks, Runnable task) {
         if (intervalTicks < 1) {
             throw new IllegalArgumentException("intervalTicks must be >= 1");
         }
-        Repeating repeating = new Repeating(tick + intervalTicks, intervalTicks, task);
+        Repeating repeating = new Repeating(after(intervalTicks), intervalTicks, task);
         REPEATING.add(repeating);
         return repeating;
+    }
+
+    /** The tick {@code delay} ticks from now; huge delays mean "never" instead of wrapping around to "now". */
+    private static long after(long delay) {
+        return delay > Long.MAX_VALUE - tick ? Long.MAX_VALUE : tick + delay;
     }
 
     /** Advances one tick, running everything due. Runs on the server thread. */
@@ -65,13 +81,8 @@ public final class TickScheduler {
         List<Runnable> due = new ArrayList<>();
         synchronized (TickScheduler.class) {
             tick++;
-            Iterator<Once> once = ONCE.iterator();
-            while (once.hasNext()) {
-                Once entry = once.next();
-                if (entry.tick() <= tick) {
-                    due.add(entry.task());
-                    once.remove();
-                }
+            while (!ONCE.isEmpty() && ONCE.peek().tick() <= tick) {
+                due.add(ONCE.poll().task());
             }
             Iterator<Repeating> repeating = REPEATING.iterator();
             while (repeating.hasNext()) {
@@ -79,17 +90,13 @@ public final class TickScheduler {
                 if (entry.cancelled) {
                     repeating.remove();
                 } else if (entry.nextTick <= tick) {
-                    due.add(entry.task);
-                    entry.nextTick = tick + entry.interval;
+                    due.add(entry::runUnlessCancelled);
+                    entry.nextTick = after(entry.interval);
                 }
             }
         }
         for (Runnable task : due) {
-            try {
-                task.run();
-            } catch (RuntimeException e) {
-                MycelLog.warn("Scheduled server task threw; skipping: {}", e.toString());
-            }
+            Guard.run("A scheduled server task", task);
         }
     }
 

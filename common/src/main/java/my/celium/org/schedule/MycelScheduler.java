@@ -2,6 +2,7 @@ package my.celium.org.schedule;
 
 import java.util.Objects;
 
+import my.celium.org.internal.Guard;
 import my.celium.org.internal.MycelExecutors;
 import my.celium.org.internal.ServerHolder;
 import my.celium.org.internal.TickScheduler;
@@ -57,12 +58,13 @@ public final class MycelScheduler {
     }
 
     /**
-     * Runs {@code task} on Mycel's shared background pool. Never touch game state here.
+     * Runs {@code task} on Mycel's shared background pool. Never touch game state here. A task that
+     * throws is logged; a stopping server waits a few seconds for running tasks.
      *
      * @param task what to run
      */
     public static void runAsync(Runnable task) {
-        MycelExecutors.async().execute(Objects.requireNonNull(task, "task"));
+        MycelExecutors.run(Objects.requireNonNull(task, "task"));
     }
 
     /**
@@ -78,7 +80,7 @@ public final class MycelScheduler {
             my.celium.org.logging.MycelLog.warn("runOnServer dropped: no server running");
             return;
         }
-        server.execute(task);
+        server.execute(() -> Guard.run("A task for the server thread", task));
     }
 
     /**

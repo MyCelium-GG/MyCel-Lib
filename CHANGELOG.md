@@ -7,6 +7,38 @@ bump major. It ships as one universal jar per Minecraft version (26.3, 26.2, 26.
 Fabric + Forge + NeoForge) through JitPack as
 `com.github.MyCelium-GG:MyCel-Lib`.
 
+## [Unreleased]
+
+### Added
+- `MycelConfig.edit(...)` runs several changes with one save, and `MycelConfig.tryReload()` says why a config file could not be read.
+- `./gradlew build` checks the published universal jar itself: all loaders' metadata and services present, FastStats renamed, no module descriptors.
+
+### Changed
+- "Reset all" in the config screen waits for Done, like every other change there.
+- Turning `shareStats` or `shareErrors` off takes effect at once, without a restart and without one last send. Turning stats back on needs a restart.
+- Config files keep entries Mycel does not know, and are only rewritten when something changed.
+- On Fabric, packets registered after Mycel's entrypoint work without calling `FabricNetworking.flush()`. On Forge and NeoForge, a packet registered too late is logged as an error instead of silently not working.
+- `BlockUtil.findNearbyBlock` returns the truly nearest match. Ties and diagonals could be off before.
+- Long-running servers look for updates again when an operator joins, at most every 6 hours.
+
+### Fixed
+- `PlayerUtil.giveItem` and `InventoryUtil.insert` put items into armor slots when the inventory was full.
+- `EntityReplacer` removed the old entity even when the replacement could not be spawned; it now keeps it and throws.
+- Config: a file that was too big or could not be read was overwritten with defaults; a second broken file replaced the first backup; a failed save was never tried again; a failed migration or a newer file lost its content; numbers beyond the int range wrapped around instead of being clamped; `reload()` did not tell listeners; a broken file reset every live setting on reload.
+- Config screen: switching tabs or resizing the window dropped unsaved changes, Done only saved the open tab, and long texts, spaces around texts and list entries with commas were changed just by pressing Done.
+- Data files: two threads saving at once could mix their content, unserializable data threw instead of being reported, a file that could not be opened was overwritten by the next save, and a power cut could leave an empty file.
+- `/mycel dump` uploads failed with "An unexpected error occurred" after leaving a world and joining one again, until the game was restarted. An upload that never arrived also no longer starts the 30-second wait.
+- `/mycel dump` left shortened IPv6 addresses, other user folders, passwords, bearer tokens and Discord webhooks in the report.
+- Settings that hold a password, token or webhook were readable by every player through `/mycel get`.
+- An update document with a bad link could disconnect operators when they joined, and a server that answered slowly could hold a thread forever.
+- A failing listener, scheduled task or packet handler is contained also when it fails with an error like `NoSuchMethodError`, and logged with its stack trace (repeats once a minute).
+- A stopping server interrupted background saves; it now waits for them.
+- Players could make a server remember any number of made-up language codes; a broken placeholder number in a language file crashed the message.
+- Scheduled tasks: a task cancelled by another one in the same tick still ran, and a huge delay ran at once.
+- `EntityUtil.getNearbyEntities` with an endless radius could hang a server; it is clamped to 1024 blocks.
+- `/mycel` printed nothing for players when the `sendCommandFeedback` game rule was off.
+- Update check: `beta10` counted as older than `beta9`, and build metadata such as `+26.3` as newer.
+
 ## [1.7.0] - 2026-11-19
 
 ### Added

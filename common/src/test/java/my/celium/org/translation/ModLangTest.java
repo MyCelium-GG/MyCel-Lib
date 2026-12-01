@@ -42,4 +42,28 @@ class ModLangTest {
     void aMissingKeyShowsTheKey() {
         assertEquals("mycel.does.not.exist", ModLang.of("mycel", ModLangTest.class).in("en_us", "does.not.exist"));
     }
+
+    @Test
+    void hostileInputNeverThrowsOrLeavesTheLangFolder() {
+        assertEquals("%99999999999$s", ModLang.format("%99999999999$s", "x"));
+        ModLang lang = ModLang.of("modlangrobust", ModLangTest.class);
+        for (String code : new String[] {"../../x", "a/b", "", "\u0000", "x".repeat(500)}) {
+            assertEquals("modlangrobust.missing", lang.in(code, "missing"));
+        }
+    }
+
+    @Test
+    void madeUpLanguageCodesAreNotRemembered() {
+        ModLang lang = ModLang.of("modlangbounded", ModLangTest.class);
+        lang.in("en_us", "missing");
+        int before = lang.remembered();
+        for (String code : new String[] {"../../x", "a/b", "de-de", "", "x".repeat(17)}) {
+            lang.in(code, "missing");
+        }
+        assertEquals(before, lang.remembered());
+        for (int i = 0; i < 2000; i++) {
+            lang.in("zz" + i, "missing");
+        }
+        org.junit.jupiter.api.Assertions.assertTrue(lang.remembered() <= 300, "remembers " + lang.remembered());
+    }
 }

@@ -303,6 +303,8 @@ Next:
   0. Per-mod Discord posts off for the wave: gh variable set ANNOUNCE_RELEASES --org MyCelium-GG --body false
      (back on afterwards: --body true). The combined post is in announcement-{args.line}.md.
   1. Build: in each repo ./gradlew build -Pmc={args.line} and ./gradlew build (Mycel: all lines).
+     Mixins against the released game: python3 MyCelium/scripts/check_mixins.py --line {args.line}
+       --jar ~/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-deobf/<version>/*.jar <mods>
   2. Merge mc-{args.line} into main in MyCel-Lib, move the shared actions' v1 tag, tag {args.mycel}.
   3. Wait for JitPack: com.github.MyCelium-GG:MyCel-Lib:{args.mycel} and :{args.mycel}-{args.line}.
   4. Mods: review CHANGELOG wording, merge mc-{args.line} into main, tag the new versions.

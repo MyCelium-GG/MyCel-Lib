@@ -159,6 +159,74 @@ def drop_maven_local(repo):
     repo.write(name, old, text)
 
 
+WIKI_DIR = os.path.join(ROOT, "MyCelium Web")
+
+
+def wiki(apply, line, loaders, fabric_api, fabric_loader):
+    """mods.json "minecraft" gets the line (partial while not on every loader), the getting-started
+    table a row; sync_mods.py then rewrites every page. Mod versions follow later through
+    bump_versions.py, once each release workflow has finished."""
+    changes = []
+    path = os.path.join(WIKI_DIR, "public", "mods.json")
+    with open(path, encoding="utf-8") as f:
+        old = f.read()
+    data = json.loads(old)
+    mc = data.setdefault("minecraft", {"lines": [], "partial": {}})
+    if line not in mc["lines"]:
+        mc["lines"].insert(0, line)
+    partial = mc.setdefault("partial", {})
+    if len(loaders) < 3:
+        partial[line] = " and ".join(LOADER_NAMES[l] for l in loaders)
+    else:
+        partial.pop(line, None)
+    new = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    if new != old:
+        changes.append("public/mods.json")
+        if apply:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+
+    path = os.path.join(WIKI_DIR, "public", "getting-started.html")
+    with open(path, encoding="utf-8") as f:
+        old = f.read()
+    header = "<tr><th>Minecraft</th><th>Fabric</th><th>Forge</th><th>NeoForge</th></tr>\n"
+    if f"<tr><td>{line}</td>" not in old and header in old:
+        cells = {"fabric": f"Fabric Loader {fabric_loader}+, Fabric API {fabric_api}+",
+                 "forge": "Coming soon", "neoforge": "Coming soon"}
+        row = f"    <tr><td>{line}</td><td>{cells['fabric']}</td><td>{cells['forge']}</td><td>{cells['neoforge']}</td></tr>\n"
+        changes.append("public/getting-started.html (new row; fill in Forge/NeoForge when they ship)")
+        if apply:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(old.replace(header, header + row, 1))
+    if apply and changes:
+        subprocess.run([sys.executable, "scripts/sync_mods.py"], cwd=WIKI_DIR, check=True)
+    print(f"\nWiki: {', '.join(changes) or 'nothing to change'}")
+
+
+def display_name(gradle_properties, folder):
+    """The name the wiki uses (mods.json, by mod_id), else mod_name, else the folder."""
+    mod_id = re.search(r"^mod_id=(.*)$", gradle_properties, flags=re.M)
+    try:
+        with open(os.path.join(WIKI_DIR, "public", "mods.json"), encoding="utf-8") as f:
+            names = {m["id"]: m["name"] for m in json.load(f)["mods"]}
+        if mod_id and mod_id.group(1).strip() in names:
+            return names[mod_id.group(1).strip()]
+    except (OSError, KeyError, ValueError):
+        pass
+    mod_name = re.search(r"^mod_name=(.*)$", gradle_properties, flags=re.M)
+    return mod_name.group(1).strip() if mod_name else folder
+
+
+def announcement(line, loaders_text, mycel, released):
+    """One Discord post for the whole wave (per-release posts are off: ANNOUNCE_RELEASES=false)."""
+    names = "\n".join(f"- {name} {version}" for name, version in released)
+    return (f"**Minecraft {line} is here, and so are our mods.**\n\n"
+            f"Every MyCelium mod now runs on Minecraft {line} ({loaders_text} today; "
+            f"the other loaders follow as soon as they support {line}). Grab Mycel {mycel} with them.\n\n"
+            f"{names}\n\nAll downloads: https://mycelium-gg.org\n"
+            f"Docs: https://wiki.mycelium-gg.org\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--line", required=True)
@@ -187,6 +255,7 @@ def main():
              + (f"{' and '.join(LOADER_NAMES[l] for l in LOADER_NAMES if l not in loaders)} follow as soon as they support {args.line}.\n"
                 if len(loaders) < 3 else "\n")
              + f"\n### Changed\n- Requires Mycel {args.mycel} or newer.\n")
+    released = []
     for name in sorted(os.listdir(ROOT)):
         folder = os.path.join(ROOT, name)
         if folder == MYCEL_DIR or not os.path.isfile(os.path.join(folder, "mc", f"{args.line}.properties")):
@@ -209,7 +278,20 @@ def main():
             problems.append(f"{name}: {problem}")
         changelog(repo, new_version, entry, args.line, loaders_text)
         drop_maven_local(repo)
+        released.append((display_name(text, name), new_version))
         print(f"\n{name} {old_version} -> {new_version}: {', '.join(repo.changes) or 'nothing to change'}")
+
+    line_props = mycel.read(f"mc/{args.line}.properties") if not args.apply else open(
+        os.path.join(MYCEL_DIR, "mc", f"{args.line}.properties"), encoding="utf-8").read()
+    fabric_loader = re.search(r"^fabric_loader_version=(.*)$", line_props, flags=re.M)
+    wiki(args.apply, args.line, loaders, versions["fabric_version"],
+         fabric_loader.group(1).strip() if fabric_loader else "0.20.1")
+
+    post = announcement(args.line, loaders_text, args.mycel, released)
+    print("\nCombined Discord post:\n" + post)
+    if args.apply:
+        with open(os.path.join(ROOT, f"announcement-{args.line}.md"), "w", encoding="utf-8") as f:
+            f.write(post)
 
     for problem in problems:
         print("PROBLEM:", problem)
@@ -218,11 +300,14 @@ def main():
     else:
         print(f"""
 Next:
+  0. Per-mod Discord posts off for the wave: gh variable set ANNOUNCE_RELEASES --org MyCelium-GG --body false
+     (back on afterwards: --body true). The combined post is in announcement-{args.line}.md.
   1. Build: in each repo ./gradlew build -Pmc={args.line} and ./gradlew build (Mycel: all lines).
   2. Merge mc-{args.line} into main in MyCel-Lib, move the shared actions' v1 tag, tag {args.mycel}.
   3. Wait for JitPack: com.github.MyCelium-GG:MyCel-Lib:{args.mycel} and :{args.mycel}-{args.line}.
   4. Mods: review CHANGELOG wording, merge mc-{args.line} into main, tag the new versions.
-  5. Wiki: mods.json "minecraft" lines + "partial", versions; sync_mods.py; compatibility.html row.""")
+  5. Wiki (already rewritten here, not deployed): when the releases are done, bump_versions.py,
+     sync_mods.py, check getting-started.html's new row, deploy.""")
     return 1 if problems else 0
 
 

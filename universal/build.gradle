@@ -41,8 +41,9 @@ description = rootProject.description
 // registry bridge lookup then select by detected runtime.
 
 // Only the loaders this Minecraft line builds (see loaders= in mc/<line>.properties).
-def loaderJars = ['fabric', 'forge', 'neoforge'].findAll { rootProject.findProject(":$it") != null }
-        .collect { project(":$it").tasks.named('jar', Jar) }
+def builtLoaders = ['fabric', 'forge', 'neoforge'].findAll { rootProject.findProject(":$it") != null }
+def loaderJars = builtLoaders.collect { project(":$it").tasks.named('jar', Jar) }
+def loaderMetadata = [fabric: 'fabric.mod.json', forge: 'META-INF/mods.toml', neoforge: 'META-INF/neoforge.mods.toml']
 
 def mergedServicesDir = layout.buildDirectory.dir('merged-services')
 
@@ -145,8 +146,8 @@ tasks.register('verifyUniversalJar') {
         def zip = new java.util.zip.ZipFile(jarFile.get().asFile)
         try {
             def names = zip.entries().collect { it.name }
-            ['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', 'META-INF/faststats.properties',
-             'my/celium/org/Mycel.class', 'my/celium/org/internal/faststats/SimpleContext.class'].each {
+            (builtLoaders.collect { loaderMetadata[it] } + ['META-INF/faststats.properties',
+             'my/celium/org/Mycel.class', 'my/celium/org/internal/faststats/SimpleContext.class']).each {
                 if (!names.contains(it)) {
                     problems << "missing ${it}"
                 }
@@ -158,7 +159,7 @@ tasks.register('verifyUniversalJar') {
             ['platform.PlatformService', 'registry.RegistryBridge'].each { service ->
                 def entry = zip.getEntry("META-INF/services/my.celium.org.${service}")
                 def providers = entry == null ? [] : zip.getInputStream(entry).readLines('UTF-8').findAll { !it.blank }
-                if (providers.size() != 3) {
+                if (providers.size() != builtLoaders.size()) {
                     problems << "${service} lists ${providers}, expected one per loader"
                 }
                 providers.each {

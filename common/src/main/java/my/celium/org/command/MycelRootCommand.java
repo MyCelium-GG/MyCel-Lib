@@ -93,8 +93,12 @@ public final class MycelRootCommand {
                 for (Object constant : enumValue.type().getEnumConstants()) {
                     builder.suggest(((Enum<?>) constant).name());
                 }
-            } else if (value != null && mayRead(context.getSource(), value)) {
-                builder.suggest(ConfigStrings.valueToString(value));
+            } else if (value != null) {
+                // Suggestions cannot see the asker's permission on every line (26.4), so a
+                // secret's current value is never offered here; /mycel config get still shows it to operators.
+                if (!Secrets.isSecret(value)) {
+                    builder.suggest(ConfigStrings.valueToString(value));
+                }
                 builder.suggest(ConfigStrings.defaultToString(value));
             }
             return builder.buildFuture();

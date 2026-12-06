@@ -49,8 +49,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # "" is the default line (gradle.properties); keep in sync with mc/.
-        mc: ["", "26.2", "26.1"]
+        # The lines the smoke run tested: "" (gradle.properties) plus mc/*.properties.
+        mc: ${{ fromJSON(needs.smoke.outputs.mc) }}
     name: publish ${{ matrix.mc || 'default' }}
     steps:
       - uses: actions/checkout@v7
@@ -64,20 +64,15 @@ jobs:
       - name: Build universal jar
         run: ./gradlew :universal:universalJar --no-daemon ${{ matrix.mc && format('-Pmc={0}', matrix.mc) || '' }}
       # MC_LINE names the jar; MC_VERSIONS are the game versions it is
-      # published for (minecraft_versions, else minecraft_version).
+      # published for (minecraft_versions, else minecraft_version); MC_LOADERS
+      # the loaders inside it. A jar for every loader is tagged "all", one for
+      # only some (a new Minecraft line) "fabric+neoforge" and so on.
       - name: Minecraft versions
-        env:
-          MC: ${{ matrix.mc }}
         run: |
-          get() {
-            local value=""
-            [ -n "$MC" ] && value=$(grep -E "^$1=" "mc/$MC.properties" | head -1 | cut -d= -f2- || true)
-            [ -n "$value" ] || value=$(grep -E "^$1=" gradle.properties | head -1 | cut -d= -f2- || true)
-            echo "$value" | xargs
-          }
-          echo "MC_LINE=$(get minecraft_line)" >> "$GITHUB_ENV"
-          versions=$(get minecraft_versions)
-          echo "MC_VERSIONS=${versions:-$(get minecraft_version)}" >> "$GITHUB_ENV"
+          python3 .github/lines.py line "${{ matrix.mc }}"
+          loaders=$(grep '^MC_LOADERS=' "$GITHUB_ENV" | tail -1 | cut -d= -f2)
+          if [ "$loaders" = "fabric neoforge forge" ]; then tag=all; else tag=${loaders// /+}; fi
+          echo "CF_LOADERS=$tag" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v7
         with:
           name: jar-${{ env.MC_LINE }}
@@ -98,7 +93,7 @@ jobs:
           require: ""
           fabric-require: ""
           files: |
-            all=universal/build/libs/mycel-${{ env.MC_LINE }}-*.jar
+            ${{ env.CF_LOADERS }}=universal/build/libs/mycel-${{ env.MC_LINE }}-*.jar
 
   github:
     needs: publish
@@ -124,7 +119,7 @@ jobs:
           fi
           gh release create "$TAG" \
             --title "Mycel $TAG" \
-            --notes "Universal jars (Fabric + Forge + NeoForge), one per Minecraft line: pick the one named for your Minecraft (mycel-26.1 covers 26.1, 26.1.1 and 26.1.2). Requires Java 25." \
+            --notes "Universal jars, one per Minecraft line: pick the one named for your Minecraft (mycel-26.1 covers 26.1, 26.1.1 and 26.1.2). $(python3 .github/lines.py notes) Requires Java 25." \
             jars/mycel-*.jar
       # JitPack builds one Minecraft line per tag (see jitpack.yml); mods for
       # 26.2 depend on com.github.MyCelium-GG:MyCel-Lib:<tag>-26.2, and so on.

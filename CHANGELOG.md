@@ -3,17 +3,21 @@
 All notable changes to Mycel are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Mycel is versioned semantically (`MAJOR.MINOR.PATCH`); breaking API changes
-bump major. It ships as one universal jar per Minecraft version (26.3, 26.2, 26.1;
-Fabric + Forge + NeoForge) through JitPack as
+bump major. It ships as one universal jar per Minecraft version (26.4 on Fabric for now;
+26.3, 26.2, 26.1 on Fabric + Forge + NeoForge) through JitPack as
 `com.github.MyCelium-GG:MyCel-Lib`.
 
 ## [Unreleased]
 
 ### Added
+- Minecraft 26.4 support, on Fabric for now. Forge and NeoForge follow when they support 26.4. The jar is `mycel-26.4`.
+- `Arguments` for command arguments and tab suggestions that work on every Minecraft line. On 26.4, commands may only use Minecraft's own argument types; Brigadier's `StringArgumentType.word()` and plain suggestion lambdas stop the server from starting.
+- `CommandHelper.requires(level)` for operator checks that work on every line.
 - `MycelConfig.edit(...)` runs several changes with one save, and `MycelConfig.tryReload()` says why a config file could not be read.
 - `./gradlew build` checks the published universal jar itself: all loaders' metadata and services present, FastStats renamed, no module descriptors.
 
 ### Changed
+- Tab completion in `/mycel config` never suggests the current value of a secret setting.
 - "Reset all" in the config screen waits for Done, like every other change there.
 - Turning `shareStats` or `shareErrors` off takes effect at once, without a restart and without one last send. Turning stats back on needs a restart.
 - Config files keep entries Mycel does not know, and are only rewritten when something changed.

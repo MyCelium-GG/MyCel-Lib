@@ -83,6 +83,7 @@ processResources {
             'minecraft_version'            : minecraft_version,
             'minecraft_version_range'      : minecraft_version_range,
             'minecraft_line'               : minecraft_line,
+            'fabric_minecraft'             : project.findProperty('fabric_minecraft') ?: "~${minecraft_line}",
             'fabric_version'               : fabric_version,
             'fabric_loader_version'        : fabric_loader_version,
             'forge_version'                : forge_version,

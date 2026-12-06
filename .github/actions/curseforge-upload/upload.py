@@ -5,7 +5,8 @@ Shared by every MyCelium repo (see action.yml). Game versions are resolved by
 name at run time, so nothing breaks when CurseForge adds versions. The API
 token comes from the CURSEFORGE_TOKEN environment variable and is never printed.
 
-Each --file is LOADER=PATH, with LOADER one of fabric, forge, neoforge, or
+Each --file is LOADER=PATH, with LOADER one of fabric, forge, neoforge, several
+joined by "+" (fabric+neoforge) for a universal jar built for only some loaders, or
 "all" for Mycel's universal jar (tagged with every loader).
 """
 
@@ -118,7 +119,7 @@ def main():
     files = []
     for spec in args.file:
         loader, _, path = spec.partition("=")
-        if loader != "all" and loader not in LOADERS:
+        if loader != "all" and any(part not in LOADERS for part in loader.split("+")):
             fail(f"unknown loader '{loader}' in --file {spec}")
         if not os.path.isfile(path):
             fail(f"no such file: {path}")
@@ -130,11 +131,11 @@ def main():
         notes = f"{args.name} {args.version}. See CHANGELOG.md in the repository."
 
     for loader, path in files:
-        loaders = list(LOADERS) if loader == "all" else [loader]
+        loaders = list(LOADERS) if loader == "all" else loader.split("+")
         relations = [{"slug": slug, "type": "requiredDependency"} for slug in args.require]
-        if loader == "fabric":
+        if "fabric" in loaders and loader != "all":
             relations += [{"slug": slug, "type": "requiredDependency"} for slug in args.fabric_require]
-        label = "Fabric, Forge, NeoForge" if loader == "all" else LOADERS[loader]
+        label = ", ".join(LOADERS[name] for name in loaders)
         metadata = {
             "changelog": notes,
             "changelogType": "markdown",

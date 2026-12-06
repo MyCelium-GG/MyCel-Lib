@@ -21,17 +21,36 @@ on:
       all-lines:
         type: boolean
         default: true
+    outputs:
+      mc:
+        description: The Minecraft lines tested, for the release's publish matrix
+        value: ${{ jobs.lines.outputs.mc }}
 
 jobs:
+  # Each Minecraft line on the loaders it builds (loaders= in mc/<line>.properties).
+  lines:
+    runs-on: ubuntu-latest
+    outputs:
+      mc: ${{ steps.lines.outputs.mc }}
+      smoke: ${{ steps.lines.outputs.smoke }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      # Pushes test the default line; releases and manual runs test them all.
+      - id: lines
+        env:
+          ALL_LINES: ${{ inputs.all-lines && 'true' || 'false' }}
+        run: python3 .github/lines.py matrix
+
   smoke:
+    needs: lines
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        loader: [fabric, neoforge, forge]
-        # Pushes test the default line; releases and manual runs test them all.
-        mc: ${{ inputs.all-lines && fromJSON('["", "26.2", "26.1"]') || fromJSON('[""]') }}
+        include: ${{ fromJSON(needs.lines.outputs.smoke) }}
     name: smoke ${{ matrix.loader }} ${{ matrix.mc || 'default' }}
     steps:
       - uses: actions/checkout@v7

@@ -18,6 +18,6 @@ jdk:
   - openjdk25
 
 install:
-  - sdk install gradle 9.7.1
+  - sdk install gradle 9.9.2
   - MC=$(cat .jitpack-mc 2>/dev/null || true); gradle :universal:publishToMavenLocal -q ${MC:+-Pmc=$MC}
 

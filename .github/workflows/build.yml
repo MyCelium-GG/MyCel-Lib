@@ -5,13 +5,32 @@ on:
   pull_request:
 
 jobs:
+  # Every Minecraft line: "" (gradle.properties) plus mc/*.properties, see .github/lines.py.
+  lines:
+    runs-on: ubuntu-latest
+    outputs:
+      mc: ${{ steps.lines.outputs.mc }}
+    steps:
+      - uses: actions/checkout@v7
+      # JitPack installs Gradle itself (see jitpack.yml). An older one than the wrapper's broke
+      # the build once: Loom 1.19 needs Gradle 9.8 or newer, and every mod gets Mycel from JitPack.
+      - name: jitpack.yml uses the wrapper's Gradle
+        run: |
+          wrapper=$(grep -oE 'gradle-[0-9.]+-bin' gradle/wrapper/gradle-wrapper.properties | cut -d- -f2)
+          grep -qE "sdk install gradle ${wrapper//./\\.}\b" jitpack.yml \
+            || { echo "::error::jitpack.yml must install Gradle $wrapper, the wrapper's version."; exit 1; }
+      - id: lines
+        env:
+          ALL_LINES: "true"
+        run: python3 .github/lines.py matrix
+
   build:
+    needs: lines
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # "" is the default (gradle.properties); others come from mc/*.properties.
-        mc: ["", "26.2", "26.1"]
+        mc: ${{ fromJSON(needs.lines.outputs.mc) }}
     name: build ${{ matrix.mc || 'default' }}
     steps:
       - uses: actions/checkout@v7

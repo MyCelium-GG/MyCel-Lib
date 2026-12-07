@@ -1,0 +1,31 @@
+{
+  "owner": "MyCelium-GG",
+  "mycel": "MyCel-Lib",
+  "wiki": [
+    "MyCelium Web",
+    "MyCelium-Web"
+  ],
+  "mods": {
+    "Advancements": "Advancements",
+    "Anvil Cost Calculator": "Anvil-Cost-Calculator",
+    "AutoBlockRefiller": "Auto-Block-Filler",
+    "Bedrock Placing": "Bedrock-Placing",
+    "Better Armorstands": "Better-Armorstands",
+    "Better Librarians": "Better-Librarians",
+    "Better Pets": "Better-Pets",
+    "Better Server List": "Better-Server-List",
+    "Bread": "Bread",
+    "Brewing+": "Brewing-Plus",
+    "Christmas Presents": "Christmas-Presents",
+    "Colored Nether Portals": "Colored-Nether-Portals",
+    "Dark Mode": "Dark-Mode",
+    "Essentials GG": "Essentials-GG",
+    "F3 Keybinds": "F3-Keybinds",
+    "Guaranteed End Ships": "Guaranteed-End-Ships",
+    "Improved Furnaces": "Improved-Furnaces",
+    "Instant  Xp": "Instant-XP",
+    "Item Highlighter": "Item-Highlighter",
+    "More Beacon Colors": "More-Beacon-Colors",
+    "Snowmen": "Snowman"
+  }
+}

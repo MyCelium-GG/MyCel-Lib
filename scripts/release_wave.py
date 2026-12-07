@@ -554,6 +554,12 @@ def main():
         sys.exit("GH_TOKEN is not set")
     wave = Wave(args)
     wave.preflighted = False
+    if os.environ.get("PROBE_RERUN"):
+        # One-off check by hand: re-run the failed jobs of <repo>/<run id> with this token.
+        repo, run_id = os.environ["PROBE_RERUN"].split("/")
+        status, answer = api(f"/repos/{OWNER}/{repo}/actions/runs/{run_id}/rerun-failed-jobs", {}, "POST")
+        report(f"Re-run of {repo} run {run_id} with SYNC_TOKEN: HTTP {status} {answer if status >= 300 else ''}")
+        return 0 if status < 300 else 1
     if args.rehearse:
         try:
             wave.prepare()

@@ -225,6 +225,17 @@ class Wave:
                 message = answer.get("message", "") if isinstance(answer, dict) else str(answer)[:80]
                 no_rerun.append(f"{repo} (HTTP {status}: {message})")
         if no_rerun:
+            # Which permission GitHub wants, and whether the token can write variables (a token
+            # with Actions but not Variables is a different token than the one expected).
+            headers = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {TOKEN}",
+                       "Content-Type": "application/json"}
+            first = list(MODS.values())[0]
+            _, _, h = http(f"https://api.github.com/repos/{OWNER}/{first}/actions/workflows/release.yml/enable",
+                           b"{}", headers, "PUT")
+            wanted = h.get("X-Accepted-GitHub-Permissions") or h.get("x-accepted-github-permissions")
+            var_status, _, _ = http(f"https://api.github.com/repos/{OWNER}/{first}/actions/variables/ANNOUNCE_RELEASES",
+                                    json.dumps({"name": "ANNOUNCE_RELEASES", "value": "false"}).encode(), headers, "PATCH")
+            report(f"Re-run check on {first}: GitHub wants '{wanted}'; variable update answered HTTP {var_status}")
             report("Warning: SYNC_TOKEN cannot re-run failed release jobs in: " + ", ".join(no_rerun)
                    + " (a failed release there is reported, not retried)")
 

@@ -48,6 +48,7 @@ jobs:
           GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          ACTIONS_TOKEN: ${{ github.token }}
           REHEARSE: ${{ inputs.rehearse && 'github' || '' }}
           VERSIONS: ${{ inputs.versions }}
         run: |

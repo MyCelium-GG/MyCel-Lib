@@ -81,10 +81,10 @@ def http(url, data=None, headers=None, method=None, timeout=60):
         return e.code, e.read().decode("utf-8", "replace"), dict(e.headers or {})
 
 
-def api(path, data=None, method=None):
+def api(path, data=None, method=None, token=None):
     headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
-    if TOKEN:
-        headers["Authorization"] = f"Bearer {TOKEN}"
+    if token or TOKEN:
+        headers["Authorization"] = f"Bearer {token or TOKEN}"
     body = json.dumps(data).encode("utf-8") if data is not None else None
     if body is not None:
         headers["Content-Type"] = "application/json"
@@ -216,6 +216,13 @@ class Wave:
                 denied.append(repo)
         if denied:
             raise Halt("the token (SYNC_TOKEN) cannot push to: " + ", ".join(denied))
+        # Re-running failed release jobs needs actions: write. Enabling an enabled workflow changes
+        # nothing and needs the same permission.
+        no_rerun = [repo for repo in MODS.values()
+                    if api(f"/repos/{OWNER}/{repo}/actions/workflows/release.yml/enable", {}, "PUT")[0] >= 300]
+        if no_rerun:
+            report("Warning: SYNC_TOKEN cannot re-run failed release jobs in: " + ", ".join(no_rerun)
+                   + " (a failed release there is reported, not retried)")
 
     # ------------------------------------------------------------------ 2. prepare
 
@@ -322,15 +329,33 @@ class Wave:
         if not runs:
             return None
         newest = max(runs, key=lambda r: r["created_at"])
-        return newest["status"], newest["conclusion"], newest["html_url"]
+        return newest["status"], newest["conclusion"], newest["html_url"], newest["id"], newest.get("run_attempt", 1)
+
+    def retried(self, repo, state):
+        """A failed release run gets its failed jobs re-run (up to 3 attempts in all): downloads from
+        Mojang time out on release day. Finished jobs (uploads done) are not repeated."""
+        _, conclusion, url, run_id, attempt = state
+        if conclusion not in ("failure", "timed_out") or attempt >= 3:
+            return False
+        path = f"/repos/{OWNER}/{repo}/actions/runs/{run_id}/rerun-failed-jobs"
+        status, _ = api(path, {}, "POST")
+        if status >= 300 and repo == MYCEL_REPO and os.environ.get("ACTIONS_TOKEN"):
+            status, _ = api(path, {}, "POST", os.environ["ACTIONS_TOKEN"])
+        if status >= 300:
+            log(f"Could not re-run {url} (HTTP {status})")
+            return False
+        report(f"Re-running the failed jobs of {repo}'s release (attempt {attempt + 1}): {url}")
+        return True
 
     def mycel_ready(self):
         state = self.release_run(MYCEL_REPO, self.mycel)
         if state is None:
             return f"Mycel {self.mycel}: release run not started yet"
-        status, conclusion, url = state
+        status, conclusion, url = state[:3]
         if status != "completed":
             return f"Mycel {self.mycel}: release run {status} ({url})"
+        if conclusion != "success" and self.retried(MYCEL_REPO, state):
+            return f"Mycel {self.mycel}: release run re-running its failed jobs"
         if conclusion != "success":
             raise Halt(f"Mycel {self.mycel} release run ended {conclusion}: {url}")
         status, listing = api(f"/repos/{OWNER}/{MYCEL_REPO}/contents/mc?ref={self.mycel}")
@@ -396,6 +421,8 @@ class Wave:
             version, mod_id = self.mod_version(repo)
             state = self.release_run(repo, version)
             if state is None or state[0] != "completed":
+                running.append(folder)
+            elif state[1] != "success" and self.retried(repo, state):
                 running.append(folder)
             elif state[1] == "success":
                 released.append((names.get(mod_id, folder), version))

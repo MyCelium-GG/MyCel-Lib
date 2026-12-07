@@ -218,8 +218,12 @@ class Wave:
             raise Halt("the token (SYNC_TOKEN) cannot push to: " + ", ".join(denied))
         # Re-running failed release jobs needs actions: write. Enabling an enabled workflow changes
         # nothing and needs the same permission.
-        no_rerun = [repo for repo in MODS.values()
-                    if api(f"/repos/{OWNER}/{repo}/actions/workflows/release.yml/enable", {}, "PUT")[0] >= 300]
+        no_rerun = []
+        for repo in MODS.values():
+            status, answer = api(f"/repos/{OWNER}/{repo}/actions/workflows/release.yml/enable", {}, "PUT")
+            if status >= 300:
+                message = answer.get("message", "") if isinstance(answer, dict) else str(answer)[:80]
+                no_rerun.append(f"{repo} (HTTP {status}: {message})")
         if no_rerun:
             report("Warning: SYNC_TOKEN cannot re-run failed release jobs in: " + ", ".join(no_rerun)
                    + " (a failed release there is reported, not retried)")

@@ -1,0 +1,49 @@
+name: line-release
+
+# Releases Mycel and every mod for a new Minecraft line on its own, from the moment Mojang
+# publishes it (scripts/release_wave.py explains each step). Armed while the repository
+# variables RELEASE_LINE and RELEASE_MYCEL are set; it disables itself once the wave is done.
+# A halt pushes the branch wave/<line>-halted and fails the run: fix, delete the branch, wait.
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
+    inputs:
+      rehearse:
+        description: "Rehearsal: the whole prepare step against these versions, nothing pushed"
+        type: boolean
+        default: false
+      versions:
+        description: Versions for the rehearsal
+        default: minecraft_version=26.4-rc-1,neo_form_version=26.4-rc-1-1,fabric_version=0.169.1+26.4
+
+concurrency:
+  group: line-release
+  cancel-in-progress: false
+
+jobs:
+  wave:
+    if: ${{ vars.RELEASE_LINE != '' && vars.RELEASE_MYCEL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Next step of the wave
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          REHEARSE: ${{ inputs.rehearse && 'github' || '' }}
+          VERSIONS: ${{ inputs.versions }}
+        run: |
+          if [ -n "$REHEARSE" ]; then
+            python3 scripts/release_wave.py --line "${{ vars.RELEASE_LINE }}" --mycel "${{ vars.RELEASE_MYCEL }}" \
+              --rehearse github --versions "$VERSIONS"
+          else
+            python3 scripts/release_wave.py --line "${{ vars.RELEASE_LINE }}" --mycel "${{ vars.RELEASE_MYCEL }}"
+          fi

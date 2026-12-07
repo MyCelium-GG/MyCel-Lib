@@ -232,9 +232,11 @@ def main():
     parser.add_argument("--line", required=True)
     parser.add_argument("--mycel", required=True, help="the Mycel version the mods need, e.g. 1.8.0")
     parser.add_argument("--apply", action="store_true", help="write the changes (default: only show them)")
+    parser.add_argument("--versions", help="rehearsal only: skip the lookup, e.g. "
+                        "minecraft_version=26.4-rc-1,neo_form_version=26.4-rc-1-1,fabric_version=0.169.1+26.4")
     args = parser.parse_args()
 
-    versions = lookup(args.line)
+    versions = dict(p.split("=", 1) for p in args.versions.split(",")) if args.versions else lookup(args.line)
     print("Release versions:", ", ".join(f"{k}={v}" for k, v in versions.items()))
     problems = []
 

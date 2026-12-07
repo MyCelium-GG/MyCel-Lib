@@ -16,6 +16,9 @@ on:
         description: "Rehearsal: the whole prepare step against these versions, nothing pushed"
         type: boolean
         default: false
+      stay:
+        description: Minutes this run keeps checking before it starts the next one
+        default: "240"
       versions:
         description: Versions for the rehearsal
         default: minecraft_version=26.4-rc-1,neo_form_version=26.4-rc-1-1,fabric_version=0.169.1+26.4
@@ -53,7 +56,7 @@ jobs:
               --rehearse github --versions "$VERSIONS"
           else
             python3 scripts/release_wave.py --line "${{ vars.RELEASE_LINE }}" --mycel "${{ vars.RELEASE_MYCEL }}" \
-              --stay 240
+              --stay "${{ inputs.stay || '240' }}"
           fi
       - name: Start the next run
         if: ${{ always() && steps.wave.outputs.chain == 'true' }}

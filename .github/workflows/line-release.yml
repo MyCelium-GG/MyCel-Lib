@@ -4,6 +4,9 @@ name: line-release
 # publishes it (scripts/release_wave.py explains each step). Armed while the repository
 # variables RELEASE_LINE and RELEASE_MYCEL are set; it disables itself once the wave is done.
 # A halt pushes the branch wave/<line>-halted and fails the run: fix, delete the branch, wait.
+# GitHub delays and drops scheduled runs (hours at a time on this account), so each run stays
+# up to 4 hours, checking every 2 minutes, then starts the next one itself; the schedule is
+# only the backup that restarts the chain should it ever break.
 on:
   schedule:
     - cron: "3,13,23,33,43,53 * * * *"
@@ -25,7 +28,10 @@ jobs:
   wave:
     if: ${{ vars.RELEASE_LINE != '' && vars.RELEASE_MYCEL != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 355
+    permissions:
+      contents: read
+      actions: write
     steps:
       - uses: actions/checkout@v7
       - name: Set up JDK 25
@@ -33,7 +39,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - name: Next step of the wave
+      - name: Next steps of the wave
+        id: wave
         env:
           GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
@@ -45,5 +52,16 @@ jobs:
             python3 scripts/release_wave.py --line "${{ vars.RELEASE_LINE }}" --mycel "${{ vars.RELEASE_MYCEL }}" \
               --rehearse github --versions "$VERSIONS"
           else
-            python3 scripts/release_wave.py --line "${{ vars.RELEASE_LINE }}" --mycel "${{ vars.RELEASE_MYCEL }}"
+            python3 scripts/release_wave.py --line "${{ vars.RELEASE_LINE }}" --mycel "${{ vars.RELEASE_MYCEL }}" \
+              --stay 240
           fi
+      - name: Start the next run
+        if: ${{ always() && steps.wave.outputs.chain == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            gh workflow run line-release.yml --ref main -R "$GITHUB_REPOSITORY" && exit 0
+            sleep 30
+          done
+          exit 1

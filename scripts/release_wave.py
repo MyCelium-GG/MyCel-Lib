@@ -463,35 +463,37 @@ class Wave:
     # ------------------------------------------------------------------ the step that is due
 
     def step(self):
-        if self.rehearse:
-            self.prepare()
-            return 0
+        """Does the step that is due: "waiting", "progress", "done" or "halted"."""
         if self.has_marker("done"):
             log(f"The {self.line} wave is done.")
-            return 0
+            return "done"
         if self.has_marker("halted"):
             report(f"The {self.line} wave is halted: see the failed run before it. "
                    f"Fix the cause, then delete the branch {self.marker('halted')}.")
-            return 1
+            return "halted"
         if not self.has_tag(MYCEL_REPO, self.mycel):
-            self.preflight()
+            if not self.preflighted:
+                self.preflight()
+                self.preflighted = True
+                log("Token can push everywhere.")
             waiting = self.ready()
             if waiting:
-                log(f"Waiting: {waiting}. Token can push everywhere.")
-                return 0
+                log(f"Waiting: {waiting}.")
+                return "waiting"
             self.prepare()
-            return 0
+            return "progress"
         waiting = self.mycel_ready()
         if waiting:
             log(f"Waiting: {waiting}.")
-            return 0
+            return "waiting"
         if not all(self.has_tag(repo, self.mod_version(repo)[0]) for repo in MODS.values()):
             self.tag_mods()
-            return 0
+            return "progress"
         waiting = self.finish()
         if waiting:
             log(f"Waiting: {waiting}.")
-        return 0
+            return "waiting"
+        return "done"
 
 
 def main():
@@ -502,17 +504,38 @@ def main():
     parser.add_argument("--rehearse", metavar="DIR", help="clone the checkouts in DIR (or 'github': the "
                         "repos on GitHub), build, push nothing")
     parser.add_argument("--versions", help="with --rehearse: versions for line_release.py --versions")
+    parser.add_argument("--stay", type=int, default=0, metavar="MINUTES",
+                        help="keep going (a check every 2 minutes) for this long instead of one step; "
+                             "GitHub's schedule alone is too unreliable to wait for a release")
     args = parser.parse_args()
     if (not args.rehearse or args.rehearse == "github") and not TOKEN:
         sys.exit("GH_TOKEN is not set")
     wave = Wave(args)
+    wave.preflighted = False
+    if args.rehearse:
+        try:
+            wave.prepare()
+            return 0
+        except Halt as e:
+            report(f"HALTED (rehearsal): {e}")
+            return 1
+    deadline = time.time() + args.stay * 60
+    state = "waiting"
     try:
-        return wave.step()
+        while True:
+            state = wave.step()
+            if state in ("done", "halted") or time.time() >= deadline:
+                break
+            time.sleep(120 if state == "waiting" else 5)
     except Halt as e:
         report(f"HALTED: {e}")
-        if not args.rehearse:
-            wave.set_marker("halted")
-        return 1
+        wave.set_marker("halted")
+        state = "halted"
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(f"chain={'false' if state in ('done', 'halted') else 'true'}\n")
+    return 1 if state == "halted" else 0
 
 
 if __name__ == "__main__":

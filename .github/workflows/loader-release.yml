@@ -1,0 +1,66 @@
+name: loader-release
+
+# Adds NeoForge, then Forge, to a Minecraft line that shipped on Fabric only, on its own, as soon
+# as each loader supports it (scripts/loader_wave.py explains each step). Armed while the
+# repository variable LOADER_LINE is set; it disables itself once both loaders are done.
+# State, progress and halts are in status/loaders-<line>.json on the branch wave-status; the
+# Discord bot posts every change. A halt stops the chain: fix it, delete "halted" in the status
+# file, run this by hand.
+# GitHub drops scheduled runs, so each run stays up to 4 hours, checking every 2 minutes, then
+# starts the next one itself; the schedule only restarts the chain should it ever break.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      stay:
+        description: Minutes this run keeps checking before it starts the next one
+        default: "240"
+      rehearse:
+        description: "Rehearsal: build Mycel and every mod with this loader version (e.g. neoforge=26.4.0.0-beta), push nothing"
+        default: ""
+
+concurrency:
+  group: loader-release
+  cancel-in-progress: false
+
+jobs:
+  wave:
+    if: ${{ vars.LOADER_LINE != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write   # the status file only (branch wave-status); everything else uses SYNC_TOKEN
+      actions: write    # start the next run, re-run Mycel's failed release jobs
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Next steps of the wave
+        id: wave
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          ACTIONS_TOKEN: ${{ github.token }}
+          REHEARSE: ${{ inputs.rehearse }}
+        run: |
+          if [ -n "$REHEARSE" ]; then
+            python3 scripts/loader_wave.py --line "${{ vars.LOADER_LINE }}" --rehearse "$REHEARSE"
+          else
+            python3 scripts/loader_wave.py --line "${{ vars.LOADER_LINE }}" --stay "${{ inputs.stay || '240' }}"
+          fi
+      - name: Start the next run
+        # Unless the wave said stop (done or halted: chain=false), the run was cancelled by hand, or
+        # this was a rehearsal. A crash of the wave step writes no chain output: the next run retries.
+        if: ${{ !cancelled() && steps.wave.outputs.chain != 'false' && inputs.rehearse == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            gh workflow run loader-release.yml --ref main -R "$GITHUB_REPOSITORY" && exit 0
+            sleep 30
+          done
+          exit 1

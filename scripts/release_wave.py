@@ -74,11 +74,19 @@ def http(url, data=None, headers=None, method=None, timeout=60):
     req.add_header("User-Agent", UA)
     for key, value in (headers or {}).items():
         req.add_header(key, value)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
-            return response.status, response.read().decode("utf-8", "replace"), dict(response.headers)
-    except urllib.error.HTTPError as e:
-        return e.code, e.read().decode("utf-8", "replace"), dict(e.headers or {})
+    # A network error or a timeout is retried, then answered as status 0 ("no answer") instead of
+    # crashing the wave: JitPack, for one, keeps a request open until it times out while it builds.
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                return response.status, response.read().decode("utf-8", "replace"), dict(response.headers)
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode("utf-8", "replace"), dict(e.headers or {})
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            if attempt == 2:
+                log(f"No answer from {url.split('?')[0]}: {e}")
+                return 0, "", {}
+            time.sleep(5)
 
 
 def api(path, data=None, method=None, token=None):

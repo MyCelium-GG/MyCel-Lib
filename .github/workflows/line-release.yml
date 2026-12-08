@@ -64,7 +64,9 @@ jobs:
               --stay "${{ inputs.stay || '240' }}"
           fi
       - name: Start the next run
-        if: ${{ always() && steps.wave.outputs.chain == 'true' }}
+        # Also after a crash of the wave step: the next run starts over from the markers (a halted
+        # wave stays halted, the next run sees the marker and stops).
+        if: ${{ always() && (steps.wave.outputs.chain == 'true' || steps.wave.outcome == 'failure') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

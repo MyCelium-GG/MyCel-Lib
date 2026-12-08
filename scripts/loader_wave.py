@@ -14,7 +14,7 @@ first; per loader:
   3. mods     each mod on its own: the loader on the line, the new Mycel, its next patch
               version; built on the line and the default line against Mycel from JitPack, then
               pushed and tagged. A mod that does not build is held back, the others go on.
-  4. finish   when every release run has ended (failed ones re-run, 3 attempts): one Discord
+  4. finish   when every release run has ended (failed ones re-run, 10 attempts): one Discord
               post, the wiki updated, per-mod announcements back on. Then the next loader.
 
 What is different from release_wave.py, after release day: nothing crashes the wave (an
@@ -362,9 +362,9 @@ class LoaderWave:
         return r["status"], r["conclusion"], r["html_url"], r["id"], r.get("run_attempt", 1)
 
     def rerun(self, repo, state):
-        """Failed jobs of a release run are re-run, up to 3 attempts in all (downloads time out)."""
+        """Failed jobs of a release run are re-run, up to 10 attempts in all (downloads time out)."""
         _, conclusion, url, run_id, attempt = state
-        if conclusion not in ("failure", "timed_out") or attempt >= 3:
+        if conclusion not in ("failure", "timed_out") or attempt >= 10:
             return False
         path = f"/repos/{OWNER}/{repo}/actions/runs/{run_id}/rerun-failed-jobs"
         status, _ = api(path, {}, "POST")
@@ -386,7 +386,7 @@ class LoaderWave:
         if state[1] != "success":
             if self.rerun(MYCEL_REPO, state):
                 return f"Mycel {version}: re-running the failed jobs of its release"
-            raise Halt(f"Mycel {version}'s release failed 3 times: {state[2]}")
+            raise Halt(f"Mycel {version}'s release failed 10 times: {state[2]}")
         status, listing = api(f"/repos/{OWNER}/{MYCEL_REPO}/contents/mc?ref={version}")
         if status != 200:
             return f"cannot list Mycel's lines (HTTP {status})"

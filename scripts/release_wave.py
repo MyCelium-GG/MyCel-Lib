@@ -355,10 +355,10 @@ class Wave:
         return newest["status"], newest["conclusion"], newest["html_url"], newest["id"], newest.get("run_attempt", 1)
 
     def retried(self, repo, state):
-        """A failed release run gets its failed jobs re-run (up to 3 attempts in all): downloads from
+        """A failed release run gets its failed jobs re-run (up to 10 attempts in all): downloads from
         Mojang time out on release day. Finished jobs (uploads done) are not repeated."""
         _, conclusion, url, run_id, attempt = state
-        if conclusion not in ("failure", "timed_out") or attempt >= 3:
+        if conclusion not in ("failure", "timed_out") or attempt >= 10:
             return False
         path = f"/repos/{OWNER}/{repo}/actions/runs/{run_id}/rerun-failed-jobs"
         status, _ = api(path, {}, "POST")

@@ -7,7 +7,7 @@ bump major. It ships as one universal jar per Minecraft version (26.4 on Fabric 
 26.3, 26.2, 26.1 on Fabric + Forge + NeoForge) through JitPack as
 `com.github.MyCelium-GG:MyCel-Lib`.
 
-## [Unreleased]
+## [1.8.0] - 2026-12-08
 
 ### Added
 - Minecraft 26.4 support, on Fabric for now. Forge and NeoForge follow when they support 26.4. The jar is `mycel-26.4`.

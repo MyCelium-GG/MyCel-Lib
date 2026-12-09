@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T13:26:24Z",
+  "heartbeat": "2026-12-09T13:28:26Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
       "loader_version": "26.4.0.0-beta",
-      "message": "Mycel 1.8.1: release run not started yet",
+      "message": "Mycel 1.8.1: release running",
       "mycel": "1.8.1",
       "phase": "mycel-release",
       "started": "2026-12-09T13:12:39Z"

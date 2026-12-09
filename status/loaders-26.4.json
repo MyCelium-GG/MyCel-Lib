@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T19:08:31Z",
+  "heartbeat": "2026-12-09T19:19:16Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
       "loader_version": "26.4.0.0-beta",
-      "message": "release runs going: 18",
+      "message": "release runs going: 17",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -28,7 +28,7 @@
           "version": "1.2.1"
         },
         "Better-Librarians": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.5.1"
         },
         "Better-Pets": {

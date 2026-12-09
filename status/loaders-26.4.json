@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T19:53:13Z",
+  "heartbeat": "2026-12-09T19:57:19Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
       "loader_version": "26.4.0.0-beta",
-      "message": "release runs going: 3",
+      "message": "release runs going: 2",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -80,7 +80,7 @@
           "version": "1.5.1"
         },
         "Item-Highlighter": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.5.1"
         },
         "More-Beacon-Colors": {

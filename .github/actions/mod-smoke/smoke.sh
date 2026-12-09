@@ -40,6 +40,16 @@ for kv in onboardAccessibility:false skipMultiplayerWarning:true; do
   grep -q "^$key:" "$opts" && sed -i "s/^$key:.*/$kv/" "$opts" || echo "$kv" >> "$opts"
 done
 
+# NeoForge 26.4 (beta) cannot open its game window under Xvfb: its SDL build finds no matching GLX
+# visual (with or without the early loading window, also through EGL). There the test checks the
+# server only: it must start fully with the mod registered. Every other loader and line runs the
+# full client test. Set SMOKE_SERVER_ONLY=0 or 1 to force it.
+SERVER_ONLY="${SMOKE_SERVER_ONLY:-}"
+if [ -z "$SERVER_ONLY" ]; then
+  SERVER_ONLY=0
+  [ "$LOADER" = neoforge ] && [ "${SMOKE_MC:-}" = 26.4 ] && SERVER_ONLY=1
+fi
+
 kill_tree() { local c; for c in $(pgrep -P "$1"); do kill_tree "$c"; done; kill -9 "$1" 2>/dev/null; }
 END=$((SECONDS + LIMIT))
 
@@ -48,6 +58,21 @@ SPID=$!
 # Quick play connects once, so give the server a head start; the client
 # takes longer to reach its title screen anyway.
 until grep -q 'Done (' "$OUT/server.log" 2>/dev/null || [ $SECONDS -ge $((END - LIMIT / 2)) ]; do sleep 1; done
+if [ "$SERVER_ONLY" = 1 ]; then
+  RESULT="FAIL: the server did not start"
+  until grep -q 'Done (' "$OUT/server.log" 2>/dev/null || ! kill -0 $SPID 2>/dev/null || [ $SECONDS -ge $END ]; do sleep 1; done
+  if grep -q 'Done (' "$OUT/server.log" && kill -0 $SPID 2>/dev/null; then
+    sleep 5
+    if ! kill -0 $SPID 2>/dev/null; then RESULT="FAIL: server exited"
+    elif grep -q "\[Mycel/$MOD_ID\] Registered" "$OUT/server.log"; then RESULT="PASS (server only)"
+    else RESULT="FAIL: the server never registered $MOD_ID"; fi
+  fi
+  kill_tree $SPID
+  echo "$LOADER: $RESULT"
+  [ "$RESULT" = "PASS (server only)" ] && exit 0
+  echo "--- last server lines"; tail -25 "$OUT/server.log"
+  exit 1
+fi
 ./gradlew ":$LOADER:runClient" --no-daemon $GRADLE_ARGS -PquickPlay=localhost:25565 > "$OUT/client.log" 2>&1 &
 CPID=$!
 

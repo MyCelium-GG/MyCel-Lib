@@ -1,8 +1,12 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T20:00:00Z",
+  "heartbeat": "2026-12-09T20:00:08Z",
   "line": "26.4",
   "loaders": {
+    "forge": {
+      "message": "no Forge for 26.4 yet",
+      "phase": "waiting"
+    },
     "neoforge": {
       "announced": true,
       "finished": "2026-12-09T20:00:00Z",

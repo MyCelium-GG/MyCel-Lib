@@ -1,0 +1,12 @@
+{
+  "crashes": 0,
+  "heartbeat": "2026-12-09T05:29:27Z",
+  "line": "26.4",
+  "loaders": {
+    "neoforge": {
+      "message": "NeoForge for 26.4 is still in beta (26.4.0.0-beta)",
+      "phase": "waiting"
+    }
+  },
+  "token_expires": "2026-12-29 11:21:21 UTC"
+}

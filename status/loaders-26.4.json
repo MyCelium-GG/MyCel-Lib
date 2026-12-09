@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T19:38:36Z",
+  "heartbeat": "2026-12-09T19:40:43Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
       "loader_version": "26.4.0.0-beta",
-      "message": "release runs going: 10",
+      "message": "release runs going: 8",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -16,7 +16,7 @@
           "version": "1.4.1"
         },
         "Auto-Block-Filler": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.5.1"
         },
         "Bedrock-Placing": {
@@ -76,7 +76,7 @@
           "version": "1.1.1"
         },
         "Instant-XP": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.5.1"
         },
         "Item-Highlighter": {

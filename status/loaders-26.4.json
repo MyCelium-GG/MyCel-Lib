@@ -1,11 +1,17 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T17:01:52Z",
+  "heartbeat": "2026-12-09T17:08:48Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
       "loader_version": "26.4.0.0-beta",
       "message": "Mycel 1.8.1 is out: building the mods with NeoForge",
+      "mods": {
+        "Advancements": {
+          "state": "tagged",
+          "version": "1.2.1"
+        }
+      },
       "mycel": "1.8.1",
       "phase": "mods",
       "started": "2026-12-09T13:12:39Z"

@@ -1,14 +1,14 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T17:35:34Z",
+  "heartbeat": "2026-12-09T17:57:12Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
       "loader_version": "26.4.0.0-beta",
-      "message": "release runs going: 21",
+      "message": "release runs going: 20",
       "mods": {
         "Advancements": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.2.1"
         },
         "Anvil-Cost-Calculator": {

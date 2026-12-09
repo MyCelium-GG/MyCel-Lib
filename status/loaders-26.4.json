@@ -1,11 +1,13 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T13:03:21Z",
+  "heartbeat": "2026-12-09T13:12:39Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
-      "message": "NeoForge for 26.4 is still in beta (26.4.0.0-beta)",
-      "phase": "waiting"
+      "loader_version": "26.4.0.0-beta",
+      "message": "NeoForge 26.4.0.0-beta is out: building Mycel with it",
+      "phase": "mycel",
+      "started": "2026-12-09T13:12:39Z"
     }
   },
   "token_expires": "2026-12-29 11:21:21 UTC"

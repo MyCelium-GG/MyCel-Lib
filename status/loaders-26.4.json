@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T17:11:34Z",
+  "heartbeat": "2026-12-09T17:12:49Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
@@ -18,6 +18,10 @@
         "Auto-Block-Filler": {
           "state": "tagged",
           "version": "1.5.1"
+        },
+        "Bedrock-Placing": {
+          "state": "tagged",
+          "version": "1.3.1"
         }
       },
       "mycel": "1.8.1",

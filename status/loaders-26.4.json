@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T17:15:34Z",
+  "heartbeat": "2026-12-09T17:17:01Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
@@ -30,6 +30,10 @@
         "Better-Librarians": {
           "state": "tagged",
           "version": "1.5.1"
+        },
+        "Better-Pets": {
+          "state": "tagged",
+          "version": "1.7.1"
         }
       },
       "mycel": "1.8.1",

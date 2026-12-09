@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T17:30:07Z",
+  "heartbeat": "2026-12-09T17:31:21Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
@@ -74,6 +74,10 @@
         "Improved-Furnaces": {
           "state": "tagged",
           "version": "1.1.1"
+        },
+        "Instant-XP": {
+          "state": "tagged",
+          "version": "1.5.1"
         }
       },
       "mycel": "1.8.1",

@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T19:36:26Z",
+  "heartbeat": "2026-12-09T19:38:36Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
       "loader_version": "26.4.0.0-beta",
-      "message": "release runs going: 13",
+      "message": "release runs going: 10",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -24,7 +24,7 @@
           "version": "1.3.1"
         },
         "Better-Armorstands": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.2.1"
         },
         "Better-Librarians": {
@@ -40,11 +40,11 @@
           "version": "1.3.1"
         },
         "Bread": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.3.1"
         },
         "Brewing-Plus": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.5.1"
         },
         "Christmas-Presents": {
@@ -80,7 +80,7 @@
           "version": "1.5.1"
         },
         "Item-Highlighter": {
-          "state": "tagged",
+          "state": "re-running",
           "version": "1.5.1"
         },
         "More-Beacon-Colors": {

@@ -1,11 +1,12 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T15:09:30Z",
+  "heartbeat": "2026-12-09T15:15:34Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
+      "halted": "Mycel 1.8.1's release failed 10 times: https://github.com/MyCelium-GG/MyCel-Lib/actions/runs/48312276946",
       "loader_version": "26.4.0.0-beta",
-      "message": "Mycel 1.8.1: release running",
+      "message": "halted: Mycel 1.8.1's release failed 10 times: https://github.com/MyCelium-GG/MyCel-Lib/actions/runs/48312276946",
       "mycel": "1.8.1",
       "phase": "mycel-release",
       "started": "2026-12-09T13:12:39Z"

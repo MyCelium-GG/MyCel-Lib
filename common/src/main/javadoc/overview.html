@@ -7,17 +7,21 @@ scheduling, networking, registration, data files and chat helpers that work the
 same on Fabric, Forge and NeoForge.</p>
 
 <h1>Getting started</h1>
-<p>Add JitPack and the library (use a release tag):</p>
+<p>Add JitPack and the library. Use a release tag, for example <code>1.8.0</code>;
+every Minecraft line has its own tag:</p>
 <pre>
 repositories {
     maven { url 'https://jitpack.io' }
 }
 dependencies {
     implementation 'com.github.MyCelium-GG:MyCel-Lib:VERSION'         // Minecraft 26.3
+    // implementation 'com.github.MyCelium-GG:MyCel-Lib:VERSION-26.4' // Minecraft 26.4
     // implementation 'com.github.MyCelium-GG:MyCel-Lib:VERSION-26.2' // Minecraft 26.2
     // implementation 'com.github.MyCelium-GG:MyCel-Lib:VERSION-26.1' // Minecraft 26.1
 }
 </pre>
+<p>The API is the same on every line. On 26.4, Mycel runs on Fabric first;
+NeoForge and Forge follow as they support 26.4.</p>
 <p>Then, from each loader entrypoint:</p>
 <pre>{@code
 public static final ModMetadata META = ModMetadata.builder("mymod", "My Mod", "1.0.0").build();
@@ -30,6 +34,24 @@ public static void init() {
     CONFIG = builder.build();
 }
 }</pre>
+<h1>Commands on every line</h1>
+<p>From Minecraft 26.4 on, the server only accepts Minecraft's own argument
+types and permission checks in the command tree. Build commands with
+{@link my.celium.org.command.Arguments} and
+{@link my.celium.org.command.CommandHelper#requires(int)} and they work on
+26.1 to 26.4 alike:</p>
+<pre>{@code
+dispatcher.register(Commands.literal("home")
+        .requires(CommandHelper.requires(0))
+        .then(Commands.argument("name", Arguments.word())
+                .suggests(Arguments.suggest((asker, context, builder) -> {
+                    for (String home : homesOf(asker.player())) builder.suggest(home);
+                    return builder.buildFuture();
+                }))
+                .executes(context -> teleport(context.getSource(),
+                        StringArgumentType.getString(context, "name")))));
+}</pre>
+
 <p>Start at {@link my.celium.org.Mycel}. Guides, examples and the player
 documentation live on the <a href="https://wiki.mycelium-gg.org/developing">MyCelium wiki</a>.</p>
 

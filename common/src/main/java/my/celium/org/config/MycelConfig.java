@@ -22,8 +22,28 @@ import my.celium.org.metadata.ModMetadata;
  *
  * <p>Obtained once via {@link ConfigBuilder#build()}. Values are read through
  * the {@link ConfigValue} instances returned by the builder; this handle adds
- * lifecycle operations: {@link #save()}, {@link #reload()}, {@link #resetAll()}
- * and category introspection for the config screen.
+ * lifecycle operations: {@link #save()}, {@link #reload()} / {@link #tryReload()},
+ * {@link #edit(Runnable)}, {@link #resetAll()} and category introspection for
+ * the config screen.
+ *
+ * <pre>{@code
+ * // Several changes, one save:
+ * CONFIG.edit(() -> {
+ *     RANGE.set(16);
+ *     ENABLED.set(true);
+ * });
+ *
+ * // Re-read the file and say why when it cannot be used:
+ * String problem = CONFIG.tryReload();
+ * if (problem != null) {
+ *     CommandHelper.failure(source, Component.literal("Could not read the config: " + problem));
+ * }
+ * }</pre>
+ *
+ * <p>The file is only rewritten when something changed, and entries in it that
+ * this config does not know are kept. A broken file is never silently replaced:
+ * at startup it is moved to {@code .bak} and the defaults apply; on
+ * {@link #reload()} a copy is kept as {@code .bak} and the current values stay.
  */
 public final class MycelConfig {
     private final ModMetadata metadata;

@@ -1,11 +1,13 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T19:57:19Z",
+  "heartbeat": "2026-12-09T20:00:00Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
+      "announced": true,
+      "finished": "2026-12-09T20:00:00Z",
       "loader_version": "26.4.0.0-beta",
-      "message": "release runs going: 2",
+      "message": "done: 21 mods released on NeoForge",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -56,7 +58,7 @@
           "version": "1.2.1"
         },
         "Dark-Mode": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.4.1"
         },
         "Essentials-GG": {
@@ -68,7 +70,7 @@
           "version": "1.1.1"
         },
         "Guaranteed-End-Ships": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.2.1"
         },
         "Improved-Furnaces": {
@@ -93,8 +95,9 @@
         }
       },
       "mycel": "1.8.1",
-      "phase": "releasing",
-      "started": "2026-12-09T13:12:39Z"
+      "phase": "done",
+      "started": "2026-12-09T13:12:39Z",
+      "wiki": true
     }
   },
   "token_expires": "2026-12-29 11:21:21 UTC"

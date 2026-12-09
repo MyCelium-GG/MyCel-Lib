@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T19:27:49Z",
+  "heartbeat": "2026-12-09T19:29:58Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
       "loader_version": "26.4.0.0-beta",
-      "message": "release runs going: 16",
+      "message": "release runs going: 15",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -52,7 +52,7 @@
           "version": "1.3.1"
         },
         "Colored-Nether-Portals": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.2.1"
         },
         "Dark-Mode": {

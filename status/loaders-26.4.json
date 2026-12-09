@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T17:28:52Z",
+  "heartbeat": "2026-12-09T17:30:07Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
@@ -70,6 +70,10 @@
         "Guaranteed-End-Ships": {
           "state": "tagged",
           "version": "1.2.1"
+        },
+        "Improved-Furnaces": {
+          "state": "tagged",
+          "version": "1.1.1"
         }
       },
       "mycel": "1.8.1",

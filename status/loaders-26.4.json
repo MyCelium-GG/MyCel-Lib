@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T17:32:40Z",
+  "heartbeat": "2026-12-09T17:33:59Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
@@ -82,6 +82,10 @@
         "Item-Highlighter": {
           "state": "tagged",
           "version": "1.5.1"
+        },
+        "More-Beacon-Colors": {
+          "state": "tagged",
+          "version": "1.4.1"
         }
       },
       "mycel": "1.8.1",

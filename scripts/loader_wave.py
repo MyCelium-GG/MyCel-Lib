@@ -6,7 +6,8 @@
 does what is due, writes the state back and starts the next run. One loader at a time, NeoForge
 first; per loader:
 
-  1. wait     NeoForge: the first build for the line that is not a beta.
+  1. wait     NeoForge: the first build for the line that is not a beta (or the newest beta while
+              the repository variable LOADER_ACCEPT_BETA is true).
               Forge: the newest build, once the first one for the line is a day old.
   2. mycel    Mycel's main gets the loader on the line, the next patch version (1.8.0 -> 1.8.1),
               is built on every line, pushed and tagged; then its release run, the per-line tags
@@ -195,6 +196,8 @@ class LoaderWave:
             if stable:
                 return stable[-1], None
             betas = [v for v in versions if v.startswith(self.line + ".")]
+            if betas and os.environ.get("ACCEPT_BETA", "").lower() == "true":
+                return betas[-1], None  # the user chose to release on the beta (repo variable LOADER_ACCEPT_BETA)
             return None, (f"NeoForge for {self.line} is still in beta ({betas[-1]})" if betas
                           else f"no NeoForge for {self.line} yet")
         status, text, _ = http("https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml")

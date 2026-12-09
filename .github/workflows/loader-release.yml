@@ -46,6 +46,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           ACTIONS_TOKEN: ${{ github.token }}
           REHEARSE: ${{ inputs.rehearse }}
+          ACCEPT_BETA: ${{ vars.LOADER_ACCEPT_BETA }}
         run: |
           if [ -n "$REHEARSE" ]; then
             python3 scripts/loader_wave.py --line "${{ vars.LOADER_LINE }}" --rehearse "$REHEARSE"

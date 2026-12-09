@@ -15,9 +15,9 @@ independent, original implementation: no Collective code, names, or assets are u
 | | |
 |---|---|
 | Package | `my.celium.org` |
-| Maven | `com.github.MyCelium-GG:MyCel-Lib:1.5.2` (universal, via JitPack; `1.5.2-26.2` / `1.5.2-26.1` for older Minecraft) |
+| Maven | `com.github.MyCelium-GG:MyCel-Lib:1.8.0` (universal, via JitPack; `1.8.0-26.4` for Minecraft 26.4, `1.8.0-26.2` / `1.8.0-26.1` for older Minecraft) |
 | API docs | [api.mycelium-gg.org](https://api.mycelium-gg.org) (Javadoc; `./gradlew :common:javadoc` builds them locally) |
-| Minecraft | **26.3**, **26.2** and **26.1** (26.1, 26.1.1, 26.1.2) |
+| Minecraft | **26.4**, **26.3**, **26.2** and **26.1** (26.1, 26.1.1, 26.1.2); 26.4 on Fabric and NeoForge, Forge follows once it supports 26.4 |
 | Java | **25** (Gradle daemon and compiler toolchain) |
 | Loaders | Fabric, Forge, NeoForge (all first-class, one unified `./gradlew build`) |
 | Toolchains | Fabric Loom 1.18 · ForgeGradle 7 · NeoForge ModDev 2.0 |
@@ -56,7 +56,7 @@ Mycel ships as **one universal jar** that loads on Fabric, Forge and
 NeoForge alike (like Collective's `fabric+forge+neo` bundle): one download
 per Minecraft version, no per-loader artifacts to choose between. It is
 distributed through [JitPack](https://jitpack.io/#MyCelium-GG/MyCel-Lib).
-Use a release tag (e.g. `1.5.2`), a commit hash, or `main-SNAPSHOT` for bleeding edge:
+Use a release tag (e.g. `1.8.0`), a commit hash, or `main-SNAPSHOT` for bleeding edge:
 
 ```groovy
 repositories {
@@ -67,19 +67,19 @@ repositories {
 dependencies {
     // Same line on Fabric, Forge and NeoForge. Minecraft 26.x is not
     // obfuscated, so Loom has no modImplementation.
-    implementation 'com.github.MyCelium-GG:MyCel-Lib:1.5.2'
-    // Minecraft 26.2 or 26.1: use 1.5.2-26.2 or 1.5.2-26.1
+    implementation 'com.github.MyCelium-GG:MyCel-Lib:1.8.0'
+    // Minecraft 26.4: 1.8.0-26.4; 26.2 or 26.1: 1.8.0-26.2 or 1.8.0-26.1
 }
 ```
 
-Each release is also built for older Minecraft lines: append the line to the
-tag (`com.github.MyCelium-GG:MyCel-Lib:1.5.2-26.2`, `...:1.5.2-26.1`). The
+Each release is also built for the other Minecraft lines: append the line to the
+tag (`com.github.MyCelium-GG:MyCel-Lib:1.8.0-26.4`, `...:1.8.0-26.2`, `...:1.8.0-26.1`). The
 release workflow pushes those tags; JitPack builds them with `-Pmc=<line>`.
 The 26.1 jar is built against 26.1.2 and loads on 26.1, 26.1.1 and 26.1.2.
 
 For local development, `./gradlew :universal:publishToMavenLocal` installs
-`my.celium.org:mycel-26.3:1.5.2` into `~/.m2` (add `-Pmc=26.2` or `-Pmc=26.1`
-for `mycel-26.2` / `mycel-26.1`).
+`my.celium.org:mycel-26.3:1.8.0` into `~/.m2` (add `-Pmc=26.4`, `-Pmc=26.2` or
+`-Pmc=26.1` for `mycel-26.4` / `mycel-26.2` / `mycel-26.1`).
 
 ## Minimal integration
 
@@ -195,12 +195,12 @@ run on it):
 ```sh
 ./gradlew build            # all loaders + example + tests (single invocation)
 ./gradlew :common:test     # unit tests only
-./gradlew build -Pmc=26.2  # the same for Minecraft 26.2 (or -Pmc=26.1)
+./gradlew build -Pmc=26.4  # the same for Minecraft 26.4 (or -Pmc=26.2, -Pmc=26.1)
 ```
 
 ### Other Minecraft versions
 
-`gradle.properties` targets the newest Minecraft (26.3). `-Pmc=<line>`
+`gradle.properties` targets Minecraft 26.3; 26.4, 26.2 and 26.1 come from `mc/`. `-Pmc=<line>`
 loads `mc/<line>.properties` over it (Minecraft, NeoForm, Fabric API,
 Forge and NeoForge versions), and `common` compiles
 `common/src/mc/<line>/java` next to its own sources. `minecraft_line` names
@@ -223,8 +223,8 @@ several minutes) and peak around 6-8GB RAM; later builds are incremental.
 ## Releasing
 
 Push a version tag (`git tag 1.3.2 && git push origin 1.3.2`). The `release`
-workflow builds the universal jar for every line (26.3, 26.2, 26.1), creates
-the GitHub Release with all of them, pushes a `<tag>-<line>` tag per older
+workflow builds the universal jar for every line (26.4, 26.3, 26.2, 26.1), creates
+the GitHub Release with all of them, pushes a `<tag>-<line>` tag per other
 line for JitPack and uploads each
 jar to CurseForge for its Minecraft version, with the matching
 `CHANGELOG.md` section as its changelog.
@@ -253,5 +253,5 @@ in `gradle.properties`).
 ## Versioning
 
 Semantic (`MAJOR.MINOR.PATCH`); breaking API changes bump major. The universal
-artifact carries the Minecraft version (`mycel-26.3`, `mycel-26.2`, `mycel-26.1`). `Built-On-Minecraft`
+artifact carries the Minecraft version (`mycel-26.4`, `mycel-26.3`, `mycel-26.2`, `mycel-26.1`). `Built-On-Minecraft`
 is in every manifest.

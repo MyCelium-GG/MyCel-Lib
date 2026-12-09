@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T18:27:30Z",
+  "heartbeat": "2026-12-09T18:44:45Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
@@ -24,7 +24,7 @@
           "version": "1.3.1"
         },
         "Better-Armorstands": {
-          "state": "tagged",
+          "state": "re-running",
           "version": "1.2.1"
         },
         "Better-Librarians": {

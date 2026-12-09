@@ -3,9 +3,14 @@
 All notable changes to Mycel are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Mycel is versioned semantically (`MAJOR.MINOR.PATCH`); breaking API changes
-bump major. It ships as one universal jar per Minecraft version (26.4 on Fabric for now;
+bump major. It ships as one universal jar per Minecraft version (26.4 on Fabric and NeoForge for now;
 26.3, 26.2, 26.1 on Fabric + Forge + NeoForge) through JitPack as
 `com.github.MyCelium-GG:MyCel-Lib`.
+
+## [1.8.1] - 2026-12-09
+
+### Added
+- NeoForge support on Minecraft 26.4 (NeoForge 26.4.0.0-beta).
 
 ## [1.8.0] - 2026-12-08
 

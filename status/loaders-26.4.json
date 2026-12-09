@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-09T19:51:09Z",
+  "heartbeat": "2026-12-09T19:53:13Z",
   "line": "26.4",
   "loaders": {
     "neoforge": {
       "loader_version": "26.4.0.0-beta",
-      "message": "release runs going: 4",
+      "message": "release runs going: 3",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -84,7 +84,7 @@
           "version": "1.5.1"
         },
         "More-Beacon-Colors": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.4.1"
         },
         "Snowman": {

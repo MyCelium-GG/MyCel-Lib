@@ -128,6 +128,14 @@ class Status:
             payload["sha"] = self.sha
         status, answer = api(f"/repos/{OWNER}/{MYCEL_REPO}/contents/{self.path}", payload, "PUT",
                              token=ACTIONS_TOKEN or None)
+        if status in (409, 422) or status >= 500 or status == 0:
+            # GitHub sometimes answers 500 yet stores the file; the old sha then fails every later
+            # write with 409. Read the current sha and write once more.
+            got, current = api(f"/repos/{OWNER}/{MYCEL_REPO}/contents/{self.path}?ref={STATUS_BRANCH}")
+            if got == 200:
+                payload["sha"] = current["sha"]
+                status, answer = api(f"/repos/{OWNER}/{MYCEL_REPO}/contents/{self.path}", payload, "PUT",
+                                     token=ACTIONS_TOKEN or None)
         if status in (200, 201):
             self.sha = answer["content"]["sha"]
             self.saved = json.dumps(self.data, sort_keys=True)

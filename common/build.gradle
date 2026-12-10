@@ -76,12 +76,19 @@ sourceSets.configureEach {
 
 // API docs, published at https://api.mycelium-gg.org (see firebase.json).
 // Internal packages are left out; loader-only members carry @hidden.
+def overviewFile = layout.buildDirectory.file('javadoc-overview/overview.html').get().asFile
 tasks.named('javadoc', Javadoc) {
+    inputs.file('src/main/javadoc/overview.html')
+    doFirst {
+        overviewFile.parentFile.mkdirs()
+        overviewFile.text = file('src/main/javadoc/overview.html').getText('UTF-8').replace('VERSION', project.version.toString())
+    }
     exclude 'my/celium/org/internal/**'
     title = "Mycel ${project.version} API"
     options {
         windowTitle = "Mycel ${project.version} API"
-        overview = file('src/main/javadoc/overview.html').absolutePath
+        // The overview's dependency snippet names the real version: VERSION is filled in here.
+        overview = overviewFile.absolutePath
         encoding = 'UTF-8'
         // Every public member is documented, parameters and return values
         // included; a gap or a broken tag fails the build.

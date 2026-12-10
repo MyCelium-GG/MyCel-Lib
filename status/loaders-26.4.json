@@ -1,10 +1,10 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-10T01:33:43Z",
+  "heartbeat": "2026-12-10T02:03:55Z",
   "line": "26.4",
   "loaders": {
     "forge": {
-      "message": "no Forge for 26.4 yet",
+      "message": "Forge 26.4-67.0.0 is out; waiting until 2026-12-11 02:03 UTC for fixes to land",
       "phase": "waiting"
     },
     "neoforge": {

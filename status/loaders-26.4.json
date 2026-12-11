@@ -1,13 +1,13 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:37:28Z",
+  "heartbeat": "2026-12-11T13:37:41Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
-      "message": "Mycel 1.8.2 is on JitPack (the error was momentary); continuing",
+      "message": "Mycel 1.8.2 is out: building the mods with Forge",
       "mycel": "1.8.2",
-      "phase": "mycel-release",
+      "phase": "mods",
       "started": "2026-12-11T02:04:18Z"
     },
     "neoforge": {

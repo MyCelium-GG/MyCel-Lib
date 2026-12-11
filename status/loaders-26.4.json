@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:14:08Z",
+  "heartbeat": "2026-12-11T13:29:48Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
-      "message": "Mycel 1.8.2: release running",
+      "message": "JitPack building Mycel 1.8.2-26.1, 1.8.2-26.2, 1.8.2-26.4",
       "mycel": "1.8.2",
       "phase": "mycel-release",
       "started": "2026-12-11T02:04:18Z"

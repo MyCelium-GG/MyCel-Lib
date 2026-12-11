@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T14:01:40Z",
+  "heartbeat": "2026-12-11T14:02:42Z",
   "line": "26.4",
   "loaders": {
     "forge": {
@@ -76,6 +76,10 @@
           "version": "1.1.2"
         },
         "Instant-XP": {
+          "state": "tagged",
+          "version": "1.5.2"
+        },
+        "Item-Highlighter": {
           "state": "tagged",
           "version": "1.5.2"
         }

@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T16:09:37Z",
+  "heartbeat": "2026-12-11T16:11:46Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
-      "message": "release runs going: 14",
+      "message": "release runs going: 13",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -52,7 +52,7 @@
           "why": "does not build: 26.4:     symbol:   variable RegisterRenderers\n    location: interface EntityRenderersEvent\n  Note: Some input files use or override a deprecated API.\n  Note: Recompile with -Xlint:deprecation for details.\n  1 error\n  1 warning\n\n* Try:\n> Check your code and dependencies to fix the compilation error(s)\n> Run with --scan to get full insights from a Build Scan (powered by Develocity).\n\nBUILD FAILED in 8s"
         },
         "Colored-Nether-Portals": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.2.2"
         },
         "Dark-Mode": {

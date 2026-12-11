@@ -47,7 +47,7 @@ done
 SERVER_ONLY="${SMOKE_SERVER_ONLY:-}"
 if [ -z "$SERVER_ONLY" ]; then
   SERVER_ONLY=0
-  [ "$LOADER" = neoforge ] && [ "${SMOKE_MC:-}" = 26.4 ] && SERVER_ONLY=1
+  [ "$LOADER" != fabric ] && [ "${SMOKE_MC:-}" = 26.4 ] && SERVER_ONLY=1
 fi
 
 kill_tree() { local c; for c in $(pgrep -P "$1"); do kill_tree "$c"; done; kill -9 "$1" 2>/dev/null; }

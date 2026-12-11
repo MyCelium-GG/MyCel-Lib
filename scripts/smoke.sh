@@ -37,12 +37,12 @@ for kv in onboardAccessibility:false skipMultiplayerWarning:true; do
   grep -q "^$key:" "$opts" && sed -i "s/^$key:.*/$kv/" "$opts" || echo "$kv" >> "$opts"
 done
 
-# NeoForge 26.4 (beta) cannot open its game window under Xvfb: its SDL build finds no matching GLX
-# visual. There the test checks the server only: it must start fully with Mycel loaded.
+# Minecraft 26.4 on NeoForge and Forge cannot open its game window under Xvfb (renderpearl finds
+# no Vulkan device and no matching GLX visual). There the test checks the server only: it must start fully with Mycel loaded.
 SERVER_ONLY="${SMOKE_SERVER_ONLY:-}"
 if [ -z "$SERVER_ONLY" ]; then
   SERVER_ONLY=0
-  [ "$LOADER" = neoforge ] && [ "${SMOKE_MC:-}" = 26.4 ] && SERVER_ONLY=1
+  [ "$LOADER" != fabric ] && [ "${SMOKE_MC:-}" = 26.4 ] && SERVER_ONLY=1
 fi
 
 kill_tree() { local c; for c in $(pgrep -P "$1"); do kill_tree "$c"; done; kill -9 "$1" 2>/dev/null; }

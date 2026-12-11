@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T16:32:56Z",
+  "heartbeat": "2026-12-11T16:34:59Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
-      "message": "release runs going: 2",
+      "message": "release runs going: 1",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -84,7 +84,7 @@
           "version": "1.5.2"
         },
         "More-Beacon-Colors": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.4.2"
         },
         "Snowman": {

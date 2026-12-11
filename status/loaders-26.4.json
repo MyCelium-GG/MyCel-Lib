@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:48:44Z",
+  "heartbeat": "2026-12-11T13:49:50Z",
   "line": "26.4",
   "loaders": {
     "forge": {
@@ -26,6 +26,10 @@
         "Better-Armorstands": {
           "state": "tagged",
           "version": "1.2.2"
+        },
+        "Better-Librarians": {
+          "state": "tagged",
+          "version": "1.5.2"
         }
       },
       "mycel": "1.8.2",

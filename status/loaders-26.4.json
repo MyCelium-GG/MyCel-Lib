@@ -1,11 +1,17 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:37:41Z",
+  "heartbeat": "2026-12-11T13:44:38Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
       "message": "Mycel 1.8.2 is out: building the mods with Forge",
+      "mods": {
+        "Advancements": {
+          "state": "tagged",
+          "version": "1.2.2"
+        }
+      },
       "mycel": "1.8.2",
       "phase": "mods",
       "started": "2026-12-11T02:04:18Z"

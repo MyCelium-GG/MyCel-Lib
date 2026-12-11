@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T02:25:51Z",
+  "heartbeat": "2026-12-11T02:25:59Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
-      "message": "Mycel 1.8.2 with Forge is tagged; its release is running",
+      "message": "Mycel 1.8.2: release running",
       "mycel": "1.8.2",
       "phase": "mycel-release",
       "started": "2026-12-11T02:04:18Z"

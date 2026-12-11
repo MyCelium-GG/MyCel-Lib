@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:44:38Z",
+  "heartbeat": "2026-12-11T13:45:37Z",
   "line": "26.4",
   "loaders": {
     "forge": {
@@ -10,6 +10,10 @@
         "Advancements": {
           "state": "tagged",
           "version": "1.2.2"
+        },
+        "Anvil-Cost-Calculator": {
+          "state": "tagged",
+          "version": "1.4.2"
         }
       },
       "mycel": "1.8.2",

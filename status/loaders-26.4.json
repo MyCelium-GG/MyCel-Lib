@@ -1,11 +1,12 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:29:48Z",
+  "heartbeat": "2026-12-11T13:33:03Z",
   "line": "26.4",
   "loaders": {
     "forge": {
+      "halted": "JitPack could not build Mycel 1.8.2-26.4: https://jitpack.io/com/github/MyCelium-GG/MyCel-Lib/1.8.2-26.4/build.log",
       "loader_version": "26.4-67.0.2",
-      "message": "JitPack building Mycel 1.8.2-26.1, 1.8.2-26.2, 1.8.2-26.4",
+      "message": "halted: JitPack could not build Mycel 1.8.2-26.4: https://jitpack.io/com/github/MyCelium-GG/MyCel-Lib/1.8.2-26.4/build.log",
       "mycel": "1.8.2",
       "phase": "mycel-release",
       "started": "2026-12-11T02:04:18Z"

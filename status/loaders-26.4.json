@@ -1,11 +1,13 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T16:34:59Z",
+  "heartbeat": "2026-12-11T16:45:45Z",
   "line": "26.4",
   "loaders": {
     "forge": {
+      "announced": true,
+      "finished": "2026-12-11T16:45:45Z",
       "loader_version": "26.4-67.0.2",
-      "message": "release runs going: 1",
+      "message": "done: 20 mods released on Forge; need a look: Christmas-Presents",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -72,7 +74,7 @@
           "version": "1.2.2"
         },
         "Improved-Furnaces": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.1.2"
         },
         "Instant-XP": {
@@ -93,8 +95,9 @@
         }
       },
       "mycel": "1.8.2",
-      "phase": "releasing",
-      "started": "2026-12-11T02:04:18Z"
+      "phase": "done",
+      "started": "2026-12-11T02:04:18Z",
+      "wiki": true
     },
     "neoforge": {
       "announced": true,

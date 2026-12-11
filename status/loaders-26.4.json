@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T16:03:08Z",
+  "heartbeat": "2026-12-11T16:05:18Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
-      "message": "release runs going: 15",
+      "message": "release runs going: 14",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -24,7 +24,7 @@
           "version": "1.3.2"
         },
         "Better-Armorstands": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.2.2"
         },
         "Better-Librarians": {

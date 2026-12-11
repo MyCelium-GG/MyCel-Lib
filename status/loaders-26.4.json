@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T14:04:46Z",
+  "heartbeat": "2026-12-11T14:04:48Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
-      "message": "Mycel 1.8.2 is out: building the mods with Forge",
+      "message": "20 mods tagged with Forge; held back: Christmas-Presents",
       "mods": {
         "Advancements": {
           "state": "tagged",
@@ -93,7 +93,7 @@
         }
       },
       "mycel": "1.8.2",
-      "phase": "mods",
+      "phase": "releasing",
       "started": "2026-12-11T02:04:18Z"
     },
     "neoforge": {

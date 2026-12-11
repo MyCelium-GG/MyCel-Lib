@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T16:28:49Z",
+  "heartbeat": "2026-12-11T16:32:56Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
-      "message": "release runs going: 4",
+      "message": "release runs going: 2",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -56,7 +56,7 @@
           "version": "1.2.2"
         },
         "Dark-Mode": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.4.2"
         },
         "Essentials-GG": {
@@ -64,7 +64,7 @@
           "version": "1.3.2"
         },
         "F3-Keybinds": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.1.2"
         },
         "Guaranteed-End-Ships": {

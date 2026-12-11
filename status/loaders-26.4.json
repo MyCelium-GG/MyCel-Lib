@@ -4,9 +4,8 @@
   "line": "26.4",
   "loaders": {
     "forge": {
-      "halted": "Mycel 1.8.2's release failed 10 times: https://github.com/MyCelium-GG/MyCel-Lib/actions/runs/48698057889",
       "loader_version": "26.4-67.0.2",
-      "message": "halted: Mycel 1.8.2's release failed 10 times: https://github.com/MyCelium-GG/MyCel-Lib/actions/runs/48698057889",
+      "message": "Mycel 1.8.2 release re-run after the Forge 26.4 smoke fix (server-only test)",
       "mycel": "1.8.2",
       "phase": "mycel-release",
       "started": "2026-12-11T02:04:18Z"

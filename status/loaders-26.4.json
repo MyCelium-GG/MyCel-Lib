@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:55:42Z",
+  "heartbeat": "2026-12-11T13:56:53Z",
   "line": "26.4",
   "loaders": {
     "forge": {
@@ -54,6 +54,10 @@
         "Colored-Nether-Portals": {
           "state": "tagged",
           "version": "1.2.2"
+        },
+        "Dark-Mode": {
+          "state": "tagged",
+          "version": "1.4.2"
         }
       },
       "mycel": "1.8.2",

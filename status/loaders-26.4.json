@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:49:50Z",
+  "heartbeat": "2026-12-11T13:50:59Z",
   "line": "26.4",
   "loaders": {
     "forge": {
@@ -30,6 +30,10 @@
         "Better-Librarians": {
           "state": "tagged",
           "version": "1.5.2"
+        },
+        "Better-Pets": {
+          "state": "tagged",
+          "version": "1.7.2"
         }
       },
       "mycel": "1.8.2",

@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:57:57Z",
+  "heartbeat": "2026-12-11T13:58:47Z",
   "line": "26.4",
   "loaders": {
     "forge": {
@@ -62,6 +62,10 @@
         "Essentials-GG": {
           "state": "tagged",
           "version": "1.3.2"
+        },
+        "F3-Keybinds": {
+          "state": "tagged",
+          "version": "1.1.2"
         }
       },
       "mycel": "1.8.2",

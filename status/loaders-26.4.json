@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T13:54:41Z",
+  "heartbeat": "2026-12-11T13:55:42Z",
   "line": "26.4",
   "loaders": {
     "forge": {
@@ -50,6 +50,10 @@
         "Christmas-Presents": {
           "state": "held",
           "why": "does not build: 26.4:     symbol:   variable RegisterRenderers\n    location: interface EntityRenderersEvent\n  Note: Some input files use or override a deprecated API.\n  Note: Recompile with -Xlint:deprecation for details.\n  1 error\n  1 warning\n\n* Try:\n> Check your code and dependencies to fix the compilation error(s)\n> Run with --scan to get full insights from a Build Scan (powered by Develocity).\n\nBUILD FAILED in 8s"
+        },
+        "Colored-Nether-Portals": {
+          "state": "tagged",
+          "version": "1.2.2"
         }
       },
       "mycel": "1.8.2",

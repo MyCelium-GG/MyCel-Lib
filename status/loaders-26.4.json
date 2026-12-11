@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T16:13:56Z",
+  "heartbeat": "2026-12-11T16:20:21Z",
   "line": "26.4",
   "loaders": {
     "forge": {
@@ -64,7 +64,7 @@
           "version": "1.3.2"
         },
         "F3-Keybinds": {
-          "state": "tagged",
+          "state": "re-running",
           "version": "1.1.2"
         },
         "Guaranteed-End-Ships": {
@@ -84,7 +84,7 @@
           "version": "1.5.2"
         },
         "More-Beacon-Colors": {
-          "state": "tagged",
+          "state": "re-running",
           "version": "1.4.2"
         },
         "Snowman": {

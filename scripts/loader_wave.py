@@ -416,8 +416,15 @@ class LoaderWave:
             if state == "ok":
                 continue
             if state == "error":
-                raise Halt(f"JitPack could not build Mycel {tag}: "
-                           f"https://jitpack.io/com/github/{OWNER}/{MYCEL_REPO}/{tag}/build.log")
+                # JitPack reports "error" for a moment and then builds fine on its own (1.8.2-26.4 on
+                # 2026-12-11: error at 13:33, ok at 13:36). Halt only when it stays an error.
+                first = entry.setdefault("jitpack_errors", {}).setdefault(tag, stamp())
+                age = now() - datetime.datetime.fromisoformat(first.replace("Z", "+00:00"))
+                if age > datetime.timedelta(minutes=30):
+                    raise Halt(f"JitPack could not build Mycel {tag} for 30 minutes: "
+                               f"https://jitpack.io/com/github/{OWNER}/{MYCEL_REPO}/{tag}/build.log")
+            else:
+                entry.get("jitpack_errors", {}).pop(tag, None)
             http(f"https://jitpack.io/com/github/{OWNER}/{MYCEL_REPO}/{tag}/{MYCEL_REPO}-{tag}.pom", timeout=20)
             waiting.append(tag)
         if waiting:

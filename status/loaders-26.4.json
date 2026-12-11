@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-11T16:26:43Z",
+  "heartbeat": "2026-12-11T16:28:49Z",
   "line": "26.4",
   "loaders": {
     "forge": {
       "loader_version": "26.4-67.0.2",
-      "message": "release runs going: 5",
+      "message": "release runs going: 4",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -72,7 +72,7 @@
           "version": "1.2.2"
         },
         "Improved-Furnaces": {
-          "state": "tagged",
+          "state": "re-running",
           "version": "1.1.2"
         },
         "Instant-XP": {
@@ -88,7 +88,7 @@
           "version": "1.4.2"
         },
         "Snowman": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.3.2"
         }
       },

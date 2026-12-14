@@ -17,7 +17,7 @@ independent, original implementation: no Collective code, names, or assets are u
 | Package | `my.celium.org` |
 | Maven | `com.github.MyCelium-GG:MyCel-Lib:1.9.0` (universal, via JitPack; `1.9.0-26.4` for Minecraft 26.4, `1.9.0-26.2` / `1.9.0-26.1` for older Minecraft) |
 | API docs | [api.mycelium-gg.org](https://api.mycelium-gg.org) (Javadoc; `./gradlew :common:javadoc` builds them locally) |
-| Minecraft | **26.4**, **26.3**, **26.2** and **26.1** (26.1, 26.1.1, 26.1.2); 26.4 on Fabric and NeoForge, Forge follows once it supports 26.4 |
+| Minecraft | **26.4**, **26.3**, **26.2** and **26.1** (26.1, 26.1.1, 26.1.2); all on Fabric, Forge and NeoForge |
 | Java | **25** (Gradle daemon and compiler toolchain) |
 | Loaders | Fabric, Forge, NeoForge (all first-class, one unified `./gradlew build`) |
 | Toolchains | Fabric Loom 1.18 · ForgeGradle 7 · NeoForge ModDev 2.0 |

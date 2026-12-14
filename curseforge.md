@@ -1,14 +1,36 @@
-# Mycel
+![Mycel](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/title.png)
 
-The required library for all MyCelium mods. Mycel is the shared core behind the MyCelium mods: configuration, utilities, events, networking, translations and update checking, so each mod stays small. It adds no gameplay on its own, so install it alongside any MyCelium mod that needs it.
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/mycel)[![API docs](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/row-api.png)](https://api.mycelium-gg.org)
 
-One download per Minecraft version covers Fabric, Forge and NeoForge. Minecraft 26.1 to 26.4 on all three. Java 25, MIT license.
+![What it is](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/h-what-it-is.png)
 
-## Change settings in game
+#### Mycel is the library behind all MyCelium mods. If one of our mods asks for it, put Mycel into your mods folder as well, and that's all you have to do.
 
-Every MyCelium mod's settings open from the mod list: on Forge and NeoForge out of the box, on Fabric with Mod Menu installed. `/mycel set` works everywhere.
+#### It adds nothing to the game by itself: no blocks, no items, no changes. It holds the parts that our mods share, like settings, messages, translations and update checks. That keeps each mod small, and they all work the same way.
 
-## Mods that use Mycel
+![Which file do I need](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/h-which-file-do-i-need.png)
+
+#### There's one file per Minecraft version, and it works on Fabric, Forge and NeoForge. Pick the one for your Minecraft version. A newer Mycel also works with older versions of our mods.
+
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+
+#### On Fabric you also need Fabric API.
+
+![Change settings in game](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/h-change-settings-in-game.png)
+
+#### Open the settings of any MyCelium mod from the mod list. Forge and NeoForge have this built in, and on Fabric you need Mod Menu. Every setting has a button that puts it back to its default.
+
+#### You can also use commands:
+
+- `/mycel mods`: lists your MyCelium mods and their versions
+- `/mycel get` and the name of a mod: shows its settings
+- `/mycel set`: changes a setting (operators)
+- `/mycel reload`: reads a settings file again after you edited it (operators)
+- `/mycel dump`: makes a report that helps us when something is broken
+
+![Mods that use Mycel](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/h-mods-that-use-mycel.png)
 
 - [Better Pets](https://www.curseforge.com/minecraft/mc-mods/better-pets): list, find, call and rename your pets, with a full menu
 - [Essentials GG](https://www.curseforge.com/minecraft/mc-mods/essentials-gg): homes, warps, kits, economy and moderation for servers
@@ -32,28 +54,14 @@ Every MyCelium mod's settings open from the mod list: on Forge and NeoForge out 
 - [Christmas Presents](https://www.curseforge.com/minecraft/mc-mods/myceliumggs-christmas-presents): wrap gifts in presents you design yourself
 - [Improved Furnaces](https://www.curseforge.com/minecraft/mc-mods/improved-furnaces): see every furnace around you, collect everything or refuel them all
 
-## Developers
+![For developers](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/h-for-developers.png)
 
-```groovy
-repositories {
-    mavenCentral()
-    maven { url 'https://jitpack.io' }
-}
-dependencies {
-    implementation 'com.github.MyCelium-GG:MyCel-Lib:1.9.0'
-}
-```
+#### Mycel gives your mod typed settings with a settings screen, networking, events, registries, commands and translations, with the same code on every loader. It's under the MIT license. The [API docs](https://api.mycelium-gg.org) and the [source code](https://github.com/MyCelium-GG/MyCel-Lib) are public.
 
-Use `1.9.0-26.4` for Minecraft 26.4, `1.9.0-26.2` or `1.9.0-26.1` for older Minecraft.
+#### Every detail is on the wiki.
 
-```java
-Mycel.initialize();
-Mycel.registerMod(META);
-ConfigBuilder builder = Mycel.config(META);
-ConfigValue<Boolean> enabled = builder.booleanValue("enabled", true, "Whether the feature runs.");
-MycelConfig config = builder.build();
-```
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/mycel)[![API docs](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/row-api.png)](https://api.mycelium-gg.org)
 
-- API docs: <https://api.mycelium-gg.org>
-- Wiki: <https://wiki.mycelium-gg.org/mycel>
-- Sources and issues: <https://github.com/MyCelium-GG/MyCel-Lib>
+![More from MyCelium](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/h-more-from-mycelium.png)
+
+[![Better Pets](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/row-better-pets.png)](https://www.curseforge.com/minecraft/mc-mods/better-pets)[![Dark Mode](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/row-dark-mode.png)](https://www.curseforge.com/minecraft/mc-mods/dark-mode)[![Bread](https://raw.githubusercontent.com/MyCelium-GG/MyCel-Lib/main/docs/img/page/row-bread.png)](https://www.curseforge.com/minecraft/mc-mods/bread-fps)

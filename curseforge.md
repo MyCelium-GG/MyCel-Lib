@@ -2,7 +2,11 @@
 
 The required library for all MyCelium mods. Mycel is the shared core behind the MyCelium mods: configuration, utilities, events, networking, translations and update checking, so each mod stays small. It adds no gameplay on its own, so install it alongside any MyCelium mod that needs it.
 
-One download per Minecraft version covers Fabric, Forge and NeoForge. Minecraft 26.1 to 26.4 on Fabric and NeoForge, and 26.1 to 26.3 on Forge (26.4 follows once Forge supports it). Java 25, MIT license.
+One download per Minecraft version covers Fabric, Forge and NeoForge. Minecraft 26.1 to 26.4 on all three. Java 25, MIT license.
+
+## Change settings in game
+
+Every MyCelium mod's settings open from the mod list: on Forge and NeoForge out of the box, on Fabric with Mod Menu installed. `/mycel set` works everywhere.
 
 ## Mods that use Mycel
 
@@ -36,11 +40,11 @@ repositories {
     maven { url 'https://jitpack.io' }
 }
 dependencies {
-    implementation 'com.github.MyCelium-GG:MyCel-Lib:1.8.0'
+    implementation 'com.github.MyCelium-GG:MyCel-Lib:1.9.0'
 }
 ```
 
-Use `1.8.0-26.4` for Minecraft 26.4, `1.8.0-26.2` or `1.8.0-26.1` for older Minecraft.
+Use `1.9.0-26.4` for Minecraft 26.4, `1.9.0-26.2` or `1.9.0-26.1` for older Minecraft.
 
 ```java
 Mycel.initialize();

@@ -15,6 +15,9 @@
     ],
     "client": [
       "my.celium.org.fabric.MycelFabricClient"
+    ],
+    "modmenu": [
+      "my.celium.org.fabric.MycelModMenu"
     ]
   },
   "depends": {

@@ -34,6 +34,8 @@ dependencies {
 
 tasks.named('compileJava', JavaCompile) {
     dependsOn(configurations.exampleCommonJava)
+    // ForgeGradle puts :forge's classes and resources in one folder, so both must be there first.
+    dependsOn(':forge:processResources')
     source(configurations.exampleCommonJava)
 }
 

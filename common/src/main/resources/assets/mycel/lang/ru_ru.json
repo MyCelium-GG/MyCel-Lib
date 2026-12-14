@@ -1,6 +1,7 @@
 {
   "mycel.config.title": "Настройки %s",
   "mycel.config.reset_all": "Сбросить всё",
+  "mycel.config.reset": "Вернуть значение по умолчанию: %s",
   "mycel.config.scroll": "прокрутите дальше",
   "mycel.config.general": "Общие",
   "mycel.stats.title": "Помогите улучшить моды MyCelium",

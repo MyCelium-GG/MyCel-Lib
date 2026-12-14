@@ -59,11 +59,12 @@ public final class MycelRootCommand {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        // Every command that takes a mod works on its settings, so mods without any are left out.
         SuggestionProvider<CommandSourceStack> modIds = Arguments.suggest((asker, context, builder) -> {
             String remaining = builder.getRemainingLowerCase();
-            for (ModMetadata mod : Mycel.getRegisteredMods()) {
-                if (mod.id().startsWith(remaining)) {
-                    builder.suggest(mod.id());
+            for (MycelConfig config : Mycel.getConfigs()) {
+                if (config.modId().startsWith(remaining) && !config.values().isEmpty()) {
+                    builder.suggest(config.modId());
                 }
             }
             return builder.buildFuture();
@@ -453,7 +454,12 @@ public final class MycelRootCommand {
 
     // ---------------------------------------------------------------- errors
 
-    private static Component noConfig(String modId) {
+    static Component noConfig(String modId) {
+        for (ModMetadata mod : Mycel.getRegisteredMods()) {
+            if (mod.id().equals(modId)) {
+                return TextUtil.fail(mod.name() + " has no settings.");
+            }
+        }
         return TextUtil.fail("No Mycel mod called '" + modId + "'. /mycel mods lists them.");
     }
 

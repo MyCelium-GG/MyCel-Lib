@@ -3,6 +3,7 @@ package my.celium.org.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import my.celium.org.config.ConfigStrings;
 import my.celium.org.config.ConfigValue;
 import my.celium.org.config.MycelConfig;
 import my.celium.org.config.ValueKind;
@@ -17,7 +18,7 @@ import net.minecraft.network.chat.Component;
 
 /**
  * Reusable config screen: one tab per category, one row per value, with
- * inline validation, reset-all and save-on-done.
+ * inline validation, a reset button per value, reset-all and save-on-done.
  *
  * <p>Built only from stable vanilla widgets ({@link Button}, {@link EditBox},
  * {@link StringWidget}) composed in {@link #init()} - no custom rendering, no
@@ -30,6 +31,7 @@ public final class MycelConfigScreen extends Screen {
     /** Where the rows start: below the title, and below the tabs when there are any. */
     private int top = 64;
     private static final int BOTTOM_ROWS = 42;
+    private static final int RESET_WIDTH = 20;
 
     private final Screen parent;
     private final MycelConfig config;
@@ -75,7 +77,9 @@ public final class MycelConfigScreen extends Screen {
                 Component label = tab.isEmpty()
                         ? Component.translatableWithFallback("mycel.config.general", "General")
                         : Component.translatableWithFallback(config.metadata().id() + ".config.category." + tab, humanize(tab));
-                Button tabButton = Button.builder(label, button -> {
+                // Done stays off while any tab has a mistake, so show which one.
+                Component tabLabel = edits.valid(tab) ? label : Component.literal("! ").append(label);
+                Button tabButton = Button.builder(tabLabel, button -> {
                     category = tab;
                     scroll = 0;
                     init();
@@ -188,20 +192,29 @@ public final class MycelConfigScreen extends Screen {
         final ConfigValue<?> value;
         final StringWidget label;
         final AbstractWidget editor;
+        final Button reset;
 
         Row(MycelConfigScreen screen, ConfigValue<?> value, int y) {
             this.screen = screen;
             this.value = value;
-            int labelWidth = screen.width / 2 - 48;
-            this.label = new StringWidget(16, y + 6, Math.max(40, labelWidth), 12,
-                    Component.literal(shortLabel(screen, value)), screen.font);
-            Component description = describe(screen, value);
-            if (description != null) {
-                this.label.setTooltip(net.minecraft.client.gui.components.Tooltip.create(description));
+            this.label = new StringWidget(16, y + 6, labelWidth(), 12,
+                    Component.literal(shortLabel("")), screen.font);
+            Component hover = hover();
+            if (hover != null) {
+                this.label.setTooltip(net.minecraft.client.gui.components.Tooltip.create(hover));
             }
             this.editor = createEditor(y);
+            Component resetHint = Component.translatableWithFallback("mycel.config.reset", "Reset to default: %s",
+                    ConfigStrings.defaultToString(value));
+            this.reset = Button.builder(Component.literal("\u21BA"), pressed -> {
+                screen.edits.reset(value);
+                screen.init();
+            }).bounds(widgetX() + widgetWidth() + 4, y + 2, RESET_WIDTH, 20)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(resetHint)).build();
             screen.addRenderableWidget(label);
             screen.addRenderableWidget(editor);
+            screen.addRenderableWidget(reset);
+            refreshReset();
         }
 
         static Row create(MycelConfigScreen screen, ConfigValue<?> value, int y) {
@@ -230,36 +243,65 @@ public final class MycelConfigScreen extends Screen {
         }
 
         int widgetWidth() {
-            return Math.min(180, screen.width / 2 - 32);
+            return Math.min(180, screen.width / 2 - 20 - 4 - RESET_WIDTH);
+        }
+
+        private int labelWidth() {
+            return Math.max(40, screen.width / 2 - 48);
+        }
+
+        /** Nothing to reset while the row shows the default. */
+        final void refreshReset() {
+            reset.active = !screen.edits.isDefault(value);
         }
 
         void setY(int y, boolean visible) {
             label.setY(y + 6);
             editor.setY(y + 2);
+            reset.setY(y + 2);
             my.celium.org.internal.ClientCompat.setVisible(label, visible);
             my.celium.org.internal.ClientCompat.setVisible(editor, visible);
+            my.celium.org.internal.ClientCompat.setVisible(reset, visible);
         }
 
         /** Marks the row and puts the reason in the editor's tooltip; {@code null} clears it. */
         void mark(String problem) {
-            label.setMessage(Component.literal((problem == null ? "" : "! ") + shortLabel(screen, value)));
+            label.setMessage(Component.literal(shortLabel(problem == null ? "" : "! ")));
             editor.setTooltip(problem == null ? null
                     : net.minecraft.client.gui.components.Tooltip.create(Component.literal(problem)));
+            refreshReset();
             screen.refreshDoneState();
         }
 
         /** The setting's name: translated when the mod ships {@code <modid>.config.<key>}, else from the key. */
-        private static String shortLabel(MycelConfigScreen screen, ConfigValue<?> value) {
+        private String name() {
             String key = screen.config.metadata().id() + ".config." + value.key();
-            String text = net.minecraft.locale.Language.getInstance().has(key)
+            return net.minecraft.locale.Language.getInstance().has(key)
                     ? net.minecraft.locale.Language.getInstance().getOrDefault(key)
                     : humanize(value.key());
-            int max = Math.max(12, (screen.width / 2 - 48) / 6);
-            return text.length() > max ? text.substring(0, max - 1) + "…" : text;
         }
 
-        /** The description, shown when hovering the name: {@code <modid>.config.<key>.desc}, else the English one. */
-        private static Component describe(MycelConfigScreen screen, ConfigValue<?> value) {
+        /** The name, cut to the space it has: letters differ in width, Chinese and Japanese ones most. */
+        private String shortLabel(String mark) {
+            String text = mark + name();
+            if (screen.font.width(text) <= labelWidth()) {
+                return text;
+            }
+            return screen.font.plainSubstrByWidth(text, labelWidth() - screen.font.width("…")) + "…";
+        }
+
+        /** Shown when hovering the name: the description, below the whole name when that was cut. */
+        private Component hover() {
+            Component description = describe();
+            if (screen.font.width(name()) <= labelWidth()) {
+                return description;
+            }
+            return description == null ? Component.literal(name())
+                    : Component.literal(name() + "\n").append(description);
+        }
+
+        /** {@code <modid>.config.<key>.desc}, else the English one. */
+        private Component describe() {
             String key = screen.config.metadata().id() + ".config." + value.key() + ".desc";
             if (net.minecraft.locale.Language.getInstance().has(key)) {
                 return Component.translatable(key);
@@ -279,6 +321,7 @@ public final class MycelConfigScreen extends Screen {
             return Button.builder(labelFor(on()), pressed -> {
                 screen.edits.set(value, !on());
                 pressed.setMessage(labelFor(on()));
+                refreshReset();
             }).bounds(widgetX(), y + 2, widgetWidth(), 20).build();
         }
 
@@ -306,6 +349,7 @@ public final class MycelConfigScreen extends Screen {
                     int next = (constants.indexOf(screen.edits.value(value)) + 1) % constants.size();
                     screen.edits.set(value, constants.get(next));
                     pressed.setMessage(Component.literal(current()));
+                    refreshReset();
                 }
             }).bounds(widgetX(), y + 2, widgetWidth(), 20).build();
         }

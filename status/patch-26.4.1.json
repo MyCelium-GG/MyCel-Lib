@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-17T21:15:06Z",
+  "heartbeat": "2026-12-17T21:17:15Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
       "loader_version": "26.4.1",
-      "message": "release runs going: 15",
+      "message": "release runs going: 14",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -32,7 +32,7 @@
           "version": "1.5.3"
         },
         "Better-Pets": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.7.4"
         },
         "Better-Server-List": {

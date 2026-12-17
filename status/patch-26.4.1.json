@@ -1,14 +1,14 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-17T19:07:30Z",
+  "heartbeat": "2026-12-17T19:07:46Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
       "loader_version": "26.4.1",
-      "message": "21 mods tagged with the hotfix",
+      "message": "release runs going: 21",
       "mods": {
         "Advancements": {
-          "state": "tagged",
+          "state": "re-running",
           "version": "1.2.3"
         },
         "Anvil-Cost-Calculator": {

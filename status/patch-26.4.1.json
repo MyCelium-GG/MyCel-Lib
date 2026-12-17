@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-17T18:52:55Z",
+  "heartbeat": "2026-12-17T18:54:00Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
@@ -30,6 +30,10 @@
         "Better-Librarians": {
           "state": "tagged",
           "version": "1.5.3"
+        },
+        "Better-Pets": {
+          "state": "tagged",
+          "version": "1.7.4"
         }
       },
       "mycel": "1.9.1",

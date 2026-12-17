@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-17T19:04:46Z",
+  "heartbeat": "2026-12-17T19:05:42Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
@@ -76,6 +76,10 @@
           "version": "1.1.3"
         },
         "Instant-XP": {
+          "state": "tagged",
+          "version": "1.5.3"
+        },
+        "Item-Highlighter": {
           "state": "tagged",
           "version": "1.5.3"
         }

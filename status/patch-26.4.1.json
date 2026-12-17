@@ -1,11 +1,13 @@
 {
-  "heartbeat": "2026-12-17T17:55:05Z",
+  "crashes": 0,
+  "heartbeat": "2026-12-17T18:10:55Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
       "loader_version": "26.4.1",
-      "message": "the hotfix 26.4.1 is out: building Mycel with it",
-      "phase": "mycel",
+      "message": "Mycel 1.9.1 is tagged; its release is running",
+      "mycel": "1.9.1",
+      "phase": "mycel-release",
       "started": "2026-12-17T17:55:05Z"
     }
   },

@@ -1,0 +1,74 @@
+name: patch-release
+
+# Lists a Minecraft hotfix (e.g. 26.4.1) on CurseForge for loaders whose jars already run on it:
+# Mycel and every mod get a patch release (scripts/patch_wave.py explains each step). Started by
+# hand; state and halts are in status/patch-<minecraft>.json on the branch wave-status. A halt
+# stops the chain: fix it, delete "halted" in the status file, run this again with the same inputs.
+# Each run stays up to 4 hours, checking every 2 minutes, then starts the next one itself.
+on:
+  workflow_dispatch:
+    inputs:
+      line:
+        description: Minecraft line the jars are built for
+        default: "26.4"
+      minecraft:
+        description: The hotfix to list
+        default: "26.4.1"
+      loaders:
+        description: Loaders that support the hotfix, comma separated
+        default: fabric
+      stay:
+        description: Minutes this run keeps checking before it starts the next one
+        default: "240"
+      rehearse:
+        description: "Rehearsal: build Mycel and every mod, push nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: patch-release
+  cancel-in-progress: false
+
+jobs:
+  wave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write   # the status file only (branch wave-status); everything else uses SYNC_TOKEN
+      actions: write    # start the next run, re-run Mycel's failed release jobs
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Next steps of the wave
+        id: wave
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          ACTIONS_TOKEN: ${{ github.token }}
+          LINE: ${{ inputs.line }}
+          MINECRAFT: ${{ inputs.minecraft }}
+          LOADERS: ${{ inputs.loaders }}
+          STAY: ${{ inputs.stay }}
+        run: |
+          if [ "${{ inputs.rehearse }}" = "true" ]; then
+            python3 scripts/patch_wave.py --line "$LINE" --minecraft "$MINECRAFT" --loaders "$LOADERS" --rehearse
+          else
+            python3 scripts/patch_wave.py --line "$LINE" --minecraft "$MINECRAFT" --loaders "$LOADERS" --stay "${STAY:-240}"
+          fi
+      - name: Start the next run
+        if: ${{ !cancelled() && steps.wave.outputs.chain != 'false' && !inputs.rehearse }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            gh workflow run patch-release.yml --ref main -R "$GITHUB_REPOSITORY" \
+              -f line="${{ inputs.line }}" -f minecraft="${{ inputs.minecraft }}" \
+              -f loaders="${{ inputs.loaders }}" -f stay="${{ inputs.stay }}" && exit 0
+            sleep 30
+          done
+          exit 1

@@ -1,11 +1,13 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-17T21:40:24Z",
+  "heartbeat": "2026-12-17T21:43:00Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
+      "announced": true,
+      "finished": "2026-12-17T21:43:00Z",
       "loader_version": "26.4.1",
-      "message": "release runs going: 1",
+      "message": "done: 21 mods released on the hotfix",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -80,7 +82,7 @@
           "version": "1.5.3"
         },
         "Item-Highlighter": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.5.3"
         },
         "More-Beacon-Colors": {
@@ -93,8 +95,9 @@
         }
       },
       "mycel": "1.9.1",
-      "phase": "releasing",
-      "started": "2026-12-17T17:55:05Z"
+      "phase": "done",
+      "started": "2026-12-17T17:55:05Z",
+      "wiki": true
     }
   },
   "token_expires": "2026-12-29 11:21:21 UTC"

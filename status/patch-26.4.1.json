@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-17T21:36:17Z",
+  "heartbeat": "2026-12-17T21:38:21Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
       "loader_version": "26.4.1",
-      "message": "release runs going: 5",
+      "message": "release runs going: 4",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -84,7 +84,7 @@
           "version": "1.5.3"
         },
         "More-Beacon-Colors": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.4.3"
         },
         "Snowman": {

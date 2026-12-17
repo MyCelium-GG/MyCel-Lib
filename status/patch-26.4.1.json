@@ -1,11 +1,17 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-17T18:47:09Z",
+  "heartbeat": "2026-12-17T18:48:13Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
       "loader_version": "26.4.1",
       "message": "Mycel 1.9.1 is out: building the mods with the hotfix",
+      "mods": {
+        "Advancements": {
+          "state": "tagged",
+          "version": "1.2.3"
+        }
+      },
       "mycel": "1.9.1",
       "phase": "mods",
       "started": "2026-12-17T17:55:05Z"

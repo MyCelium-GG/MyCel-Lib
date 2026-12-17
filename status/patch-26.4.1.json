@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-17T21:30:01Z",
+  "heartbeat": "2026-12-17T21:32:07Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
       "loader_version": "26.4.1",
-      "message": "release runs going: 10",
+      "message": "release runs going: 8",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -28,7 +28,7 @@
           "version": "1.2.3"
         },
         "Better-Librarians": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.5.3"
         },
         "Better-Pets": {
@@ -56,7 +56,7 @@
           "version": "1.2.3"
         },
         "Dark-Mode": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.5.1"
         },
         "Essentials-GG": {

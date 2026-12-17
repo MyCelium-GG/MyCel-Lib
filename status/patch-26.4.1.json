@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-17T21:34:13Z",
+  "heartbeat": "2026-12-17T21:36:17Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
       "loader_version": "26.4.1",
-      "message": "release runs going: 7",
+      "message": "release runs going: 5",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -48,7 +48,7 @@
           "version": "1.5.3"
         },
         "Christmas-Presents": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.3.3"
         },
         "Colored-Nether-Portals": {
@@ -76,7 +76,7 @@
           "version": "1.1.3"
         },
         "Instant-XP": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.5.3"
         },
         "Item-Highlighter": {

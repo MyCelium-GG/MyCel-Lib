@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-18T21:28:24Z",
+  "heartbeat": "2026-12-18T21:29:13Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
@@ -70,6 +70,10 @@
         "Guaranteed-End-Ships": {
           "state": "tagged",
           "version": "1.2.4"
+        },
+        "Improved-Furnaces": {
+          "state": "tagged",
+          "version": "1.1.4"
         }
       },
       "mycel": "1.9.2",

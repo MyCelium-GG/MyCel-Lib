@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-18T23:30:21Z",
+  "heartbeat": "2026-12-18T23:32:28Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
@@ -20,7 +20,7 @@
           "version": "1.5.4"
         },
         "Bedrock-Placing": {
-          "state": "tagged",
+          "state": "re-running",
           "version": "1.3.4"
         },
         "Better-Armorstands": {

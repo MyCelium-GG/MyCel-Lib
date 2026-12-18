@@ -1,0 +1,13 @@
+{
+  "heartbeat": "2026-12-18T19:05:15Z",
+  "line": "26.4",
+  "loaders": {
+    "hotfix": {
+      "loader_version": "26.4.1",
+      "message": "the hotfix 26.4.1 is out: building Mycel with it",
+      "phase": "mycel",
+      "started": "2026-12-18T19:05:15Z"
+    }
+  },
+  "token_expires": "2026-12-29 11:21:21 UTC"
+}

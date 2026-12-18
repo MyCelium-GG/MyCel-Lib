@@ -1,6 +1,6 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-18T21:29:13Z",
+  "heartbeat": "2026-12-18T21:30:03Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
@@ -74,6 +74,10 @@
         "Improved-Furnaces": {
           "state": "tagged",
           "version": "1.1.4"
+        },
+        "Instant-XP": {
+          "state": "tagged",
+          "version": "1.5.4"
         }
       },
       "mycel": "1.9.2",

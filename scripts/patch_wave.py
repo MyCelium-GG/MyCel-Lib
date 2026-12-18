@@ -151,8 +151,8 @@ class PatchWave(LoaderWave):
         code = open(java, encoding="utf-8").read()
         with open(java, "w", encoding="utf-8") as f:
             f.write(re.sub(r'(VERSION = ")[^"]+(")', rf"\g<1>{version}\2", code))
-        self.changelog(path, version, f"### Changed\n- Listed for Minecraft {self.minecraft} on CurseForge: the "
-                       f"{self.line} jar runs on it unchanged ({self.names} support {self.minecraft} so far).\n")
+        self.changelog(path, version, f"### Changed\n- {self.names}: listed for Minecraft {self.minecraft} on CurseForge "
+                       f"(the {self.line} jar runs on it unchanged).\n")
         lines = sorted(os.path.basename(p)[:-11] for p in glob.glob(os.path.join(path, "mc", "*.properties")))
         problem = self.build(path) or self.build(path, lines=lines)
         if problem:

@@ -51,7 +51,9 @@ class PatchWave(LoaderWave):
             sys.exit(f"{self.minecraft} is not a hotfix of {self.line}")
         self.dry = args.dry
         self.status.dry = self.dry
-        self.status.path = f"status/patch-{self.minecraft}.json"
+        self.skip_mycel = args.skip_mycel
+        suffix = "" if self.loaders == ["fabric"] else "-" + "-".join(self.loaders)
+        self.status.path = f"status/patch-{self.minecraft}{suffix}.json"
         self.names = " and ".join(LOADER_NAMES[l] for l in self.loaders)
         self.subject = f"Minecraft {self.minecraft} on {self.names}"
 
@@ -128,6 +130,13 @@ class PatchWave(LoaderWave):
         self.move_v1(path)
         gp = open(os.path.join(path, "gradle.properties"), encoding="utf-8").read()
         current = props(gp)["version"].strip()
+        if self.skip_mycel:
+            # Mycel's universal jar already lists the hotfix (a file for several loaders gets every
+            # version any of them lists): the mods keep the current Mycel.
+            entry["mycel"] = current
+            entry["phase"] = "mycel-release"
+            self.note(entry, f"Mycel {current} already lists {self.minecraft}; no Mycel release")
+            return
         if self.last_subject(path).startswith(self.subject) and not self.dry:
             entry["mycel"] = self.tag_current(path, MYCEL_REPO)
             entry["phase"] = "mycel-release"
@@ -190,9 +199,11 @@ class PatchWave(LoaderWave):
             if code.count(f'"{old_version}"') == 1:
                 with open(hits[0], "w", encoding="utf-8") as f:
                     f.write(code.replace(f'"{old_version}"', f'"{version}"'))
-        self.changelog(path, version, f"### Changed\n- {self.names}: also for Minecraft {self.minecraft} (the {self.line} "
-                       f"jar runs on it unchanged).\n- Requires Mycel {mycel} or newer.\n")
-        if self.dry:
+        entry_text = f"### Changed\n- {self.names}: also for Minecraft {self.minecraft}.\n"
+        if props(gp).get("mycel_version", "").strip() != mycel:
+            entry_text += f"- Requires Mycel {mycel} or newer.\n"
+        self.changelog(path, version, entry_text)
+        if self.dry and not self.skip_mycel:
             init = os.path.join(self.work, "mycel-local.gradle")
             with open(init, "w", encoding="utf-8") as f:
                 f.write("allprojects { repositories { mavenLocal { content { includeGroup('my.celium.org') } } } }\n")
@@ -283,6 +294,7 @@ def main():
     parser.add_argument("--loaders", default="fabric", help="comma separated, e.g. fabric")
     parser.add_argument("--work", default=os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "patch-wave"))
     parser.add_argument("--stay", type=int, default=0, metavar="MINUTES")
+    parser.add_argument("--skip-mycel", action="store_true", help="no Mycel release (its file already lists the hotfix)")
     parser.add_argument("--rehearse", dest="dry", action="store_true", help="build Mycel and every mod; push nothing")
     args = parser.parse_args()
     if not TOKEN:

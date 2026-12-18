@@ -17,6 +17,10 @@ on:
       loaders:
         description: Loaders that support the hotfix, comma separated
         default: fabric
+      skip_mycel:
+        description: "No Mycel release: its universal file already lists the hotfix (true after a first wave for the same hotfix)"
+        type: boolean
+        default: false
       stay:
         description: Minutes this run keeps checking before it starts the next one
         default: "240"
@@ -54,11 +58,12 @@ jobs:
           MINECRAFT: ${{ inputs.minecraft }}
           LOADERS: ${{ inputs.loaders }}
           STAY: ${{ inputs.stay }}
+          SKIP: ${{ inputs.skip_mycel && '--skip-mycel' || '' }}
         run: |
           if [ "${{ inputs.rehearse }}" = "true" ]; then
-            python3 scripts/patch_wave.py --line "$LINE" --minecraft "$MINECRAFT" --loaders "$LOADERS" --rehearse
+            python3 scripts/patch_wave.py --line "$LINE" --minecraft "$MINECRAFT" --loaders "$LOADERS" $SKIP --rehearse
           else
-            python3 scripts/patch_wave.py --line "$LINE" --minecraft "$MINECRAFT" --loaders "$LOADERS" --stay "${STAY:-240}"
+            python3 scripts/patch_wave.py --line "$LINE" --minecraft "$MINECRAFT" --loaders "$LOADERS" $SKIP --stay "${STAY:-240}"
           fi
       - name: Start the next run
         if: ${{ !cancelled() && steps.wave.outputs.chain != 'false' && !inputs.rehearse }}
@@ -68,7 +73,8 @@ jobs:
           for attempt in 1 2 3 4 5; do
             gh workflow run patch-release.yml --ref main -R "$GITHUB_REPOSITORY" \
               -f line="${{ inputs.line }}" -f minecraft="${{ inputs.minecraft }}" \
-              -f loaders="${{ inputs.loaders }}" -f stay="${{ inputs.stay }}" && exit 0
+              -f loaders="${{ inputs.loaders }}" -f stay="${{ inputs.stay }}" \
+              -f skip_mycel="${{ inputs.skip_mycel }}" && exit 0
             sleep 30
           done
           exit 1

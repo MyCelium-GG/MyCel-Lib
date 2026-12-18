@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-18T23:55:38Z",
+  "heartbeat": "2026-12-18T23:59:44Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
       "loader_version": "26.4.1",
-      "message": "release runs going: 5",
+      "message": "release runs going: 3",
       "mods": {
         "Advancements": {
           "state": "released",
@@ -72,7 +72,7 @@
           "version": "1.2.4"
         },
         "Improved-Furnaces": {
-          "state": "re-running",
+          "state": "released",
           "version": "1.1.4"
         },
         "Instant-XP": {
@@ -80,7 +80,7 @@
           "version": "1.5.4"
         },
         "Item-Highlighter": {
-          "state": "tagged",
+          "state": "released",
           "version": "1.5.4"
         },
         "More-Beacon-Colors": {

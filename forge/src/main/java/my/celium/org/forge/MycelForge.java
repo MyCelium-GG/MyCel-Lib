@@ -41,7 +41,7 @@ public final class MycelForge {
         RegisterCommandsEvent.BUS.addListener(this::onCommands);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ClientForge.registerConfigScreen();
+            ClientForge.registerConfigScreen(context);
         }
     }
 

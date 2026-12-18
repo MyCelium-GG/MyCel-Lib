@@ -7,6 +7,11 @@ bump major. It ships as one universal jar per Minecraft version (26.4, 26.3, 26.
 each on Fabric + Forge + NeoForge) through JitPack as
 `com.github.MyCelium-GG:MyCel-Lib`.
 
+## [Unreleased]
+
+### Fixed
+- Forge 26.4: no more crash at startup on Forge 67.0.6 and newer (Forge removed the static ModLoadingContext.get(); the config screen now registers through the mod's own loading context).
+
 ## [1.9.1] - 2026-12-17
 
 ### Changed

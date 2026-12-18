@@ -1,11 +1,11 @@
 {
   "crashes": 0,
-  "heartbeat": "2026-12-18T20:02:18Z",
+  "heartbeat": "2026-12-18T20:04:20Z",
   "line": "26.4",
   "loaders": {
     "hotfix": {
       "loader_version": "26.4.1",
-      "message": "JitPack building Mycel 1.9.2-26.2",
+      "message": "Mycel per-line tags not there yet: 1.9.2, 1.9.2-26.1, 1.9.2-26.2, 1.9.2-26.4",
       "mycel": "1.9.2",
       "phase": "mycel-release",
       "started": "2026-12-18T19:05:15Z"

@@ -77,6 +77,16 @@ runs:
         args=(--project "$PROJECT" --name "$CF_NAME" --version "$CF_VERSION"
               --mc "$MC" --java "$(prop java_version)"
               --environment "${ENVIRONMENT:-both}" --release-type "$CF_RELEASE_TYPE")
+        # minecraft_versions_<loader> in the line's properties (mc/$MC_LINE.properties, which the
+        # release workflow's lines.py names, else gradle.properties): game versions for that
+        # loader's files only, e.g. minecraft_versions_fabric=26.4 26.4.1 for a hotfix that
+        # only Fabric supports yet.
+        PROPS=gradle.properties
+        if [ -n "${MC_LINE:-}" ] && [ -f "mc/$MC_LINE.properties" ]; then PROPS="mc/$MC_LINE.properties"; fi
+        for loader in fabric neoforge forge; do
+          extra=$(grep -E "^minecraft_versions_$loader=" "$PROPS" | head -1 | cut -d= -f2- | xargs || true)
+          if [ -n "$extra" ]; then args+=(--loader-mc "$loader=$extra"); fi
+        done
         for slug in $CF_REQUIRE; do args+=(--require "$slug"); done
         for slug in $CF_FABRIC_REQUIRE; do args+=(--fabric-require "$slug"); done
         while IFS= read -r line; do

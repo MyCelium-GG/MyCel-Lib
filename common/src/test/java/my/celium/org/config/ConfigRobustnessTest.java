@@ -273,6 +273,32 @@ class ConfigRobustnessTest {
     }
 
     @Test
+    void oneSettingCanBeResetWithoutTouchingTheOthers() {
+        ConfigValue<Integer> size = builder.intValue("size", 5, 1, 10, "d");
+        builder.category("other");
+        ConfigValue<Integer> count = builder.intValue("count", 3, 1, 10, "d");
+        MycelConfig config = builder.build();
+        size.set(7);
+        ConfigEdits edits = new ConfigEdits(config);
+        assertFalse(edits.isDefault(size));
+        assertTrue(edits.isDefault(count));
+
+        edits.type(count, "oops");
+        assertFalse(edits.isDefault(count));
+        assertTrue(edits.valid(""));
+        assertFalse(edits.valid("other"));
+
+        edits.reset(count);
+        assertTrue(edits.valid("other"));
+        assertTrue(edits.isDefault(count));
+        edits.reset(size);
+        assertTrue(edits.isDefault(size));
+        assertEquals(7, size.get());
+        assertTrue(edits.apply());
+        assertEquals(5, size.get());
+    }
+
+    @Test
     void reloadingABrokenFileAgainMakesNoMoreCopies() throws IOException {
         builder.intValue("size", 5, 1, 10, "d");
         MycelConfig config = builder.build();

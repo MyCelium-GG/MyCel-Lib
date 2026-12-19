@@ -57,7 +57,7 @@ public final class Mycel {
     public static final String MOD_ID = "mycel";
 
     /** Mycel's version. Must match {@code gradle.properties}. */
-    public static final String VERSION = "1.8.2";
+    public static final String VERSION = "1.9.2";
 
     /** Mycel's own metadata (registered automatically on {@link #initialize()}). */
     public static final ModMetadata METADATA =
@@ -187,6 +187,16 @@ public final class Mycel {
      */
     public static synchronized MycelConfig getConfig(String modId) {
         return CONFIGS.get(modId);
+    }
+
+    /**
+     * The live configs of every mod that built one, in the order they were built.
+     *
+     * @return an unmodifiable snapshot
+     * @since 1.9.0
+     */
+    public static synchronized Collection<MycelConfig> getConfigs() {
+        return List.copyOf(CONFIGS.values());
     }
 
     /**

@@ -3,9 +3,36 @@
 All notable changes to Mycel are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Mycel is versioned semantically (`MAJOR.MINOR.PATCH`); breaking API changes
-bump major. It ships as one universal jar per Minecraft version (26.4 on Fabric and NeoForge for now;
-26.3, 26.2, 26.1 on Fabric + Forge + NeoForge) through JitPack as
+bump major. It ships as one universal jar per Minecraft version (26.4, 26.3, 26.2, 26.1,
+each on Fabric + Forge + NeoForge) through JitPack as
 `com.github.MyCelium-GG:MyCel-Lib`.
+
+## [1.9.2] - 2026-12-18
+
+### Changed
+- NeoForge and Forge: listed for Minecraft 26.4.1 on CurseForge (the 26.4 jar runs on it unchanged).
+
+### Fixed
+- Forge 26.4: no more crash at startup on Forge 67.0.6 and newer (Forge removed the static ModLoadingContext.get(); the config screen now registers through the mod's own loading context).
+
+## [1.9.1] - 2026-12-17
+
+### Changed
+- Listed for Minecraft 26.4.1 on CurseForge: the 26.4 jar runs on it unchanged (Fabric support 26.4.1 so far).
+
+## [1.9.0] - 2026-12-14
+
+### Added
+- Fabric: every mod with a Mycel config has a settings button in Mod Menu, without an update of the mod. Until now its settings could only be changed with `/mycel set` or in the file. Mod Menu stays optional, and a mod's own Mod Menu screen is kept.
+- Config screen: a button next to each setting puts it back to its default. Like every other change, it waits for Done.
+- `Mycel.getConfigs()` lists the configs of all mods.
+
+### Changed
+- Config screen: names are cut where the space ends instead of after a number of letters, and hovering a cut name shows all of it. A tab with an invalid value is marked with `!`, so it is clear why Done is off.
+- Tab completion in `/mycel get`, `set`, `reset` and `reload` only offers mods that have settings.
+
+### Fixed
+- `/mycel get`, `set`, `reset` and `reload` answered "No Mycel mod called ..." for mods that `/mycel mods` lists but that have no settings.
 
 ## [1.8.2] - 2026-12-11
 

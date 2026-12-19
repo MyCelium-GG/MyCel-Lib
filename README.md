@@ -1,30 +1,86 @@
-# Mycel: shared core for the MyCelium ecosystem
+![Mycel](docs/img/page/title.png)
 
-[![Release](https://jitpack.io/v/MyCelium-GG/MyCel-Lib.svg)](https://jitpack.io/#MyCelium-GG/MyCel-Lib)
-[![CI](https://github.com/MyCelium-GG/MyCel-Lib/actions/workflows/build.yml/badge.svg)](https://github.com/MyCelium-GG/MyCel-Lib/actions/workflows/build.yml)
-[![License](https://img.shields.io/github/license/MyCelium-GG/MyCel-Lib)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/MyCelium-GG/MyCel-Lib)](https://github.com/MyCelium-GG/MyCel-Lib/commits/main)
+<p align="center">
+  <a href="https://jitpack.io/#MyCelium-GG/MyCel-Lib"><img src="https://jitpack.io/v/MyCelium-GG/MyCel-Lib.svg" alt="Release"></a>
+  <a href="https://github.com/MyCelium-GG/MyCel-Lib/actions/workflows/build.yml"><img src="https://github.com/MyCelium-GG/MyCel-Lib/actions/workflows/build.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/MyCelium-GG/MyCel-Lib" alt="License"></a>
+  <a href="https://github.com/MyCelium-GG/MyCel-Lib/commits/main"><img src="https://img.shields.io/github/last-commit/MyCelium-GG/MyCel-Lib" alt="Last commit"></a>
+</p>
 
-Mycel is the common infrastructure library for **MyCelium** quality-of-life Minecraft mods.
-It plays the same architectural role for MyCelium that Collective plays for Serilum's mods
-(Common/Fabric/Forge/NeoForge source sets, loader-independent APIs), but it is an
-independent, original implementation: no Collective code, names, or assets are used.
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/mycel"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://api.mycelium-gg.org"><img src="docs/img/page/b-api.png" alt="API docs" height="45"></a>
+</p>
 
-> Tiny QoL mod → **Mycel** → Minecraft. No framework gymnastics.
+![What it is](docs/img/page/h-what-it-is.png)
+
+Mycel is the library behind all MyCelium mods. If one of our mods asks for it, put Mycel into your mods folder as well, and that's all you have to do.
+
+It adds nothing to the game by itself: no blocks, no items, no changes. It holds the parts that our mods share, like settings, messages, translations and update checks. That keeps each mod small, and they all work the same way.
+
+![Which file do I need](docs/img/page/h-which-file-do-i-need.png)
+
+There's one file per Minecraft version, and it works on Fabric, Forge and NeoForge. Pick the one for your Minecraft version. A newer Mycel also works with older versions of our mods.
+
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+
+On Fabric you also need Fabric API.
+
+![Change settings in game](docs/img/page/h-change-settings-in-game.png)
+
+Open the settings of any MyCelium mod from the mod list. Forge and NeoForge have this built in, and on Fabric you need Mod Menu. Every setting has a button that puts it back to its default.
+
+You can also use commands:
+
+- `/mycel mods`: lists your MyCelium mods and their versions
+- `/mycel get` and the name of a mod: shows its settings
+- `/mycel set`: changes a setting (operators)
+- `/mycel reload`: reads a settings file again after you edited it (operators)
+- `/mycel dump`: makes a report that helps us when something is broken
+
+![Mods that use Mycel](docs/img/page/h-mods-that-use-mycel.png)
+
+- [Better Pets](https://www.curseforge.com/minecraft/mc-mods/better-pets): list, find, call and rename your pets, with a full menu
+- [Essentials GG](https://www.curseforge.com/minecraft/mc-mods/essentials-gg): homes, warps, kits, economy and moderation for servers
+- [Dark Mode](https://www.curseforge.com/minecraft/mc-mods/dark-mode): every screen dark, including the Mojang loading screen and other mods' screens
+- [AutoBlockRefiller](https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller): empty hotbar slots refill while you build
+- [BedrockPlacing](https://www.curseforge.com/minecraft/mc-mods/bedrock-placing): place blocks by clicking the air, like on Bedrock
+- [InstantXP](https://www.curseforge.com/minecraft/mc-mods/instant-xp-pickup): XP orbs are picked up instantly
+- [Better Librarians](https://www.curseforge.com/minecraft/mc-mods/better-librarians): see a librarian's books without opening the trade screen
+- [ItemHighlighter](https://www.curseforge.com/minecraft/mc-mods/item-highlighter-mod): give any item a color and spot it everywhere
+- [Brewing+](https://www.curseforge.com/minecraft/mc-mods/brewing-plus): recipes and next steps right at the brewing stand
+- [Anvil Cost Calculator](https://www.curseforge.com/minecraft/mc-mods/anvil-cost-calculator): the cheapest order to apply your enchantments
+- [More Beacon Colors](https://www.curseforge.com/minecraft/mc-mods/more-beacon-colors): any color for beacon beams
+- [Colored Nether Portals](https://www.curseforge.com/minecraft/mc-mods/colored-nether-portal): any color for Nether portals
+- [Better Server List](https://www.curseforge.com/minecraft/mc-mods/better-server-list): lists, categories and search for the multiplayer screen
+- [Snowman](https://www.curseforge.com/minecraft/mc-mods/snowman): roll snowballs through the snow and build your own snowman
+- [Better Armorstands](https://www.curseforge.com/minecraft/mc-mods/better-armorstands): the Bedrock poses, arms on every stand and turning with R
+- [Advancements](https://www.curseforge.com/minecraft/mc-mods/advancement): how to get every advancement and exactly what is still missing
+- [Bread](https://www.curseforge.com/minecraft/mc-mods/bread-fps): more FPS in busy bases, zoom and an FPS counter
+- [Guaranteed End Ships](https://www.curseforge.com/minecraft/mc-mods/guaranteed-endships): every new End city comes with an End ship
+- [F3 Keybinds](https://www.curseforge.com/minecraft/mc-mods/f3-keybinds): every F3 shortcut on a key of its own
+- [Christmas Presents](https://www.curseforge.com/minecraft/mc-mods/myceliumggs-christmas-presents): wrap gifts in presents you design yourself
+- [Improved Furnaces](https://www.curseforge.com/minecraft/mc-mods/improved-furnaces): see every furnace around you, collect everything or refuel them all
+
+![For developers](docs/img/page/h-for-developers.png)
+
+Mycel gives your mod typed settings with a settings screen, networking, events, registries, commands and translations, with the same code on every loader. It's under the MIT license. The [API docs](https://api.mycelium-gg.org) and the [source code](https://github.com/MyCelium-GG/MyCel-Lib) are public.
 
 | | |
 |---|---|
 | Package | `my.celium.org` |
-| Maven | `com.github.MyCelium-GG:MyCel-Lib:1.8.0` (universal, via JitPack; `1.8.0-26.4` for Minecraft 26.4, `1.8.0-26.2` / `1.8.0-26.1` for older Minecraft) |
+| Maven | `com.github.MyCelium-GG:MyCel-Lib:1.9.0` (universal, via JitPack; `1.9.0-26.4` for Minecraft 26.4, `1.9.0-26.2` / `1.9.0-26.1` for older Minecraft) |
 | API docs | [api.mycelium-gg.org](https://api.mycelium-gg.org) (Javadoc; `./gradlew :common:javadoc` builds them locally) |
-| Minecraft | **26.4**, **26.3**, **26.2** and **26.1** (26.1, 26.1.1, 26.1.2); 26.4 on Fabric and NeoForge, Forge follows once it supports 26.4 |
+| Minecraft | **26.4**, **26.3**, **26.2** and **26.1** (26.1, 26.1.1, 26.1.2); all on Fabric, Forge and NeoForge |
 | Java | **25** (Gradle daemon and compiler toolchain) |
 | Loaders | Fabric, Forge, NeoForge (all first-class, one unified `./gradlew build`) |
 | Toolchains | Fabric Loom 1.18 · ForgeGradle 7 · NeoForge ModDev 2.0 |
 | Mappings | Official Mojang mappings everywhere |
 | License | MIT |
 
-## What Mycel gives a dependent mod
+![What Mycel gives a dependent mod](docs/img/page/h-what-mycel-gives-a-dependent-mod.png)
 
 - **Bootstrap**: `Mycel.initialize()` (idempotent), `Mycel.registerMod(metadata)`
 - **Configuration**: typed values, ranges, categories, JSON files, migration, change
@@ -50,13 +106,13 @@ independent, original implementation: no Collective code, names, or assets are u
 
 Gameplay features do **not** belong here. They live in the small mods.
 
-## Depending on Mycel
+![Depending on Mycel](docs/img/page/h-depending-on-mycel.png)
 
 Mycel ships as **one universal jar** that loads on Fabric, Forge and
 NeoForge alike (like Collective's `fabric+forge+neo` bundle): one download
 per Minecraft version, no per-loader artifacts to choose between. It is
 distributed through [JitPack](https://jitpack.io/#MyCelium-GG/MyCel-Lib).
-Use a release tag (e.g. `1.8.0`), a commit hash, or `main-SNAPSHOT` for bleeding edge:
+Use a release tag (e.g. `1.9.0`), a commit hash, or `main-SNAPSHOT` for bleeding edge:
 
 ```groovy
 repositories {
@@ -67,21 +123,21 @@ repositories {
 dependencies {
     // Same line on Fabric, Forge and NeoForge. Minecraft 26.x is not
     // obfuscated, so Loom has no modImplementation.
-    implementation 'com.github.MyCelium-GG:MyCel-Lib:1.8.0'
-    // Minecraft 26.4: 1.8.0-26.4; 26.2 or 26.1: 1.8.0-26.2 or 1.8.0-26.1
+    implementation 'com.github.MyCelium-GG:MyCel-Lib:1.9.0'
+    // Minecraft 26.4: 1.9.0-26.4; 26.2 or 26.1: 1.9.0-26.2 or 1.9.0-26.1
 }
 ```
 
 Each release is also built for the other Minecraft lines: append the line to the
-tag (`com.github.MyCelium-GG:MyCel-Lib:1.8.0-26.4`, `...:1.8.0-26.2`, `...:1.8.0-26.1`). The
+tag (`com.github.MyCelium-GG:MyCel-Lib:1.9.0-26.4`, `...:1.9.0-26.2`, `...:1.9.0-26.1`). The
 release workflow pushes those tags; JitPack builds them with `-Pmc=<line>`.
 The 26.1 jar is built against 26.1.2 and loads on 26.1, 26.1.1 and 26.1.2.
 
 For local development, `./gradlew :universal:publishToMavenLocal` installs
-`my.celium.org:mycel-26.3:1.8.0` into `~/.m2` (add `-Pmc=26.4`, `-Pmc=26.2` or
+`my.celium.org:mycel-26.3:1.9.0` into `~/.m2` (add `-Pmc=26.4`, `-Pmc=26.2` or
 `-Pmc=26.1` for `mycel-26.4` / `mycel-26.2` / `mycel-26.1`).
 
-## Minimal integration
+![Minimal integration](docs/img/page/h-minimal-integration.png)
 
 ```java
 public static final ModMetadata META =
@@ -143,8 +199,9 @@ Screen screen = Mycel.openConfigScreen(parentScreen, "mymod");
 
 - Forge/NeoForge: register it for your mod-list entry with
   `ConfigScreenFactory` / `IConfigScreenFactory` (see `mycelexample`).
-- Fabric: add a one-line ModMenu integration calling the same method
-  (ModMenu stays an optional dependency; Mycel does not require it).
+- Fabric: nothing to do. Every mod with a Mycel config gets its settings button
+  in Mod Menu, which stays optional. To show your own screen instead, add a
+  `modmenu` entrypoint to your mod; it wins over Mycel's.
 
 ### `/mycel` command
 
@@ -169,7 +226,7 @@ palette in `TextUtil`, built only from the MyCelium wiki's dark-theme colors
 
 Tab-completion covers mod ids, config keys and (for booleans/enums) values.
 
-## Project layout
+![Project layout](docs/img/page/h-project-layout.png)
 
 ```text
 common/          loader-independent API + implementations (no loader imports)
@@ -187,7 +244,7 @@ loader event/payload wiring, which iterates common registries. Client-only code
 lives in `my.celium.org.client` and is only ever touched from client entrypoints
 or through a reflection-guarded proxy. Dedicated servers never load client code.
 
-## Building
+![Building](docs/img/page/h-building.png)
 
 Requires JDK 25 (the Gradle daemon, Loom's 26.x handling and all toolchains
 run on it):
@@ -220,7 +277,7 @@ respective `runs/*/eula.txt` first.
 First builds download and process Minecraft (~1GB caches, decompile takes
 several minutes) and peak around 6-8GB RAM; later builds are incremental.
 
-## Releasing
+![Releasing](docs/img/page/h-releasing.png)
 
 Push a version tag (`git tag 1.3.2 && git push origin 1.3.2`). The `release`
 workflow builds the universal jar for every line (26.4, 26.3, 26.2, 26.1), creates
@@ -242,7 +299,7 @@ actions take an optional `minecraft-version` input, one or more game versions
 separated by spaces (default: `minecraft_versions`, else `minecraft_version`,
 in `gradle.properties`).
 
-## Deliberate non-goals
+![Deliberate non-goals](docs/img/page/h-deliberate-non-goals.png)
 
 - No dependency injection, event-bus-everything, or abstraction layers for one-liners.
 - No HTTP/JSON/GUI/logging frameworks beyond what Minecraft ships (Gson, SLF4J).
@@ -250,8 +307,23 @@ in `gradle.properties`).
 - No gameplay features. No giant `Utils` class. No per-tick scans, no sync HTTP,
   no reflection in hot paths, no required background threads.
 
-## Versioning
+![Versioning](docs/img/page/h-versioning.png)
 
 Semantic (`MAJOR.MINOR.PATCH`); breaking API changes bump major. The universal
 artifact carries the Minecraft version (`mycel-26.4`, `mycel-26.3`, `mycel-26.2`, `mycel-26.1`). `Built-On-Minecraft`
 is in every manifest.
+
+Every detail is on the wiki.
+
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/mycel"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://api.mycelium-gg.org"><img src="docs/img/page/b-api.png" alt="API docs" height="45"></a>
+</p>
+
+![More from MyCelium](docs/img/page/h-more-from-mycelium.png)
+
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/better-pets"><img src="docs/img/page/b-better-pets.png" alt="Better Pets" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/dark-mode"><img src="docs/img/page/b-dark-mode.png" alt="Dark Mode" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/bread-fps"><img src="docs/img/page/b-bread.png" alt="Bread" height="45"></a>
+</p>

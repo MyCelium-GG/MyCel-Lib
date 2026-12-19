@@ -1,6 +1,7 @@
 {
   "mycel.config.title": "%s 设置",
   "mycel.config.reset_all": "全部重置",
+  "mycel.config.reset": "恢复默认值：%s",
   "mycel.config.scroll": "滚动查看更多",
   "mycel.config.general": "常规",
   "mycel.stats.title": "帮助改进 MyCelium 模组",

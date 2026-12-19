@@ -43,6 +43,16 @@ public final class ConfigEdits {
         return edit == null ? null : edit.error;
     }
 
+    /** Whether the row shows the default; an invalid edit never does. */
+    public boolean isDefault(ConfigValue<?> value) {
+        return error(value) == null && value(value).equals(value.getDefault());
+    }
+
+    /** One value back to its default, still unsaved. */
+    public void reset(ConfigValue<?> value) {
+        set(value, value.getDefault());
+    }
+
     public void set(ConfigValue<?> value, Object edited) {
         if (edited.equals(value.get())) {
             edits.remove(value);
@@ -72,11 +82,14 @@ public final class ConfigEdits {
         return edits.values().stream().allMatch(edit -> edit.error == null);
     }
 
+    /** Whether every edit in {@code category} can be applied. */
+    public boolean valid(String category) {
+        return config.valuesIn(category).stream().allMatch(value -> error(value) == null);
+    }
+
     /** Every value back to its default, still unsaved. */
     public void resetToDefaults() {
-        for (ConfigValue<?> value : config.values()) {
-            set(value, value.getDefault());
-        }
+        config.values().forEach(this::reset);
     }
 
     /** Puts the edits into the live config with one save. Does nothing while one is invalid. */

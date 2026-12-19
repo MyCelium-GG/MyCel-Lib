@@ -8,6 +8,10 @@ token comes from the CURSEFORGE_TOKEN environment variable and is never printed.
 Each --file is LOADER=PATH, with LOADER one of fabric, forge, neoforge, several
 joined by "+" (fabric+neoforge) for a universal jar built for only some loaders, or
 "all" for Mycel's universal jar (tagged with every loader).
+
+--loader-mc LOADER=VERSIONS lists other game versions for one loader's files, e.g.
+fabric="26.4 26.4.1" when a hotfix is out on Fabric before NeoForge and Forge. A
+file for several loaders gets every version any of them lists.
 """
 
 import argparse
@@ -107,6 +111,8 @@ def main():
     parser.add_argument("--require", action="append", default=[], help="slug of a required project, e.g. mycel")
     parser.add_argument("--fabric-require", action="append", default=[], help="extra required slug for Fabric files")
     parser.add_argument("--file", action="append", required=True, help="LOADER=PATH")
+    parser.add_argument("--loader-mc", action="append", default=[], metavar="LOADER=VERSIONS",
+                        help="game versions for this loader's files in place of --mc, space separated")
     parser.add_argument("--dry-run", action="store_true", help="resolve and print everything, upload nothing")
     args = parser.parse_args()
 
@@ -125,6 +131,21 @@ def main():
             fail(f"no such file: {path}")
         files.append((loader, path))
 
+    per_loader = {}
+    for spec in args.loader_mc:
+        loader, _, names = spec.partition("=")
+        if loader not in LOADERS or not names.split():
+            fail(f"bad --loader-mc {spec}")
+        per_loader[loader] = names.split()
+
+    def mc_for(loaders):
+        names = []
+        for name in loaders:
+            for version in per_loader.get(name, args.mc.split()):
+                if version not in names:
+                    names.append(version)
+        return " ".join(names)
+
     notes = changelog_for(args.changelog, args.version)
     if notes is None:
         print(f"::warning::no '## [{args.version}]' section in {args.changelog}; using a short note")
@@ -136,11 +157,12 @@ def main():
         if "fabric" in loaders and loader != "all":
             relations += [{"slug": slug, "type": "requiredDependency"} for slug in args.fabric_require]
         label = ", ".join(LOADERS[name] for name in loaders)
+        mc = mc_for(loaders)
         metadata = {
             "changelog": notes,
             "changelogType": "markdown",
-            "displayName": f"{args.name} {args.version} ({label}, {mc_label(args.mc)})",
-            "gameVersions": resolve_versions(token, args.mc, args.java, loaders, args.environment),
+            "displayName": f"{args.name} {args.version} ({label}, {mc_label(mc)})",
+            "gameVersions": resolve_versions(token, mc, args.java, loaders, args.environment),
             "releaseType": args.release_type,
         }
         if relations:

@@ -1,6 +1,7 @@
 {
   "mycel.config.title": "%s の設定",
   "mycel.config.reset_all": "すべてリセット",
+  "mycel.config.reset": "デフォルトに戻す: %s",
   "mycel.config.scroll": "スクロールで続きを表示",
   "mycel.config.general": "一般",
   "mycel.stats.title": "MyCelium MOD の改善にご協力ください",

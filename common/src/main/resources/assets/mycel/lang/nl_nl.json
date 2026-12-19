@@ -1,6 +1,7 @@
 {
   "mycel.config.title": "Instellingen van %s",
   "mycel.config.reset_all": "Alles herstellen",
+  "mycel.config.reset": "Standaardwaarde herstellen: %s",
   "mycel.config.scroll": "scroll voor meer",
   "mycel.config.general": "Algemeen",
   "mycel.stats.title": "Help MyCelium-mods te verbeteren",

@@ -1,6 +1,7 @@
 {
   "mycel.config.title": "%s settings",
   "mycel.config.reset_all": "Reset all",
+  "mycel.config.reset": "Reset to default: %s",
   "mycel.config.scroll": "scroll for more",
   "mycel.config.general": "General",
   "mycel.stats.title": "Help improve MyCelium mods",

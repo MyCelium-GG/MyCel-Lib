@@ -15,9 +15,12 @@ public final class ClientForge {
     private ClientForge() {
     }
 
-    /** Adds Mycel's own config screen to the mod list entry. */
-    public static void registerConfigScreen() {
-        ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+    /**
+     * Adds Mycel's own config screen to the mod list entry. Takes the mod's loading context:
+     * Forge 26.4-67.0.6 removed the static ModLoadingContext.get().
+     */
+    public static void registerConfigScreen(ModLoadingContext context) {
+        context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                 () -> new ConfigScreenHandler.ConfigScreenFactory(
                         (Minecraft minecraft, Screen parent) -> ClientHooks.createConfigScreen(parent, Mycel.MOD_ID)));
     }

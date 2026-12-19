@@ -168,6 +168,15 @@ tasks.register('verifyUniversalJar') {
                     }
                 }
             }
+            // A misspelled entrypoint only fails once the game (or Mod Menu) asks for it.
+            def fabricJson = zip.getEntry('fabric.mod.json')
+            if (fabricJson != null) {
+                new groovy.json.JsonSlurper().parse(zip.getInputStream(fabricJson)).entrypoints.each { key, classes ->
+                    classes.findAll { !names.contains(it.replace('.', '/') + '.class') }.each {
+                        problems << "fabric.mod.json ${key} names ${it}, which is not in the jar"
+                    }
+                }
+            }
             ['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml'].findAll { names.contains(it) }.each {
                 def text = zip.getInputStream(zip.getEntry(it)).getText('UTF-8')
                 if (text.contains('${')) {

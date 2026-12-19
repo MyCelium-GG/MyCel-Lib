@@ -1,6 +1,7 @@
 {
   "mycel.config.title": "Configurações de %s",
   "mycel.config.reset_all": "Redefinir tudo",
+  "mycel.config.reset": "Redefinir para o padrão: %s",
   "mycel.config.scroll": "role para ver mais",
   "mycel.config.general": "Geral",
   "mycel.stats.title": "Ajude a melhorar os mods MyCelium",

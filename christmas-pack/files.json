@@ -2303,6 +2303,11 @@
    "name": "particular-26.4-NeoForge-1.6.3.jar",
    "id": 10407002,
    "fallback": false
+  },
+  {
+   "name": "SereneSeasons-neoforge-26.4-26.1.2.0.13.jar",
+   "id": 10272226,
+   "fallback": true
   }
  ],
  "Forge/26.4": [

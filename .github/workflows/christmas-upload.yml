@@ -1,0 +1,17 @@
+name: Christmas Pack upload (temporary)
+on:
+  push:
+    branches: [christmas-pack-upload]
+    paths: [".github/workflows/christmas-upload.yml"]
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dry run
+        env: { CURSEFORGE_TOKEN: "${{ secrets.CURSEFORGE_TOKEN }}", DRY_RUN: "true" }
+        run: python3 christmas-pack/upload_pack.py
+      - name: Upload
+        env: { CURSEFORGE_TOKEN: "${{ secrets.CURSEFORGE_TOKEN }}" }
+        run: python3 christmas-pack/upload_pack.py
+# rerun

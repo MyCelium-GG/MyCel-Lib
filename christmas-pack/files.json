@@ -1,0 +1,2502 @@
+{
+ "Fabric/26.1.2": [
+  {
+   "name": "journeymap-fabric-26.1.2-6.0.12.jar",
+   "id": 10140871,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-fabric-mc26.1-2.31.jar",
+   "id": 7840791,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.1.2-fabric-29.54.0.123.jar",
+   "id": 9751896,
+   "fallback": false
+  },
+  {
+   "name": "waystones-fabric-26.1.2-26.1.2.19.jar",
+   "id": 10031722,
+   "fallback": false
+  },
+  {
+   "name": "appleskin-fabric-mc26.1.2-3.0.10.jar",
+   "id": 8254965,
+   "fallback": false
+  },
+  {
+   "name": "AmbientSounds_FABRIC_v6.3.6_mc26.1.2.jar",
+   "id": 7976903,
+   "fallback": false
+  },
+  {
+   "name": "CreativeCore_FABRIC_v2.14.16_mc26.1.2.jar",
+   "id": 8127313,
+   "fallback": false
+  },
+  {
+   "name": "comforts-fabric-15.0.0+26.1.2.jar",
+   "id": 8297534,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-fabric-26.1.2-26.1.2.0.4.jar",
+   "id": 8351062,
+   "fallback": false
+  },
+  {
+   "name": "fabric-api-0.155.5-26.1.2.jar",
+   "id": 10272765,
+   "fallback": false
+  },
+  {
+   "name": "Jade-mc26.1-Fabric-26.1.11.jar",
+   "id": 8856979,
+   "fallback": false
+  },
+  {
+   "name": "Chimes-v2.1.2-26.1-Fabric.jar",
+   "id": 8703371,
+   "fallback": false
+  },
+  {
+   "name": "mcw-roofs-2.3.2-mc26.1fabric.jar",
+   "id": 7819132,
+   "fallback": false
+  },
+  {
+   "name": "snowundertrees-fabric-26.1.2-1.7.jar",
+   "id": 9635638,
+   "fallback": false
+  },
+  {
+   "name": "mcw-furniture-3.4.2-mc26.1fabric.jar",
+   "id": 7925139,
+   "fallback": false
+  },
+  {
+   "name": "mcw-windows-2.4.2-mc26.1fabric.jar",
+   "id": 7819133,
+   "fallback": false
+  },
+  {
+   "name": "mcw-doors-1.1.5-mc26.1fabric.jar",
+   "id": 7818306,
+   "fallback": false
+  },
+  {
+   "name": "sodium-fabric-0.9.4-mc26.1.2.jar",
+   "id": 10124919,
+   "fallback": false
+  },
+  {
+   "name": "Terralith_26.1_v2.6.1_Fabric.jar",
+   "id": 7841469,
+   "fallback": false
+  },
+  {
+   "name": "balm-fabric-26.1.2-26.1.2.16.jar",
+   "id": 10032236,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-fabric-1.5.5-26.1.2.jar",
+   "id": 10138962,
+   "fallback": false
+  },
+  {
+   "name": "ForgeConfigAPIPort-v26.1.5-mc26.1.x-Fabric.jar",
+   "id": 8218664,
+   "fallback": false
+  },
+  {
+   "name": "t_and_t-fabric-neoforge-1.13.11.jar",
+   "id": 7886369,
+   "fallback": false
+  },
+  {
+   "name": "mcw-paths-1.1.1-mc26.1fabric.jar",
+   "id": 7818163,
+   "fallback": false
+  },
+  {
+   "name": "cristellib-fabric-26.1.2-3.1.13.jar",
+   "id": 8921444,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-1.8.1-fabric-26.1.jar",
+   "id": 9170253,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-fabric-26.1.2-26.1.2.0.2.jar",
+   "id": 8109769,
+   "fallback": false
+  },
+  {
+   "name": "ender-christmas-plus-1.2.2+26.1-fabric.jar",
+   "id": 7806821,
+   "fallback": false
+  },
+  {
+   "name": "BetterChristmasChests-Fabric-1.2.jar",
+   "id": 7906970,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.1.2-Fabric-1.6.3.jar",
+   "id": 10406992,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.1.2-Fabric-2.0.9.jar",
+   "id": 10406612,
+   "fallback": false
+  },
+  {
+   "name": "shogi-fabric-26.1.2-26.1.2.12.jar",
+   "id": 8978485,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.1-1.9.2.jar",
+   "id": 10419135,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-fabric-26.1-1.5.4.jar",
+   "id": 10425091,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-fabric-26.1-1.5.4.jar",
+   "id": 10424894,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-fabric-26.1-1.5.4.jar",
+   "id": 10424095,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-fabric-26.1-1.5.4.jar",
+   "id": 10425291,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-fabric-26.1-1.4.4.jar",
+   "id": 10423406,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-fabric-26.1-1.7.5.jar",
+   "id": 10425168,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-fabric-26.1-1.5.4.jar",
+   "id": 10424518,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-fabric-26.1-1.3.4.jar",
+   "id": 10425256,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-fabric-26.1-1.5.2.jar",
+   "id": 10424572,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-fabric-26.1-1.3.4.jar",
+   "id": 10425191,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-fabric-26.1-1.2.4.jar",
+   "id": 10424364,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.1.2-fabric-0.7.6.jar",
+   "id": 10459383,
+   "fallback": false
+  }
+ ],
+ "Forge/26.1.2": [
+  {
+   "name": "journeymap-forge-26.1.2-6.0.12.jar",
+   "id": 10140872,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-forge-mc26.1-2.31.jar",
+   "id": 7840787,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-forge-26.1.2-26.1.2.0.4.jar",
+   "id": 8351063,
+   "fallback": false
+  },
+  {
+   "name": "Chimes-v2.1.2-26.1-Forge.jar",
+   "id": 8703368,
+   "fallback": false
+  },
+  {
+   "name": "mcw-roofs-2.3.2-mc26.1forge.jar",
+   "id": 7809973,
+   "fallback": false
+  },
+  {
+   "name": "mcw-furniture-3.4.2-mc26.1forge.jar",
+   "id": 7809934,
+   "fallback": false
+  },
+  {
+   "name": "mcw-windows-2.4.2-mc26.1forge.jar",
+   "id": 7809965,
+   "fallback": false
+  },
+  {
+   "name": "mcw-doors-1.1.5-mc26.1forge.jar",
+   "id": 7809926,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-forge-1.5.5-26.1.2.jar",
+   "id": 10138952,
+   "fallback": false
+  },
+  {
+   "name": "mcw-paths-1.1.1-mc26.1forge.jar",
+   "id": 7809977,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-forge-26.1.2-26.1.2.0.2.jar",
+   "id": 8109768,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.1-1.9.2.jar",
+   "id": 10419135,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-forge-26.1-1.5.4.jar",
+   "id": 10425094,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-forge-26.1-1.5.4.jar",
+   "id": 10424896,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-forge-26.1-1.5.4.jar",
+   "id": 10424099,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-forge-26.1-1.5.4.jar",
+   "id": 10425294,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-forge-26.1-1.4.4.jar",
+   "id": 10423410,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-forge-26.1-1.7.5.jar",
+   "id": 10425170,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-forge-26.1-1.5.4.jar",
+   "id": 10424521,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-forge-26.1-1.3.4.jar",
+   "id": 10425258,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-forge-26.1-1.5.2.jar",
+   "id": 10424575,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-forge-26.1-1.3.4.jar",
+   "id": 10425193,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-forge-26.1-1.2.4.jar",
+   "id": 10424369,
+   "fallback": false
+  }
+ ],
+ "NeoForge/26.1.2": [
+  {
+   "name": "journeymap-neoforge-26.1.2-6.0.12.jar",
+   "id": 10140873,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-neoforge-mc26.1-2.31.jar",
+   "id": 7840778,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.1.2-neoforge-29.54.0.123.jar",
+   "id": 9751901,
+   "fallback": false
+  },
+  {
+   "name": "gravestone-neoforge-1.0.40+26.1.2.jar",
+   "id": 8671629,
+   "fallback": false
+  },
+  {
+   "name": "waystones-neoforge-26.1.2-26.1.2.19.jar",
+   "id": 10031720,
+   "fallback": false
+  },
+  {
+   "name": "appleskin-neoforge-mc26.1-3.0.9.jar",
+   "id": 7854456,
+   "fallback": false
+  },
+  {
+   "name": "AmbientSounds_NEOFORGE_v6.3.6_mc26.1.2.jar",
+   "id": 7976888,
+   "fallback": false
+  },
+  {
+   "name": "CreativeCore_NEOFORGE_v2.14.16_mc26.1.2.jar",
+   "id": 8127306,
+   "fallback": false
+  },
+  {
+   "name": "comforts-neoforge-15.0.0+26.1.2.jar",
+   "id": 8298015,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-neoforge-26.1.2-26.1.2.0.4.jar",
+   "id": 8351061,
+   "fallback": false
+  },
+  {
+   "name": "Jade-mc26.1-NeoForge-26.1.12.jar",
+   "id": 9156414,
+   "fallback": false
+  },
+  {
+   "name": "Chimes-v2.1.2-26.1-NeoForge.jar",
+   "id": 8703375,
+   "fallback": false
+  },
+  {
+   "name": "mcw-roofs-2.3.2-mc26.1neoforge.jar",
+   "id": 7809972,
+   "fallback": false
+  },
+  {
+   "name": "snowundertrees-neoforge-26.1.2-1.7.jar",
+   "id": 9635649,
+   "fallback": false
+  },
+  {
+   "name": "mcw-furniture-3.4.2-mc26.1neoforge.jar",
+   "id": 7809936,
+   "fallback": false
+  },
+  {
+   "name": "mcw-windows-2.4.2-mc26.1neoforge.jar",
+   "id": 7809964,
+   "fallback": false
+  },
+  {
+   "name": "mcw-doors-1.1.5-mc26.1neoforge.jar",
+   "id": 7809925,
+   "fallback": false
+  },
+  {
+   "name": "sodium-neoforge-0.9.4-mc26.1.2.jar",
+   "id": 10124920,
+   "fallback": false
+  },
+  {
+   "name": "sophisticatedbackpacks-26.1.2-3.26.29.2300.jar",
+   "id": 10466957,
+   "fallback": false
+  },
+  {
+   "name": "Terralith_26.1_v2.6.1_Neoforge.jar",
+   "id": 7841479,
+   "fallback": false
+  },
+  {
+   "name": "balm-neoforge-26.1.2-26.1.2.16.jar",
+   "id": 10032237,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-neoforge-1.5.5-26.1.2.jar",
+   "id": 10138958,
+   "fallback": false
+  },
+  {
+   "name": "sophisticatedcore-26.1.2-1.5.53.2545.jar",
+   "id": 10466899,
+   "fallback": false
+  },
+  {
+   "name": "t_and_t-fabric-neoforge-1.13.11.jar",
+   "id": 7886369,
+   "fallback": false
+  },
+  {
+   "name": "mcw-paths-1.1.1-mc26.1neoforge.jar",
+   "id": 7809974,
+   "fallback": false
+  },
+  {
+   "name": "cristellib-neoforge-26.1.2-3.1.13.jar",
+   "id": 8921443,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-1.8.1-neoforge-26.1.jar",
+   "id": 9170254,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-neoforge-26.1.2-26.1.2.0.2.jar",
+   "id": 8109770,
+   "fallback": false
+  },
+  {
+   "name": "ender-christmas-plus-1.2.2+26.1-neoforge.jar",
+   "id": 7806822,
+   "fallback": false
+  },
+  {
+   "name": "BetterChristmasChests-NeoForge-1.2.jar",
+   "id": 7906971,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.1.2-NeoForge-1.6.3.jar",
+   "id": 10406993,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.1.2-NeoForge-2.0.9.jar",
+   "id": 10406614,
+   "fallback": false
+  },
+  {
+   "name": "shogi-neoforge-26.1.2-26.1.2.12.jar",
+   "id": 8978486,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.1-1.9.2.jar",
+   "id": 10419135,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-neoforge-26.1-1.5.4.jar",
+   "id": 10425093,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-neoforge-26.1-1.5.4.jar",
+   "id": 10424895,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-neoforge-26.1-1.5.4.jar",
+   "id": 10424097,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-neoforge-26.1-1.5.4.jar",
+   "id": 10425292,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-neoforge-26.1-1.4.4.jar",
+   "id": 10423408,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-neoforge-26.1-1.7.5.jar",
+   "id": 10425169,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-neoforge-26.1-1.5.4.jar",
+   "id": 10424520,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-neoforge-26.1-1.3.4.jar",
+   "id": 10425257,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-neoforge-26.1-1.5.2.jar",
+   "id": 10424573,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-neoforge-26.1-1.3.4.jar",
+   "id": 10425192,
+   "fallback": false
+  },
+  {
+   "name": "Kiwi-mc26.1.2-NeoForge-26.0.22.jar",
+   "id": 10145813,
+   "fallback": false
+  },
+  {
+   "name": "SnowRealMagic-mc26.1-NeoForge-26.1.6.jar",
+   "id": 10372177,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-neoforge-26.1-1.2.4.jar",
+   "id": 10424368,
+   "fallback": false
+  },
+  {
+   "name": "snowyspirit-26.1.2-3.3.2-neoforge.jar",
+   "id": 10427860,
+   "fallback": false
+  },
+  {
+   "name": "moonlight-26.1.2-4.4.5-neoforge.jar",
+   "id": 10258815,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.1.2-neoforge-0.7.6-standalone.jar",
+   "id": 10459384,
+   "fallback": false
+  }
+ ],
+ "Fabric/26.2": [
+  {
+   "name": "journeymap-fabric-26.2-6.0.12.jar",
+   "id": 10140903,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-fabric-mc26.2-2.31.jar",
+   "id": 8260318,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.2-fabric-30.42.0.236.jar",
+   "id": 9144018,
+   "fallback": false
+  },
+  {
+   "name": "waystones-fabric-26.2-26.2.0.16.jar",
+   "id": 10031914,
+   "fallback": false
+  },
+  {
+   "name": "appleskin-fabric-mc26.2-3.0.10.jar",
+   "id": 8271985,
+   "fallback": false
+  },
+  {
+   "name": "AmbientSounds_FABRIC_v6.3.6_mc26.2.jar",
+   "id": 8299375,
+   "fallback": false
+  },
+  {
+   "name": "CreativeCore_FABRIC_v2.14.16_mc26.2.jar",
+   "id": 8299367,
+   "fallback": false
+  },
+  {
+   "name": "comforts-fabric-16.0.0+26.2.jar",
+   "id": 8303503,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-fabric-26.2-26.1.2.0.6.jar",
+   "id": 8938283,
+   "fallback": false
+  },
+  {
+   "name": "fabric-api-0.161.2-26.2.jar",
+   "id": 10272830,
+   "fallback": false
+  },
+  {
+   "name": "Jade-mc26.2-Fabric-26.2.11.jar",
+   "id": 8650785,
+   "fallback": false
+  },
+  {
+   "name": "Chimes-v2.1.2-26.2-Fabric.jar",
+   "id": 8703393,
+   "fallback": false
+  },
+  {
+   "name": "mcw-roofs-2.3.3-mc26.2fabric.jar",
+   "id": 8286483,
+   "fallback": false
+  },
+  {
+   "name": "snowundertrees-fabric-26.1.2-1.6.1.jar",
+   "id": 8249270,
+   "fallback": false
+  },
+  {
+   "name": "mcw-furniture-3.4.2-mc26.2fabric.jar",
+   "id": 8286494,
+   "fallback": false
+  },
+  {
+   "name": "mcw-windows-2.4.2-mc26.2fabric.jar",
+   "id": 8286487,
+   "fallback": false
+  },
+  {
+   "name": "mcw-doors-1.1.5-mc26.2fabric.jar",
+   "id": 8286482,
+   "fallback": false
+  },
+  {
+   "name": "sodium-fabric-0.9.4-mc26.2.jar",
+   "id": 10124849,
+   "fallback": false
+  },
+  {
+   "name": "Terralith_26.2_v2.6.4.jar",
+   "id": 8394239,
+   "fallback": false
+  },
+  {
+   "name": "balm-fabric-26.2-26.2.0.10.jar",
+   "id": 10032271,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-fabric-1.5.5-26.2.jar",
+   "id": 10139037,
+   "fallback": false
+  },
+  {
+   "name": "ForgeConfigAPIPort-v26.2.1-mc26.2.x-Fabric.jar",
+   "id": 8292030,
+   "fallback": false
+  },
+  {
+   "name": "t_and_t-fabric-neoforge-1.13.11.jar",
+   "id": 7886369,
+   "fallback": false
+  },
+  {
+   "name": "mcw-paths-1.1.1-mc26.2fabric.jar",
+   "id": 8286496,
+   "fallback": false
+  },
+  {
+   "name": "cristellib-fabric-26.2-3.1.13.jar",
+   "id": 8921491,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-1.8.0-fabric-26.2.jar",
+   "id": 8944654,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-fabric-26.2-26.2.0.0.0.jar",
+   "id": 8332872,
+   "fallback": false
+  },
+  {
+   "name": "BetterChristmasChests-26.2-Fabric-1.2.jar",
+   "id": 8281555,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.2-Fabric-1.6.3.jar",
+   "id": 10406995,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.2-Fabric-2.0.9.jar",
+   "id": 10406615,
+   "fallback": false
+  },
+  {
+   "name": "shogi-fabric-26.2-26.2.0.8.jar",
+   "id": 8978488,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.2-1.9.2.jar",
+   "id": 10419139,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-fabric-26.2-1.5.4.jar",
+   "id": 10424995,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-fabric-26.2-1.5.4.jar",
+   "id": 10424719,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-fabric-26.2-1.5.4.jar",
+   "id": 10424617,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-fabric-26.2-1.5.4.jar",
+   "id": 10425308,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-fabric-26.2-1.4.4.jar",
+   "id": 10423855,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-fabric-26.2-1.7.5.jar",
+   "id": 10425164,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-fabric-26.2-1.5.4.jar",
+   "id": 10424384,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-fabric-26.2-1.3.4.jar",
+   "id": 10425159,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-fabric-26.2-1.5.2.jar",
+   "id": 10424627,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-fabric-26.2-1.3.4.jar",
+   "id": 10425096,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-fabric-26.2-1.2.4.jar",
+   "id": 10424404,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.2-fabric-0.7.6.jar",
+   "id": 10459385,
+   "fallback": false
+  }
+ ],
+ "Forge/26.2": [
+  {
+   "name": "journeymap-forge-26.2-6.0.12.jar",
+   "id": 10140905,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-forge-mc26.2-2.31.jar",
+   "id": 8271643,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-forge-26.2-26.1.2.0.6.jar",
+   "id": 8938281,
+   "fallback": false
+  },
+  {
+   "name": "Chimes-v2.1.2-26.2-Forge.jar",
+   "id": 8703390,
+   "fallback": false
+  },
+  {
+   "name": "mcw-roofs-2.3.3-mc26.2forge.jar",
+   "id": 8286531,
+   "fallback": false
+  },
+  {
+   "name": "mcw-furniture-3.4.2-mc26.2forge.jar",
+   "id": 8286526,
+   "fallback": false
+  },
+  {
+   "name": "mcw-windows-2.4.2-mc26.2forge.jar",
+   "id": 8286528,
+   "fallback": false
+  },
+  {
+   "name": "mcw-doors-1.1.5-mc26.2forge.jar",
+   "id": 8286532,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-forge-1.5.5-26.2.jar",
+   "id": 10138995,
+   "fallback": false
+  },
+  {
+   "name": "mcw-paths-1.1.1-mc26.2forge.jar",
+   "id": 8286525,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-forge-26.2-26.2.0.0.0.jar",
+   "id": 8332870,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.2-1.9.2.jar",
+   "id": 10419139,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-forge-26.2-1.5.4.jar",
+   "id": 10424997,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-forge-26.2-1.5.4.jar",
+   "id": 10424723,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-forge-26.2-1.5.4.jar",
+   "id": 10424620,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-forge-26.2-1.5.4.jar",
+   "id": 10425310,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-forge-26.2-1.4.4.jar",
+   "id": 10423857,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-forge-26.2-1.7.5.jar",
+   "id": 10425167,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-forge-26.2-1.5.4.jar",
+   "id": 10424388,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-forge-26.2-1.3.4.jar",
+   "id": 10425161,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-forge-26.2-1.5.2.jar",
+   "id": 10424630,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-forge-26.2-1.3.4.jar",
+   "id": 10425099,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-forge-26.2-1.2.4.jar",
+   "id": 10424406,
+   "fallback": false
+  }
+ ],
+ "NeoForge/26.2": [
+  {
+   "name": "journeymap-neoforge-26.2-6.0.12.jar",
+   "id": 10140906,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-neoforge-mc26.2-2.31.jar",
+   "id": 8261077,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.2-neoforge-30.42.0.236.jar",
+   "id": 9144019,
+   "fallback": false
+  },
+  {
+   "name": "gravestone-neoforge-1.0.40+26.2.jar",
+   "id": 8671632,
+   "fallback": false
+  },
+  {
+   "name": "waystones-neoforge-26.2-26.2.0.16.jar",
+   "id": 10031909,
+   "fallback": false
+  },
+  {
+   "name": "appleskin-neoforge-mc26.2-3.0.10.jar",
+   "id": 8271989,
+   "fallback": false
+  },
+  {
+   "name": "AmbientSounds_NEOFORGE_v6.3.6_mc26.2.jar",
+   "id": 8285391,
+   "fallback": false
+  },
+  {
+   "name": "CreativeCore_NEOFORGE_v2.14.16_mc26.2.jar",
+   "id": 8285385,
+   "fallback": false
+  },
+  {
+   "name": "comforts-neoforge-16.0.0+26.2.jar",
+   "id": 8303507,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-neoforge-26.2-26.1.2.0.6.jar",
+   "id": 8938282,
+   "fallback": false
+  },
+  {
+   "name": "Jade-mc26.2-NeoForge-26.2.10.jar",
+   "id": 8755115,
+   "fallback": false
+  },
+  {
+   "name": "Chimes-v2.1.2-26.2-NeoForge.jar",
+   "id": 8703397,
+   "fallback": false
+  },
+  {
+   "name": "mcw-roofs-2.3.3-mc26.2neoforge.jar",
+   "id": 8286564,
+   "fallback": false
+  },
+  {
+   "name": "snowundertrees-neoforge-26.1.2-1.6.1.jar",
+   "id": 8249268,
+   "fallback": false
+  },
+  {
+   "name": "mcw-furniture-3.4.2-mc26.2neoforge.jar",
+   "id": 8286572,
+   "fallback": false
+  },
+  {
+   "name": "mcw-windows-2.4.2-mc26.2neoforge.jar",
+   "id": 8286566,
+   "fallback": false
+  },
+  {
+   "name": "mcw-doors-1.1.5-mc26.2neoforge.jar",
+   "id": 8286561,
+   "fallback": false
+  },
+  {
+   "name": "sodium-neoforge-0.9.4-mc26.2.jar",
+   "id": 10124848,
+   "fallback": false
+  },
+  {
+   "name": "sophisticatedbackpacks-26.2-3.26.28.2301.jar",
+   "id": 10466878,
+   "fallback": false
+  },
+  {
+   "name": "Terralith_26.2_v2.6.4.jar",
+   "id": 8394248,
+   "fallback": false
+  },
+  {
+   "name": "balm-neoforge-26.2-26.2.0.10.jar",
+   "id": 10032275,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-neoforge-1.5.5-26.2.jar",
+   "id": 10139019,
+   "fallback": false
+  },
+  {
+   "name": "sophisticatedcore-26.2-1.5.51.2546.jar",
+   "id": 10467223,
+   "fallback": false
+  },
+  {
+   "name": "t_and_t-fabric-neoforge-1.13.11.jar",
+   "id": 7886369,
+   "fallback": false
+  },
+  {
+   "name": "mcw-paths-1.1.1-mc26.2neoforge.jar",
+   "id": 8286575,
+   "fallback": false
+  },
+  {
+   "name": "cristellib-neoforge-26.2-3.1.13.jar",
+   "id": 8921487,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-1.8.0-neoforge-26.2.jar",
+   "id": 8944657,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-neoforge-26.2-26.2.0.0.0.jar",
+   "id": 8332871,
+   "fallback": false
+  },
+  {
+   "name": "BetterChristmasChests-26.2-NeoForge-1.2.jar",
+   "id": 8281559,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.2-NeoForge-1.6.3.jar",
+   "id": 10406996,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.2-NeoForge-2.0.9.jar",
+   "id": 10406618,
+   "fallback": false
+  },
+  {
+   "name": "shogi-neoforge-26.2-26.2.0.8.jar",
+   "id": 8978487,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.2-1.9.2.jar",
+   "id": 10419139,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-neoforge-26.2-1.5.4.jar",
+   "id": 10424996,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-neoforge-26.2-1.5.4.jar",
+   "id": 10424722,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-neoforge-26.2-1.5.4.jar",
+   "id": 10424619,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-neoforge-26.2-1.5.4.jar",
+   "id": 10425309,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-neoforge-26.2-1.4.4.jar",
+   "id": 10423856,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-neoforge-26.2-1.7.5.jar",
+   "id": 10425166,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-neoforge-26.2-1.5.4.jar",
+   "id": 10424386,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-neoforge-26.2-1.3.4.jar",
+   "id": 10425160,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-neoforge-26.2-1.5.2.jar",
+   "id": 10424628,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-neoforge-26.2-1.3.4.jar",
+   "id": 10425097,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-neoforge-26.2-1.2.4.jar",
+   "id": 10424405,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.2-neoforge-0.7.6-standalone.jar",
+   "id": 10459386,
+   "fallback": false
+  }
+ ],
+ "Fabric/26.3": [
+  {
+   "name": "journeymap-fabric-26.3-6.0.12.jar",
+   "id": 10140920,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-fabric-mc26.3-2.31.jar",
+   "id": 8887995,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.3-fabric-31.24.0.132.jar",
+   "id": 9885460,
+   "fallback": false
+  },
+  {
+   "name": "waystones-fabric-26.3-26.3.0.4.jar",
+   "id": 10031505,
+   "fallback": false
+  },
+  {
+   "name": "appleskin-fabric-mc26.3-3.0.10.jar",
+   "id": 8907912,
+   "fallback": false
+  },
+  {
+   "name": "AmbientSounds_FABRIC_v6.3.11_mc26.3.jar",
+   "id": 9254861,
+   "fallback": false
+  },
+  {
+   "name": "CreativeCore_FABRIC_v2.14.25_mc26.3.jar",
+   "id": 9542824,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-fabric-26.3-26.1.2.0.12.jar",
+   "id": 9881856,
+   "fallback": false
+  },
+  {
+   "name": "fabric-api-0.170.0-26.3.jar",
+   "id": 10406630,
+   "fallback": false
+  },
+  {
+   "name": "Jade-mc26.3-Fabric-26.3.5.jar",
+   "id": 9042194,
+   "fallback": false
+  },
+  {
+   "name": "mcw-roofs-2.3.3-mc26.3fabric.jar",
+   "id": 9007603,
+   "fallback": false
+  },
+  {
+   "name": "snowundertrees-fabric-26.3-1.7.1.jar",
+   "id": 10108056,
+   "fallback": false
+  },
+  {
+   "name": "mcw-furniture-3.4.2-mc26.3fabric.jar",
+   "id": 9007571,
+   "fallback": false
+  },
+  {
+   "name": "mcw-windows-2.4.3-mc26.3fabric.jar",
+   "id": 9615423,
+   "fallback": false
+  },
+  {
+   "name": "mcw-doors-1.1.5-mc26.3fabric.jar",
+   "id": 9007648,
+   "fallback": false
+  },
+  {
+   "name": "sodium-fabric-0.9.4-mc26.3.jar",
+   "id": 10105303,
+   "fallback": false
+  },
+  {
+   "name": "Terralith_26.3_v2.6.5+26.3.jar",
+   "id": 8994208,
+   "fallback": false
+  },
+  {
+   "name": "balm-fabric-26.3-26.3.0.4.jar",
+   "id": 10032249,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-fabric-1.5.5-26.3.jar",
+   "id": 10139114,
+   "fallback": false
+  },
+  {
+   "name": "ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
+   "id": 8938808,
+   "fallback": false
+  },
+  {
+   "name": "t_and_t-fabric-neoforge-1.13.13.jar",
+   "id": 9341836,
+   "fallback": false
+  },
+  {
+   "name": "mcw-paths-1.1.1-mc26.3fabric.jar",
+   "id": 9007561,
+   "fallback": false
+  },
+  {
+   "name": "cristellib-fabric-26.3-3.1.13.jar",
+   "id": 8921504,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-2.0.8-fabric-26.3.jar",
+   "id": 10063447,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-fabric-26.3-26.3.0.0.5.jar",
+   "id": 9125345,
+   "fallback": false
+  },
+  {
+   "name": "BetterChristmasChests-26.3-Fabric-1.2.jar",
+   "id": 9008645,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.3-Fabric-1.6.3.jar",
+   "id": 10406998,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.3-Fabric-2.0.9.jar",
+   "id": 10406619,
+   "fallback": false
+  },
+  {
+   "name": "shogi-fabric-26.3-26.3.0.3.jar",
+   "id": 8978492,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.3-1.9.2.jar",
+   "id": 10419125,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-fabric-26.3-1.5.4.jar",
+   "id": 10425003,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-fabric-26.3-1.5.4.jar",
+   "id": 10424854,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-fabric-26.3-1.5.4.jar",
+   "id": 10424267,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-fabric-26.3-1.5.4.jar",
+   "id": 10425313,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-fabric-26.3-1.4.4.jar",
+   "id": 10424069,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-fabric-26.3-1.7.5.jar",
+   "id": 10424950,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-fabric-26.3-1.5.4.jar",
+   "id": 10424586,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-fabric-26.3-1.3.4.jar",
+   "id": 10425107,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-fabric-26.3-1.5.2.jar",
+   "id": 10424648,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-fabric-26.3-1.3.4.jar",
+   "id": 10425011,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-fabric-26.3-1.2.4.jar",
+   "id": 10424361,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.3-fabric-0.7.6.jar",
+   "id": 10459387,
+   "fallback": false
+  }
+ ],
+ "Forge/26.3": [
+  {
+   "name": "journeymap-forge-26.3-6.0.12.jar",
+   "id": 10140921,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-forge-mc26.3-2.31.jar",
+   "id": 8934015,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-forge-26.3-26.1.2.0.12.jar",
+   "id": 9881855,
+   "fallback": false
+  },
+  {
+   "name": "mcw-roofs-2.3.3-mc26.3forge.jar",
+   "id": 9007605,
+   "fallback": false
+  },
+  {
+   "name": "mcw-furniture-3.4.2-mc26.3forge.jar",
+   "id": 9007572,
+   "fallback": false
+  },
+  {
+   "name": "mcw-windows-2.4.3-mc26.3forge.jar",
+   "id": 9615421,
+   "fallback": false
+  },
+  {
+   "name": "mcw-doors-1.1.5-mc26.3forge.jar",
+   "id": 9007649,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-forge-1.5.5-26.3.jar",
+   "id": 10139068,
+   "fallback": false
+  },
+  {
+   "name": "mcw-paths-1.1.1-mc26.3forge.jar",
+   "id": 9007560,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-forge-26.3-26.3.0.0.5.jar",
+   "id": 9125344,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.3-1.9.2.jar",
+   "id": 10419125,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-forge-26.3-1.5.4.jar",
+   "id": 10425006,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-forge-26.3-1.5.4.jar",
+   "id": 10424856,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-forge-26.3-1.5.4.jar",
+   "id": 10424269,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-forge-26.3-1.5.4.jar",
+   "id": 10425318,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-forge-26.3-1.4.4.jar",
+   "id": 10424071,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-forge-26.3-1.7.5.jar",
+   "id": 10424954,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-forge-26.3-1.5.4.jar",
+   "id": 10424589,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-forge-26.3-1.3.4.jar",
+   "id": 10425111,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-forge-26.3-1.5.2.jar",
+   "id": 10424650,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-forge-26.3-1.3.4.jar",
+   "id": 10425013,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-forge-26.3-1.2.4.jar",
+   "id": 10424365,
+   "fallback": false
+  }
+ ],
+ "NeoForge/26.3": [
+  {
+   "name": "journeymap-neoforge-26.3-6.0.12.jar",
+   "id": 10140922,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-neoforge-mc26.3-2.31.jar",
+   "id": 8890228,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.3-neoforge-31.24.0.132.jar",
+   "id": 9885462,
+   "fallback": false
+  },
+  {
+   "name": "gravestone-neoforge-1.0.41+26.3.jar",
+   "id": 9027231,
+   "fallback": false
+  },
+  {
+   "name": "waystones-neoforge-26.3-26.3.0.4.jar",
+   "id": 10031503,
+   "fallback": false
+  },
+  {
+   "name": "appleskin-neoforge-mc26.3-3.0.10.jar",
+   "id": 8907904,
+   "fallback": false
+  },
+  {
+   "name": "AmbientSounds_NEOFORGE_v6.3.11_mc26.3.jar",
+   "id": 9254840,
+   "fallback": false
+  },
+  {
+   "name": "CreativeCore_NEOFORGE_v2.14.25_mc26.3.jar",
+   "id": 9542789,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-neoforge-26.3-26.1.2.0.12.jar",
+   "id": 9881854,
+   "fallback": false
+  },
+  {
+   "name": "Jade-mc26.3-NeoForge-26.3.5.jar",
+   "id": 9042207,
+   "fallback": false
+  },
+  {
+   "name": "mcw-roofs-2.3.3-mc26.3neoforge.jar",
+   "id": 9007606,
+   "fallback": false
+  },
+  {
+   "name": "snowundertrees-neoforge-26.3-1.7.1.jar",
+   "id": 10108057,
+   "fallback": false
+  },
+  {
+   "name": "mcw-furniture-3.4.2-mc26.3neoforge.jar",
+   "id": 9007573,
+   "fallback": false
+  },
+  {
+   "name": "mcw-windows-2.4.3-mc26.3neoforge.jar",
+   "id": 9615420,
+   "fallback": false
+  },
+  {
+   "name": "mcw-doors-1.1.5-mc26.3neoforge.jar",
+   "id": 9007650,
+   "fallback": false
+  },
+  {
+   "name": "sodium-neoforge-0.9.4-mc26.3.jar",
+   "id": 10105304,
+   "fallback": false
+  },
+  {
+   "name": "sophisticatedbackpacks-26.3-3.26.30.2302.jar",
+   "id": 10466915,
+   "fallback": false
+  },
+  {
+   "name": "Terralith_v2.6.5+26.3-neoforge.jar",
+   "id": 8994277,
+   "fallback": false
+  },
+  {
+   "name": "balm-neoforge-26.3-26.3.0.4.jar",
+   "id": 10032253,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-neoforge-1.5.5-26.3.jar",
+   "id": 10139089,
+   "fallback": false
+  },
+  {
+   "name": "sophisticatedcore-26.3-1.5.53.2547.jar",
+   "id": 10466885,
+   "fallback": false
+  },
+  {
+   "name": "t_and_t-fabric-neoforge-1.13.13.jar",
+   "id": 9341836,
+   "fallback": false
+  },
+  {
+   "name": "mcw-paths-1.1.1-mc26.3neoforge.jar",
+   "id": 9068783,
+   "fallback": false
+  },
+  {
+   "name": "cristellib-neoforge-26.3-3.1.13.jar",
+   "id": 8921501,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-2.0.8-neoforge-26.3.jar",
+   "id": 10063449,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-neoforge-26.3-26.3.0.0.5.jar",
+   "id": 9125343,
+   "fallback": false
+  },
+  {
+   "name": "BetterChristmasChests-26.3-NeoForge-1.2.jar",
+   "id": 9008649,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.3-NeoForge-2.0.9.jar",
+   "id": 10406620,
+   "fallback": false
+  },
+  {
+   "name": "shogi-neoforge-26.3-26.3.0.3.jar",
+   "id": 8978491,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.3-1.9.2.jar",
+   "id": 10419125,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-neoforge-26.3-1.5.4.jar",
+   "id": 10425004,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-neoforge-26.3-1.5.4.jar",
+   "id": 10424855,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-neoforge-26.3-1.5.4.jar",
+   "id": 10424268,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-neoforge-26.3-1.5.4.jar",
+   "id": 10425316,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-neoforge-26.3-1.4.4.jar",
+   "id": 10424070,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-neoforge-26.3-1.7.5.jar",
+   "id": 10424952,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-neoforge-26.3-1.5.4.jar",
+   "id": 10424587,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-neoforge-26.3-1.3.4.jar",
+   "id": 10425108,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-neoforge-26.3-1.5.2.jar",
+   "id": 10424649,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.3-NeoForge-1.6.3.jar",
+   "id": 10407000,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-neoforge-26.3-1.3.4.jar",
+   "id": 10425012,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-neoforge-26.3-1.2.4.jar",
+   "id": 10424363,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.3-neoforge-0.7.6-standalone.jar",
+   "id": 10459388,
+   "fallback": false
+  }
+ ],
+ "Fabric/26.4": [
+  {
+   "name": "MouseTweaks-fabric-mc26.4-2.32.jar",
+   "id": 10160522,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.4.1-fabric-32.5.0.18.jar",
+   "id": 10467780,
+   "fallback": false
+  },
+  {
+   "name": "waystones-fabric-26.4-26.4.0.1.jar",
+   "id": 10145926,
+   "fallback": false
+  },
+  {
+   "name": "fabric-api-0.170.0-26.4.1.jar",
+   "id": 10406712,
+   "fallback": false
+  },
+  {
+   "name": "Jade-mc26.4-Fabric-26.4.1.jar",
+   "id": 10139971,
+   "fallback": false
+  },
+  {
+   "name": "sodium-fabric-0.9.4-mc26.4.jar",
+   "id": 10150741,
+   "fallback": false
+  },
+  {
+   "name": "balm-fabric-26.4-26.4.0.3.jar",
+   "id": 10227847,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-fabric-1.5.5-26.4.1.jar",
+   "id": 10404878,
+   "fallback": false
+  },
+  {
+   "name": "forgeconfigapiport-v26.4.4-mc26.4.x-fabric.jar",
+   "id": 10475209,
+   "fallback": false
+  },
+  {
+   "name": "shogi-fabric-26.4-26.4.0.2.jar",
+   "id": 10147077,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.4-1.9.2.jar",
+   "id": 10419131,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-fabric-26.4-1.5.4.jar",
+   "id": 10425078,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-fabric-26.4-1.5.4.jar",
+   "id": 10424694,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-fabric-26.4-1.5.4.jar",
+   "id": 10424375,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-fabric-26.4-1.5.4.jar",
+   "id": 10425311,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-fabric-26.4-1.4.4.jar",
+   "id": 10423795,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-fabric-26.4-1.7.5.jar",
+   "id": 10425180,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-fabric-26.4-1.5.4.jar",
+   "id": 10424533,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-fabric-26.4-1.3.4.jar",
+   "id": 10425131,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-fabric-26.4-1.5.2.jar",
+   "id": 10424522,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-fabric-26.4-1.3.4.jar",
+   "id": 10425124,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-fabric-26.4-1.2.4.jar",
+   "id": 10424512,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.4.1-fabric-0.7.6.jar",
+   "id": 10459389,
+   "fallback": false
+  },
+  {
+   "name": "journeymap-fabric-26.4-6.0.12.jar",
+   "id": 10189114,
+   "fallback": false
+  },
+  {
+   "name": "appleskin-fabric-mc26.4-3.0.10.jar",
+   "id": 10397099,
+   "fallback": false
+  },
+  {
+   "name": "AmbientSounds_FABRIC_v6.4.1_mc26.4.jar",
+   "id": 10453848,
+   "fallback": false
+  },
+  {
+   "name": "CreativeCore_FABRIC_v2.14.28_mc26.4.jar",
+   "id": 10406002,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-fabric-26.4-26.1.2.0.13.jar",
+   "id": 10272225,
+   "fallback": false
+  },
+  {
+   "name": "t_and_t-fabric-neoforge-1.13.13.jar",
+   "id": 9341836,
+   "fallback": false
+  },
+  {
+   "name": "cristellib-fabric-26.3-3.1.13.jar",
+   "id": 8921504,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-2.0.8-fabric-26.4.jar",
+   "id": 10429764,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-fabric-26.4-26.3.0.0.6.jar",
+   "id": 10260364,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.4-Fabric-1.6.3.jar",
+   "id": 10407001,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.4-Fabric-2.0.9.jar",
+   "id": 10406622,
+   "fallback": false
+  }
+ ],
+ "NeoForge/26.4": [
+  {
+   "name": "MouseTweaks-neoforge-mc26.4-2.32.jar",
+   "id": 10160532,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.4.1-neoforge-32.5.0.18.jar",
+   "id": 10467788,
+   "fallback": false
+  },
+  {
+   "name": "gravestone-neoforge-1.0.43-26.4.1.jar",
+   "id": 10404753,
+   "fallback": false
+  },
+  {
+   "name": "waystones-neoforge-26.4-26.4.0.1.jar",
+   "id": 10145860,
+   "fallback": false
+  },
+  {
+   "name": "AmbientSounds_NEOFORGE_v6.4.1_mc26.4.jar",
+   "id": 10453424,
+   "fallback": false
+  },
+  {
+   "name": "CreativeCore_NEOFORGE_v2.14.28_mc26.4.jar",
+   "id": 10405915,
+   "fallback": false
+  },
+  {
+   "name": "Jade-mc26.4-NeoForge-26.4.3.jar",
+   "id": 10398159,
+   "fallback": false
+  },
+  {
+   "name": "sodium-neoforge-0.9.4-mc26.4.jar",
+   "id": 10150780,
+   "fallback": false
+  },
+  {
+   "name": "balm-neoforge-26.4-26.4.0.3.jar",
+   "id": 10227845,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-neoforge-1.5.5-26.4.1.jar",
+   "id": 10404870,
+   "fallback": false
+  },
+  {
+   "name": "shogi-neoforge-26.4-26.4.0.2.jar",
+   "id": 10147067,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.4-1.9.2.jar",
+   "id": 10419131,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-neoforge-26.4-1.5.4.jar",
+   "id": 10425079,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-neoforge-26.4-1.5.4.jar",
+   "id": 10424695,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-neoforge-26.4-1.5.4.jar",
+   "id": 10424376,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-neoforge-26.4-1.5.4.jar",
+   "id": 10425314,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-neoforge-26.4-1.4.4.jar",
+   "id": 10423796,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-neoforge-26.4-1.7.5.jar",
+   "id": 10425181,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-neoforge-26.4-1.5.4.jar",
+   "id": 10424534,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-neoforge-26.4-1.3.4.jar",
+   "id": 10425132,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-neoforge-26.4-1.5.2.jar",
+   "id": 10424523,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-neoforge-26.4-1.3.4.jar",
+   "id": 10425125,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-neoforge-26.4-1.2.4.jar",
+   "id": 10424514,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.4.1-neoforge-0.7.6-standalone.jar",
+   "id": 10459390,
+   "fallback": false
+  },
+  {
+   "name": "journeymap-neoforge-26.4-6.0.12.jar",
+   "id": 10189115,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-neoforge-26.4-26.1.2.0.13.jar",
+   "id": 10272226,
+   "fallback": false
+  },
+  {
+   "name": "t_and_t-fabric-neoforge-1.13.13.jar",
+   "id": 9341836,
+   "fallback": false
+  },
+  {
+   "name": "cristellib-neoforge-26.3-3.1.13.jar",
+   "id": 8921501,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-2.0.8-neoforge-26.4.jar",
+   "id": 10429765,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-neoforge-26.4-26.3.0.0.6.jar",
+   "id": 10260365,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.4-NeoForge-2.0.9.jar",
+   "id": 10406623,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.4-NeoForge-1.6.3.jar",
+   "id": 10407002,
+   "fallback": false
+  }
+ ],
+ "Fabric/26.4.1": [
+  {
+   "name": "MouseTweaks-fabric-mc26.4-2.32.jar",
+   "id": 10160522,
+   "fallback": false
+  },
+  {
+   "name": "waystones-fabric-26.4-26.4.0.1.jar",
+   "id": 10145926,
+   "fallback": false
+  },
+  {
+   "name": "fabric-api-0.170.0-26.4.1.jar",
+   "id": 10406712,
+   "fallback": false
+  },
+  {
+   "name": "Jade-mc26.4-Fabric-26.4.1.jar",
+   "id": 10139971,
+   "fallback": false
+  },
+  {
+   "name": "sodium-fabric-0.9.4-mc26.4.jar",
+   "id": 10150741,
+   "fallback": false
+  },
+  {
+   "name": "balm-fabric-26.4-26.4.0.3.jar",
+   "id": 10227847,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-fabric-1.5.5-26.4.1.jar",
+   "id": 10404878,
+   "fallback": false
+  },
+  {
+   "name": "forgeconfigapiport-v26.4.4-mc26.4.x-fabric.jar",
+   "id": 10475209,
+   "fallback": false
+  },
+  {
+   "name": "shogi-fabric-26.4-26.4.0.2.jar",
+   "id": 10147077,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.4-1.9.2.jar",
+   "id": 10419131,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-fabric-26.4-1.5.4.jar",
+   "id": 10425078,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-fabric-26.4-1.5.4.jar",
+   "id": 10424694,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-fabric-26.4-1.5.4.jar",
+   "id": 10424375,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-fabric-26.4-1.5.4.jar",
+   "id": 10425311,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-fabric-26.4-1.4.4.jar",
+   "id": 10423795,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-fabric-26.4-1.7.5.jar",
+   "id": 10425180,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-fabric-26.4-1.5.4.jar",
+   "id": 10424533,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-fabric-26.4-1.3.4.jar",
+   "id": 10425131,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-fabric-26.4-1.5.2.jar",
+   "id": 10424522,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-fabric-26.4-1.3.4.jar",
+   "id": 10425124,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-fabric-26.4-1.2.4.jar",
+   "id": 10424512,
+   "fallback": false
+  },
+  {
+   "name": "journeymap-fabric-26.4.1-6.0.12.jar",
+   "id": 10397292,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.4.1-fabric-32.5.0.18.jar",
+   "id": 10467780,
+   "fallback": false
+  },
+  {
+   "name": "appleskin-fabric-mc26.4-3.0.10.jar",
+   "id": 10397099,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-2.0.8-fabric-26.4.jar",
+   "id": 10429764,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-fabric-26.4.1-26.3.0.0.7.jar",
+   "id": 10433176,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.4-Fabric-1.6.3.jar",
+   "id": 10407001,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.4-Fabric-2.0.9.jar",
+   "id": 10406622,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.4.1-fabric-0.7.6.jar",
+   "id": 10459389,
+   "fallback": false
+  }
+ ],
+ "NeoForge/26.4.1": [
+  {
+   "name": "MouseTweaks-neoforge-mc26.4-2.32.jar",
+   "id": 10160532,
+   "fallback": false
+  },
+  {
+   "name": "jei-26.4.1-neoforge-32.5.0.18.jar",
+   "id": 10467788,
+   "fallback": false
+  },
+  {
+   "name": "gravestone-neoforge-1.0.43-26.4.1.jar",
+   "id": 10404753,
+   "fallback": false
+  },
+  {
+   "name": "waystones-neoforge-26.4-26.4.0.1.jar",
+   "id": 10145860,
+   "fallback": false
+  },
+  {
+   "name": "AmbientSounds_NEOFORGE_v6.4.1_mc26.4.jar",
+   "id": 10453424,
+   "fallback": true
+  },
+  {
+   "name": "CreativeCore_NEOFORGE_v2.14.28_mc26.4.jar",
+   "id": 10405915,
+   "fallback": true
+  },
+  {
+   "name": "Jade-mc26.4-NeoForge-26.4.3.jar",
+   "id": 10398159,
+   "fallback": false
+  },
+  {
+   "name": "sodium-neoforge-0.9.4-mc26.4.jar",
+   "id": 10150780,
+   "fallback": false
+  },
+  {
+   "name": "balm-neoforge-26.4-26.4.0.3.jar",
+   "id": 10227845,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-neoforge-1.5.5-26.4.1.jar",
+   "id": 10404870,
+   "fallback": false
+  },
+  {
+   "name": "shogi-neoforge-26.4-26.4.0.2.jar",
+   "id": 10147067,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.4-1.9.2.jar",
+   "id": 10419131,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-neoforge-26.4-1.5.4.jar",
+   "id": 10425079,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-neoforge-26.4-1.5.4.jar",
+   "id": 10424695,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-neoforge-26.4-1.5.4.jar",
+   "id": 10424376,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-neoforge-26.4-1.5.4.jar",
+   "id": 10425314,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-neoforge-26.4-1.4.4.jar",
+   "id": 10423796,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-neoforge-26.4-1.7.5.jar",
+   "id": 10425181,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-neoforge-26.4-1.5.4.jar",
+   "id": 10424534,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-neoforge-26.4-1.3.4.jar",
+   "id": 10425132,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-neoforge-26.4-1.5.2.jar",
+   "id": 10424523,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-neoforge-26.4-1.3.4.jar",
+   "id": 10425125,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-neoforge-26.4-1.2.4.jar",
+   "id": 10424514,
+   "fallback": false
+  },
+  {
+   "name": "mezz_config-26.4.1-neoforge-0.7.6-standalone.jar",
+   "id": 10459390,
+   "fallback": false
+  },
+  {
+   "name": "journeymap-neoforge-26.4.1-6.0.12.jar",
+   "id": 10397294,
+   "fallback": false
+  },
+  {
+   "name": "lithostitched-2.0.8-neoforge-26.4.jar",
+   "id": 10429765,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-neoforge-26.4.1-26.3.0.0.7.jar",
+   "id": 10433174,
+   "fallback": false
+  },
+  {
+   "name": "baguettelib-26.4-NeoForge-2.0.9.jar",
+   "id": 10406623,
+   "fallback": false
+  },
+  {
+   "name": "particular-26.4-NeoForge-1.6.3.jar",
+   "id": 10407002,
+   "fallback": false
+  }
+ ],
+ "Forge/26.4": [
+  {
+   "name": "MouseTweaks-forge-mc26.4-2.32.jar",
+   "id": 10182481,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-forge-26.4-26.1.2.0.13.jar",
+   "id": 10272224,
+   "fallback": false
+  },
+  {
+   "name": "sound-physics-remastered-forge-1.5.5-26.4.1.jar",
+   "id": 10404863,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-forge-26.4-26.3.0.0.6.jar",
+   "id": 10260369,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.4-1.9.2.jar",
+   "id": 10419131,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-forge-26.4-1.5.4.jar",
+   "id": 10425080,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-forge-26.4-1.5.4.jar",
+   "id": 10424696,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-forge-26.4-1.5.4.jar",
+   "id": 10424377,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-forge-26.4-1.5.4.jar",
+   "id": 10425317,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-forge-26.4-1.4.4.jar",
+   "id": 10423797,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-forge-26.4-1.7.5.jar",
+   "id": 10425182,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-forge-26.4-1.5.4.jar",
+   "id": 10424535,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-forge-26.4-1.3.4.jar",
+   "id": 10425133,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-forge-26.4-1.5.2.jar",
+   "id": 10424524,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-forge-26.4-1.3.4.jar",
+   "id": 10425126,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-forge-26.4-1.2.4.jar",
+   "id": 10424516,
+   "fallback": false
+  }
+ ],
+ "Forge/26.4.1": [
+  {
+   "name": "journeymap-forge-26.4.1-6.0.12.jar",
+   "id": 10397293,
+   "fallback": false
+  },
+  {
+   "name": "MouseTweaks-forge-mc26.4-2.32.jar",
+   "id": 10182481,
+   "fallback": false
+  },
+  {
+   "name": "SereneSeasons-forge-26.4-26.1.2.0.13.jar",
+   "id": 10272224,
+   "fallback": true
+  },
+  {
+   "name": "sound-physics-remastered-forge-1.5.5-26.4.1.jar",
+   "id": 10404863,
+   "fallback": false
+  },
+  {
+   "name": "GlitchCore-forge-26.4.1-26.3.0.0.7.jar",
+   "id": 10433175,
+   "fallback": false
+  },
+  {
+   "name": "mycel-26.4-1.9.2.jar",
+   "id": 10419131,
+   "fallback": false
+  },
+  {
+   "name": "autoblockrefiller-forge-26.4-1.5.4.jar",
+   "id": 10425080,
+   "fallback": false
+  },
+  {
+   "name": "instantxp-forge-26.4-1.5.4.jar",
+   "id": 10424696,
+   "fallback": false
+  },
+  {
+   "name": "betterlibrarians-forge-26.4-1.5.4.jar",
+   "id": 10424377,
+   "fallback": false
+  },
+  {
+   "name": "itemhighlighter-forge-26.4-1.5.4.jar",
+   "id": 10425317,
+   "fallback": false
+  },
+  {
+   "name": "anvilcostcalculator-forge-26.4-1.4.4.jar",
+   "id": 10423797,
+   "fallback": false
+  },
+  {
+   "name": "betterpets-forge-26.4-1.7.5.jar",
+   "id": 10425182,
+   "fallback": false
+  },
+  {
+   "name": "brewingplus-forge-26.4-1.5.4.jar",
+   "id": 10424535,
+   "fallback": false
+  },
+  {
+   "name": "snowmen-forge-26.4-1.3.4.jar",
+   "id": 10425133,
+   "fallback": false
+  },
+  {
+   "name": "darkmode-forge-26.4-1.5.2.jar",
+   "id": 10424524,
+   "fallback": false
+  },
+  {
+   "name": "christmaspresents-forge-26.4-1.3.4.jar",
+   "id": 10425126,
+   "fallback": false
+  },
+  {
+   "name": "betterarmorstands-forge-26.4-1.2.4.jar",
+   "id": 10424516,
+   "fallback": false
+  }
+ ]
+}

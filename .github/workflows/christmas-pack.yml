@@ -1,0 +1,52 @@
+name: Christmas Pack
+on:
+  push:
+    branches: [christmas-pack-upload]
+    paths: [".github/workflows/christmas-pack.yml", "christmas-pack/**"]
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { loader: Fabric, mc: "26.1.2" }
+          - { loader: Forge, mc: "26.1.2" }
+          - { loader: NeoForge, mc: "26.1.2" }
+          - { loader: Fabric, mc: "26.2" }
+          - { loader: Forge, mc: "26.2" }
+          - { loader: NeoForge, mc: "26.2" }
+          - { loader: Fabric, mc: "26.3" }
+          - { loader: Forge, mc: "26.3" }
+          - { loader: NeoForge, mc: "26.3" }
+          - { loader: Fabric, mc: "26.4" }
+          - { loader: NeoForge, mc: "26.4" }
+          - { loader: Fabric, mc: "26.4.1" }
+          - { loader: NeoForge, mc: "26.4.1" }
+          - { loader: Forge, mc: "26.4" }
+          - { loader: Forge, mc: "26.4.1" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: "25" }
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb imagemagick libgl1-mesa-dri libglx-mesa0 libegl-mesa0 mesa-utils mesa-vulkan-drivers vulkan-tools libopenal1
+          pip install -q portablemc
+      - name: Launch
+        env:
+          ALSOFT_DRIVERS: "null"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          GALLIUM_DRIVER: llvmpipe
+        run: mkdir w && cd w && xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +extension RANDR +render -noreset" python3 ../christmas-pack/launch.py ${{ matrix.loader }} ${{ matrix.mc }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.loader }}-${{ matrix.mc }}
+          path: |
+            w/shot.png
+            w/client.log
+            w/run/logs/latest.log
+            w/run/crash-reports/

@@ -2006,21 +2006,6 @@
    "fallback": false
   },
   {
-   "name": "t_and_t-fabric-neoforge-1.13.13.jar",
-   "id": 9341836,
-   "fallback": false
-  },
-  {
-   "name": "cristellib-neoforge-26.3-3.1.13.jar",
-   "id": 8921501,
-   "fallback": false
-  },
-  {
-   "name": "lithostitched-2.0.8-neoforge-26.4.jar",
-   "id": 10429765,
-   "fallback": false
-  },
-  {
    "name": "GlitchCore-neoforge-26.4-26.3.0.0.6.jar",
    "id": 10260365,
    "fallback": false
@@ -2155,11 +2140,6 @@
   {
    "name": "appleskin-fabric-mc26.4-3.0.10.jar",
    "id": 10397099,
-   "fallback": false
-  },
-  {
-   "name": "lithostitched-2.0.8-fabric-26.4.jar",
-   "id": 10429764,
    "fallback": false
   },
   {
@@ -2307,11 +2287,6 @@
   {
    "name": "journeymap-neoforge-26.4.1-6.0.12.jar",
    "id": 10397294,
-   "fallback": false
-  },
-  {
-   "name": "lithostitched-2.0.8-neoforge-26.4.jar",
-   "id": 10429765,
    "fallback": false
   },
   {
